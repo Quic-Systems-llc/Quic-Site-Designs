@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" aria-label="Quic Systems 3-Arrow Circular Q Logo">
+  <defs>
+    <linearGradient id="quicEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="quicCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="quicIndigo" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 52 A38 38 0 0 1 84 30" stroke="url(#quicEmerald)" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="90,34 83,20 75,33" fill="#10B981"/>
+  <path d="M96 48 A38 38 0 0 1 56 98" stroke="url(#quicCyan)" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="48,97 61,105 60,90" fill="#06B6D4"/>
+  <path d="M40 93 A38 38 0 0 1 22 64" stroke="url(#quicIndigo)" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="22,56 15,69 30,68" fill="#6366F1"/>
+  <path d="M68 68 L98 98" stroke="url(#quicEmerald)" stroke-width="11" stroke-linecap="round"/>
+  <polygon points="104,104 99,88 88,99" fill="#10B981"/>
+</svg>
