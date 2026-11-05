@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spending.money — V1 Swiss Ledger | Zero-Based Envelope & Double-Entry Desktop Software</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF9F5] text-slate-900 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+
+  <!-- Mandatory Concept Switcher Top Ribbon -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-[#FAF9F5]/95 border-b border-slate-300 px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../../../index.html" class="flex items-center gap-2">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+          <span class="font-mono text-[11px] uppercase tracking-widest text-slate-800 font-bold">FIG. 01 // SWISS LEDGER</span>
+        </a>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="px-2.5 py-1 rounded border border-slate-300 text-slate-700 hover:bg-slate-200">Portal</a>
+        <a href="../v1-swiss-ledger/index.html" class="px-2.5 py-1 rounded bg-slate-900 text-white font-semibold">V1 Swiss</a>
+        <a href="../v2-dark-terminal/index.html" class="px-2.5 py-1 rounded border border-slate-300 text-slate-700 hover:bg-slate-200">V2 Vault</a>
+        <a href="../v3-warm-minimalist/index.html" class="px-2.5 py-1 rounded border border-slate-300 text-slate-700 hover:bg-slate-200">V3 Warm</a>
+        <a href="../v4-bold-challenger/index.html" class="px-2.5 py-1 rounded border border-slate-300 text-slate-700 hover:bg-slate-200">V4 Challenger</a>
+        <a href="../v5-interactive-workbench/index.html" class="px-2.5 py-1 rounded border border-slate-300 text-slate-700 hover:bg-slate-200">V5 Workbench</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Brand Navigation -->
+  <header class="border-b border-slate-300 bg-[#FAF9F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="spending.money" class="w-8 h-8" />
+        <div>
+          <span class="font-bold text-lg tracking-tight text-slate-950">spending.money</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase bg-emerald-900/10 text-emerald-900 border border-emerald-800/30">quic-ledger v2.4</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700">
+        <a href="#ledger-preview" class="hover:text-slate-950">Double-Entry Proof</a>
+        <a href="#architecture" class="hover:text-slate-950">Local-First Architecture</a>
+        <a href="#comparison" class="hover:text-slate-950">Incumbent Audit</a>
+        <a href="#pricing" class="hover:text-slate-950">Perpetual License</a>
+        <a href="#faq" class="hover:text-slate-950">FAQ</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#pricing" class="px-4 py-2 bg-slate-950 hover:bg-emerald-800 text-white text-xs font-mono uppercase tracking-wider transition">
+          Buy License — $79
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Swiss Grid Hero -->
+  <section class="border-b border-slate-300 bg-swiss-grid">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-slate-300">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-7 p-6 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-slate-300 flex flex-col justify-between bg-[#FAF9F5]/90">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-800 mb-6">
+            <span>[ INVARIANT 01: SUM(DEBITS) == SUM(CREDITS) ]</span>
+          </div>
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif leading-[1.02] text-slate-950 tracking-tight">
+            Every dollar assigned.<br />
+            <span class="italic text-emerald-800">Every cent balanced.</span>
+          </h1>
+          <p class="mt-6 text-lg text-slate-700 leading-relaxed max-w-xl">
+            <strong>spending.money</strong> unites classic YNAB 4 zero-based envelope budgeting with an institutional, append-only double-entry ledger (<span class="font-mono text-sm bg-slate-200/80 px-1.5 py-0.5">quic-ledger</span>). Compiled natively in Go + Wails + SQLite on your machine—never rented from the cloud.
+          </p>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-slate-300">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#pricing" class="px-6 py-4 bg-slate-950 hover:bg-emerald-800 text-white font-mono text-xs uppercase tracking-widest font-semibold transition">
+              ↓ Download for macOS / Windows / Linux
+            </a>
+            <a href="#pricing" class="px-6 py-4 bg-white hover:bg-slate-100 text-slate-900 border border-slate-400 font-mono text-xs uppercase tracking-widest font-semibold transition">
+              Purchase $79 Ed25519 License
+            </a>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-600">
+            <span>✓ Universal Apple Silicon &amp; x64</span>
+            <span>✓ Pure Integer _cents Math</span>
+            <span>✓ 34-Day Unfettered Trial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Technical Specification Column -->
+      <div class="lg:col-span-5 bg-white flex flex-col justify-between">
+        <div class="p-6 sm:p-8 border-b border-slate-300">
+          <div class="flex items-center justify-between font-mono text-xs text-slate-500 mb-4">
+            <span>EXHIBIT A // ENVELOPE RECONCILIATION</span>
+            <span class="text-emerald-700 font-bold">AVAILABLE TO BUDGET: $0.00</span>
+          </div>
+          <div class="border border-slate-300 divide-y divide-slate-200 font-mono text-xs tabular-nums">
+            <div class="grid grid-cols-12 bg-slate-100 py-2 px-3 font-semibold text-slate-700">
+              <div class="col-span-5">ENVELOPE</div>
+              <div class="col-span-3 text-right">ASSIGNED</div>
+              <div class="col-span-4 text-right">AVAILABLE</div>
+            </div>
+            <div class="grid grid-cols-12 py-2.5 px-3 items-center">
+              <div class="col-span-5 font-sans font-semibold text-slate-900">01. Housing &amp; Mtg</div>
+              <div class="col-span-3 text-right text-slate-600">$2,400.00</div>
+              <div class="col-span-4 text-right font-bold text-slate-900">$0.00</div>
+            </div>
+            <div class="grid grid-cols-12 py-2.5 px-3 items-center bg-emerald-50/50">
+              <div class="col-span-5 font-sans font-semibold text-slate-900">02. Groceries</div>
+              <div class="col-span-3 text-right text-slate-600">$850.00</div>
+              <div class="col-span-4 text-right font-bold text-emerald-800">$412.60</div>
+            </div>
+            <div class="grid grid-cols-12 py-2.5 px-3 items-center">
+              <div class="col-span-5 font-sans font-semibold text-slate-900">03. Utilities &amp; Fiber</div>
+              <div class="col-span-3 text-right text-slate-600">$265.00</div>
+              <div class="col-span-4 text-right font-bold text-slate-900">$118.40</div>
+            </div>
+            <div class="grid grid-cols-12 py-2.5 px-3 items-center bg-amber-50/70">
+              <div class="col-span-5 font-sans font-bold text-amber-950">04. CC Reserve (Amex)</div>
+              <div class="col-span-3 text-right text-amber-800">[AUTO-LOCK]</div>
+              <div class="col-span-4 text-right font-bold text-amber-900">$1,284.90</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Ledger Audit Inspector -->
+        <div id="ledger-preview" class="p-6 sm:p-8 bg-[#FAF9F5]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs uppercase font-bold text-slate-800">Interactive Credit Card Reserve Proof</span>
+            <button id="swiss-sim-btn" onclick="simulateSwissSwipe()" class="px-3 py-1 bg-emerald-800 hover:bg-emerald-700 text-white font-mono text-xs transition">
+              + Simulate $45.00 Amex Grocery Swipe
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 mb-4">
+            When you buy groceries on a credit card, <span class="font-mono">spending.money</span> atomically transfers cash from your <strong>Groceries Envelope</strong> into your <strong>Amex Payment Reserve Envelope</strong> via balanced journal entries:
+          </p>
+          <div id="swiss-journal-box" class="p-4 bg-white border border-slate-300 font-mono text-xs space-y-1.5 tabular-nums">
+            <div class="flex justify-between text-slate-500 border-b border-slate-200 pb-1">
+              <span id="swiss-tx-id">TX #2026-1105-089 • WHOLE FOODS MARKET</span>
+              <span class="text-emerald-700 font-bold">SUM == 0 ✓</span>
+            </div>
+            <div class="flex justify-between text-slate-800">
+              <span>DR Expense:Groceries (Envelope -4500c)</span>
+              <span id="swiss-dr-amt">$85.00</span>
+            </div>
+            <div class="flex justify-between text-slate-800">
+              <span>CR Liability:Amex_Gold_Card</span>
+              <span id="swiss-cr-amt">$85.00</span>
+            </div>
+            <div class="flex justify-between text-emerald-800 font-semibold pt-1 border-t border-dashed border-slate-200">
+              <span>AUTO-RESERVE: Env:Groceries → Env:Amex_Pay</span>
+              <span id="swiss-res-amt">+$85.00 LOCKED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Why Local-First + Double-Entry Feature Grid -->
+  <section id="architecture" class="py-20 border-b border-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <div class="font-mono text-xs uppercase tracking-widest text-emerald-800 mb-2">SECTION 02 // ARCHITECTURAL GUARANTEES</div>
+        <h2 class="text-4xl sm:text-5xl font-serif text-slate-950">Why Double-Entry + Local-First Changes Personal Finance</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border border-slate-300 divide-y md:divide-y-0 md:divide-x divide-slate-300 bg-white">
+        <div class="p-8">
+          <div class="font-mono text-xs text-slate-500 mb-3">01 / IMMUTABLE LEDGER CORE</div>
+          <h3 class="text-xl font-bold text-slate-950 mb-3">Zero Floating-Point Drift</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Every transaction, budget allocation, and category transfer is stored as balanced append-only integer cents (<span class="font-mono">_cents</span>). Account and envelope balances are derived mathematically—never mutated via ad-hoc column updates.
+          </p>
+        </div>
+        <div class="p-8">
+          <div class="font-mono text-xs text-slate-500 mb-3">02 / NATIVE GO + WAILS + SQLITE</div>
+          <h3 class="text-xl font-bold text-slate-950 mb-3">Sub-Millisecond Local Speed</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Your entire 10-year financial history lives in a clean, inspectable SQLite WAL database on your local drive. Search 50,000 transactions in 1.4 milliseconds with zero cloud spinners or mandatory internet connection.
+          </p>
+        </div>
+        <div class="p-8">
+          <div class="font-mono text-xs text-slate-500 mb-3">03 / CRYPTOGRAPHIC OWNERSHIP</div>
+          <h3 class="text-xl font-bold text-slate-950 mb-3">Ed25519 Offline License Key</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            We don't hold your budget hostage behind a monthly paywall. When you purchase a license, you receive an Ed25519 cryptographically signed certificate verified 100% offline by the desktop binary forever.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Competitor Comparison Matrix -->
+  <section id="comparison" class="py-20 border-b border-slate-300 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="font-mono text-xs uppercase tracking-widest text-emerald-800 mb-2">SECTION 03 // INCUMBENT AUDIT</div>
+        <h2 class="text-4xl font-serif text-slate-950">Architectural Comparison Against Cloud Incumbents</h2>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-300">
+        <table class="w-full text-left border-collapse text-sm tabular-nums">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-300 font-mono text-xs uppercase text-slate-700">
+              <th class="p-4 border-r border-slate-300">Capability / Invariant</th>
+              <th class="p-4 border-r border-slate-300 bg-emerald-900 text-white">spending.money</th>
+              <th class="p-4 border-r border-slate-300">YNAB (Web)</th>
+              <th class="p-4 border-r border-slate-300">Monarch Money</th>
+              <th class="p-4 border-r border-slate-300">Quicken Classic</th>
+              <th class="p-4">Tiller</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-300">
+            <tr>
+              <td class="p-4 font-semibold border-r border-slate-300">License &amp; 5-Year Cost</td>
+              <td class="p-4 font-mono font-bold text-emerald-800 bg-emerald-50/60 border-r border-slate-300">$79 Once ($79 / 5yr)</td>
+              <td class="p-4 font-mono text-rose-700 border-r border-slate-300">$109/yr ($545 / 5yr)</td>
+              <td class="p-4 font-mono text-rose-700 border-r border-slate-300">$99.99/yr ($500 / 5yr)</td>
+              <td class="p-4 font-mono text-rose-700 border-r border-slate-300">$95.88/yr ($479 / 5yr)</td>
+              <td class="p-4 font-mono text-rose-700">$79/yr ($395 / 5yr)</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold border-r border-slate-300">Accounting Engine</td>
+              <td class="p-4 font-mono text-emerald-900 bg-emerald-50/60 border-r border-slate-300">Strict Double-Entry (_cents)</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">Single-Entry Cloud</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">Single-Entry Cashflow</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">Legacy Hybrid Split</td>
+              <td class="p-4 text-slate-600">Spreadsheet Rows</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold border-r border-slate-300">Data Residency</td>
+              <td class="p-4 font-mono text-emerald-900 bg-emerald-50/60 border-r border-slate-300">100% Local SQLite WAL</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">Mandatory Cloud Server</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">Mandatory Cloud Server</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">Local + Forced Cloud ID</td>
+              <td class="p-4 text-slate-600">Google / MSFT Cloud</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold border-r border-slate-300">Credit Card Payment Reserve</td>
+              <td class="p-4 font-mono text-emerald-900 bg-emerald-50/60 border-r border-slate-300">Automatic Journal Lock ✓</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">Category Shift Only</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">None (Manual Tracking)</td>
+              <td class="p-4 text-slate-600 border-r border-slate-300">None</td>
+              <td class="p-4 text-slate-600">Manual Formula</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Pricing -->
+  <section id="pricing" class="py-20 border-b border-slate-300 bg-[#FAF9F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 border border-slate-300 bg-white">
+        <div class="lg:col-span-7 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-slate-300">
+          <div class="font-mono text-xs uppercase text-emerald-800 mb-2">SECTION 04 // PERPETUAL OWNERSHIP</div>
+          <h2 class="text-4xl font-serif text-slate-950">Buy It Once. Own Your Ledger Forever.</h2>
+          <p class="mt-4 text-slate-600 leading-relaxed">
+            Included with your $79 purchase: an offline-verifiable Ed25519 cryptographic license certificate, native installers for macOS, Windows, and Linux, all v2.x updates, and our YNAB 4 / YNAB Web / Monarch / CSV / OFX migration assistant.
+          </p>
+          <ul class="mt-6 space-y-2.5 text-sm font-mono text-slate-800">
+            <li>✓ Unlimited Local SQLite Budgets &amp; On-Budget Accounts</li>
+            <li>✓ Full Double-Entry Journal Inspector &amp; Trial Balance Audit</li>
+            <li>✓ Automatic Credit Card Payment Reserve Envelopes</li>
+            <li>✓ Works 100% Air-Gapped Offline (Optional Encrypted Bank Sync)</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-5 p-8 sm:p-12 bg-slate-950 text-white flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs uppercase text-emerald-400">ED25519 CRYPTOGRAPHIC LICENSE</div>
+            <div class="mt-4 flex items-baseline gap-3">
+              <span class="text-6xl font-serif font-bold tabular-nums">$79</span>
+              <span class="font-mono text-xs text-slate-400 uppercase">USD • One-Time Payment</span>
+            </div>
+            <p class="mt-3 text-xs font-mono text-slate-400">Save $466 over 5 years compared to YNAB ($109/yr).</p>
+          </div>
+          <div class="mt-8 space-y-3">
+            <a href="#pricing" class="block w-full text-center py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs uppercase tracking-widest font-bold transition">
+              Purchase Perpetual License →
+            </a>
+            <a href="#pricing" class="block w-full text-center py-3 border border-slate-700 hover:border-slate-500 text-slate-300 font-mono text-xs uppercase tracking-widest transition">
+              Download 34-Day Free Trial (.dmg / .exe / .AppImage)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: FAQ -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="font-mono text-xs uppercase tracking-widest text-emerald-800 mb-2">SECTION 05 // TECHNICAL FAQ</div>
+      <h2 class="text-4xl font-serif text-slate-950 mb-10">Frequently Asked Questions</h2>
+      <div class="divide-y divide-slate-300 border-y border-slate-300">
+        <details class="py-5 group" open>
+          <summary class="font-bold text-slate-950 cursor-pointer flex justify-between items-center">
+            <span>How does zero-based envelope budgeting map to a double-entry ledger?</span>
+            <span class="font-mono text-xs text-slate-500">[+]</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Every dollar in your on-budget cash accounts is mirrored in equity allocation sub-accounts. When all cash is assigned to category envelopes, <span class="font-mono">Available to Budget == 0</span> to the exact integer cent, and <span class="font-mono">SUM(debits) == SUM(credits)</span> across every journal posting.
+          </p>
+        </details>
+        <details class="py-5 group">
+          <summary class="font-bold text-slate-950 cursor-pointer flex justify-between items-center">
+            <span>What happens if Quic Systems servers go offline in 20 years?</span>
+            <span class="font-mono text-xs text-slate-500">[+]</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Your desktop binary embeds our Ed25519 public key and verifies your <span class="font-mono">.quiclic</span> certificate locally with zero network calls. Your data is a standard SQLite 3 database file on your disk that you can query forever.
+          </p>
+        </details>
+        <details class="py-5 group">
+          <summary class="font-bold text-slate-950 cursor-pointer flex justify-between items-center">
+            <span>Can I import my existing YNAB 4, YNAB Web, or Monarch budget?</span>
+            <span class="font-mono text-xs text-slate-500">[+]</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Yes. Our deterministic importer converts historical single-entry exports into balanced opening and historical double-entry journal postings while preserving every category balance to the cent.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-300 bg-[#FAF9F5] py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 font-mono">
+      <div class="flex items-center gap-2.5">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-slate-950 font-bold underline hover:text-emerald-800">Quic Systems LLC</a>. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../../../index.html" class="hover:text-slate-950">Portal</a>
+        <a href="../v2-dark-terminal/index.html" class="hover:text-slate-950">Next: V2 Sovereign Vault →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let swissSwipeCount = 0;
+    function simulateSwissSwipe() {
+      swissSwipeCount++;
+      const amounts = [4500, 11280, 6425, 9210];
+      const cents = amounts[swissSwipeCount % amounts.length];
+      const dollars = (cents / 100).toFixed(2);
+      document.getElementById('swiss-tx-id').textContent = `TX #2026-1105-0${90 + swissSwipeCount} • WHOLE FOODS MARKET`;
+      document.getElementById('swiss-dr-amt').textContent = `$${dollars}`;
+      document.getElementById('swiss-cr-amt').textContent = `$${dollars}`;
+      document.getElementById('swiss-res-amt').textContent = `+$${dollars} LOCKED`;
+    }
+  </script>
+</body>
+</html>
