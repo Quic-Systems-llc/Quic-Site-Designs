@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic.financial — V2 Swiss Architectural Financial Engineering Manifesto | Quic Systems LLC</title>
+  <meta name="description" content="Swiss financial engineering manifesto for quic.financial featuring an interactive cross-product double-entry capital flow inspector from quic.trading and options.vision through quic-ledger into spending.money." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF9F5] text-slate-900 font-sans antialiased selection:bg-emerald-200 selection:text-slate-950 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-slate-950/95 text-slate-100 border-b border-slate-800 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 font-semibold">quic.financial • V2 Swiss Ledger</span>
+        </a>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Gallery</a>
+        <a href="../v1-institutional-umbrella/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-indigo-300 border border-slate-800">V1 Umbrella</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 font-bold">V2 Swiss Ledger</a>
+        <a href="../v3-interactive-ecosystem-command/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V3 Command Hub</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Swiss Hairline Masthead -->
+  <header class="border-b border-slate-900/15 bg-[#FAF9F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="quic.financial" class="w-7 h-7" />
+        <span class="font-bold text-lg tracking-tight text-slate-950">quic.financial</span>
+        <span class="font-mono text-[11px] text-slate-500 uppercase tracking-widest">/ SWISS ARCHITECTURAL MANIFESTO</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono text-xs text-slate-600">
+        <a href="#capital-flow" class="hover:text-slate-950 underline-offset-4 hover:underline">§1 Cross-Product Capital Flow</a>
+        <a href="#hairline-matrix" class="hover:text-slate-950 underline-offset-4 hover:underline">§2 4-System Matrix</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero -->
+  <section class="border-b border-slate-900/15 bg-swiss-grid py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-slate-900/20 font-mono text-xs text-slate-800">
+          <span>CANONICAL ACCOUNTING CONTRACT • SUM(DEBITS) == SUM(CREDITS)</span>
+        </div>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-slate-950 leading-[1.02] tracking-tight">
+          From Derivative Harvest to Household Envelope—<span class="italic text-emerald-700">Without Losing a Single Cent.</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl">
+          Financial fragmentation happens when trading terminals use floating-point estimates, tax tools rely on fragile CSV exports, and household budget apps drift out of balance. <strong>quic.financial</strong> connects all four stages on one deterministic double-entry ledger.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Section: Interactive Cross-Product Capital Flow Inspector -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <section id="capital-flow" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-emerald-700 mb-1">§1 • Interactive Cross-Portfolio Ledger Proof</div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">Trace Realized Trading Alpha Into Household Envelopes</h2>
+          <p class="text-sm text-slate-600 mt-1">Select a verified <span class="font-mono text-slate-900">quic.trading</span> profit harvest (<span class="font-mono">Account ••••6070</span>) below to watch <span class="font-mono text-slate-900">quic-ledger</span> convert fixed-precision trading gains into zero-based <span class="font-mono text-slate-900">spending.money</span> integer-cent envelopes.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button type="button" onclick="setFlowBatch('all')" data-fbtn="all" class="px-3.5 py-2 rounded-lg bg-slate-950 text-white font-bold transition">Full Session (+$178.00 / 17,800¢)</button>
+          <button type="button" onclick="setFlowBatch('spy')" data-fbtn="spy" class="px-3.5 py-2 rounded-lg bg-white text-slate-800 border border-slate-300 hover:border-slate-900 transition">SPY +54.14% (+$72.00)</button>
+          <button type="button" onclick="setFlowBatch('iwm')" data-fbtn="iwm" class="px-3.5 py-2 rounded-lg bg-white text-slate-800 border border-slate-300 hover:border-slate-900 transition">IWM +50.00% (+$55.00)</button>
+          <button type="button" onclick="setFlowBatch('qqq')" data-fbtn="qqq" class="px-3.5 py-2 rounded-lg bg-white text-slate-800 border border-slate-300 hover:border-slate-900 transition">QQQ +52.04% (+$51.00)</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Swiss Hairline Pipeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-px bg-slate-900/20 border border-slate-900/25 rounded-2xl overflow-hidden shadow-sm font-mono text-xs tabular-nums">
+        <!-- Stage 1: quic.trading & options.vision -->
+        <div class="bg-white p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="font-bold text-slate-950">STAGE 01 • EXECUTION &amp; TAX LOT</span>
+            <span class="px-2 py-0.5 bg-cyan-100 text-cyan-900 font-bold rounded">SHA-256 ✓</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-[10px] text-slate-500 uppercase">Source Engine</div>
+            <div class="text-sm font-bold text-slate-900">quic.trading → options.vision</div>
+            <div id="flow-contract" class="text-xs text-emerald-700 font-semibold">3 / 3 Closed BCCS Harvests (&gt;= 50% Rule)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF9F5] border border-slate-200 space-y-1.5">
+            <div class="flex justify-between"><span>Account Mask:</span><span class="font-bold">••••6070</span></div>
+            <div class="flex justify-between"><span>Opening Credits:</span><span id="flow-open" class="font-semibold">$341.0000</span></div>
+            <div class="flex justify-between"><span>BTC Close Debits:</span><span id="flow-close" class="font-semibold">-$163.0000</span></div>
+            <div class="flex justify-between pt-1.5 border-t border-slate-200 text-emerald-700 font-bold">
+              <span>Net Realized Alpha:</span><span id="flow-alpha">+$178.0000</span>
+            </div>
+          </div>
+          <p class="font-sans text-xs text-slate-600 leading-relaxed">
+            <span class="font-mono text-slate-900">RawBrokerageEvent</span> hashes upstream JSON fills with SHA-256 and closes the option roll chain with zero manual entry.
+          </p>
+        </div>
+
+        <!-- Stage 2: quic-ledger Canonical Kernel -->
+        <div class="bg-slate-950 text-slate-100 p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <span class="font-bold text-emerald-400">STAGE 02 • QUIC-LEDGER KERNEL</span>
+            <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold rounded">10/10 VECTORS</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-[10px] text-slate-400 uppercase">Canonical Ruby + Go Journal</div>
+            <div id="flow-cents" class="text-lg font-bold text-white">17,800 _cents == $178.0000</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+            <div class="flex justify-between text-cyan-300"><span>DR Treasury:AvailableToBudget</span><span id="flow-dr">17,800¢</span></div>
+            <div class="flex justify-between text-emerald-400"><span>CR Desk:RealizedSpreadHarvest</span><span id="flow-cr">17,800¢</span></div>
+            <div class="pt-2 border-t border-slate-800 flex justify-between text-white font-bold">
+              <span>Double-Entry Variance:</span><span class="text-emerald-400">0 _cents ✓</span>
+            </div>
+          </div>
+          <p class="font-sans text-xs text-slate-400 leading-relaxed">
+            Identical state-machine semantics across Ruby (<span class="font-mono text-slate-200">BigDecimal</span>) and Go (<span class="font-mono text-slate-200">int64 _cents</span>) guarantee zero cross-system rounding drift.
+          </p>
+        </div>
+
+        <!-- Stage 3: spending.money Household Envelopes -->
+        <div class="bg-white p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="font-bold text-slate-950">STAGE 03 • SPENDING.MONEY</span>
+            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 font-bold rounded">ATB == 0¢ ✓</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-[10px] text-slate-500 uppercase">Local SQLite WAL Desktop Allocation</div>
+            <div class="text-sm font-bold text-slate-900">Zero-Based Household Envelopes</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF9F5] border border-slate-200 space-y-1.5">
+            <div class="flex justify-between"><span>Env:EstTaxReserve (30%):</span><span id="env-tax" class="font-semibold text-slate-900">+$53.40</span></div>
+            <div class="flex justify-between"><span>Env:FamilyGroceries (40%):</span><span id="env-groc" class="font-semibold text-slate-900">+$71.20</span></div>
+            <div class="flex justify-between"><span>Env:LongTermSavings (30%):</span><span id="env-save" class="font-semibold text-slate-900">+$53.40</span></div>
+            <div class="flex justify-between pt-1.5 border-t border-slate-200 text-emerald-700 font-bold">
+              <span>Available to Budget:</span><span>$0.00 (0¢)</span>
+            </div>
+          </div>
+          <p class="font-sans text-xs text-slate-600 leading-relaxed">
+            Every cent of realized alpha is given a concrete job inside your local-first Ed25519-licensed desktop budget.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Exposed Hairline 4-System Matrix -->
+    <section id="hairline-matrix" class="space-y-6">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-1">§2 • Division Specification Sheet</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">The Four Systems of Quic Financial</h2>
+      </div>
+
+      <div class="bg-white border border-slate-900/25 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/20 bg-[#F4F2EC] font-mono text-xs uppercase text-slate-600">
+                <th class="py-3.5 px-5">System</th>
+                <th class="py-3.5 px-5">Core Stack</th>
+                <th class="py-3.5 px-5">Numeric Representation</th>
+                <th class="py-3.5 px-5">Verification / Commercial Proof</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-800">
+              <tr>
+                <td class="py-4 px-5 font-mono font-bold text-emerald-800"><a href="../../spending.money/index.html" class="underline">spending.money ↗</a></td>
+                <td class="py-4 px-5 font-mono text-xs">Go + Wails + Pure-Go SQLite</td>
+                <td class="py-4 px-5 font-mono text-xs">int64 _cents (0 floats)</td>
+                <td class="py-4 px-5">$64 / $79 one-time Ed25519 offline desktop license; automatic CC reserve</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-mono font-bold text-cyan-800">options.vision</td>
+                <td class="py-4 px-5 font-mono text-xs">Rails 8 + PostgreSQL</td>
+                <td class="py-4 px-5 font-mono text-xs">Fixed BigDecimal</td>
+                <td class="py-4 px-5">Two-tier RawBrokerageEvent SHA-256 ledger, roll-chain P&amp;L &amp; FIFO / § 1256 lots</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-mono font-bold text-indigo-800"><a href="../../quic.trading/index.html" class="underline">quic.trading ↗</a></td>
+                <td class="py-4 px-5 font-mono text-xs">4-Pod Python Decimal + MCP</td>
+                <td class="py-4 px-5 font-mono text-xs">4-place fixed Decimal</td>
+                <td class="py-4 px-5">Account ••••6070: $10,840.07 NAV, +$178.00 harvests (3/3), +$10.55/d net Θ</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-mono font-bold text-slate-950">quic-ledger</td>
+                <td class="py-4 px-5 font-mono text-xs">Shared Ruby Gem + Go Module</td>
+                <td class="py-4 px-5 font-mono text-xs">Canonical State Machine</td>
+                <td class="py-4 px-5">10 / 10 cross-language golden vectors enforcing SUM(dr) == SUM(cr)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-300 bg-white py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">Quic Systems LLC</a>. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../v1-institutional-umbrella/index.html" class="hover:text-slate-950">← V1 Umbrella</a>
+        <a href="../v3-interactive-ecosystem-command/index.html" class="hover:text-emerald-800 font-semibold">V3 Command Hub →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const batches = {
+      all: { contract: '3 / 3 Closed BCCS Harvests (>= 50% Rule)', open: '$341.0000', close: '-$163.0000', cents: 17800 },
+      spy: { contract: 'CLOSE 1x SPY 2027-01-15 -$735C/+$740C (+54.14%)', open: '$133.0000', close: '-$61.0000', cents: 7200 },
+      iwm: { contract: 'CLOSE 1x IWM 2027-01-15 -$275C/+$280C (+50.00%)', open: '$110.0000', close: '-$55.0000', cents: 5500 },
+      qqq: { contract: 'CLOSE 1x QQQ 2026-12-31 -$675C/+$679C (+52.04%)', open: '$98.0000', close: '-$47.0000', cents: 5100 }
+    };
+
+    function fmtUsd(cents) {
+      return '+$' + (cents / 100).toFixed(2);
+    }
+
+    function setFlowBatch(key) {
+      const b = batches[key];
+      const tax = Math.floor(b.cents * 0.30);
+      const groc = Math.floor(b.cents * 0.40);
+      const save = b.cents - tax - groc; // Exact remainder guarantees 0-cent drift!
+
+      document.getElementById('flow-contract').textContent = b.contract;
+      document.getElementById('flow-open').textContent = b.open;
+      document.getElementById('flow-close').textContent = b.close;
+      document.getElementById('flow-alpha').textContent = '+$' + (b.cents / 100).toFixed(4);
+      document.getElementById('flow-cents').textContent = b.cents.toLocaleString() + ' _cents == $' + (b.cents / 100).toFixed(4);
+      document.getElementById('flow-dr').textContent = b.cents.toLocaleString() + '¢';
+      document.getElementById('flow-cr').textContent = b.cents.toLocaleString() + '¢';
+      document.getElementById('env-tax').textContent = fmtUsd(tax);
+      document.getElementById('env-groc').textContent = fmtUsd(groc);
+      document.getElementById('env-save').textContent = fmtUsd(save);
+
+      document.querySelectorAll('[data-fbtn]').forEach((btn) => {
+        const active = btn.dataset.fbtn === key;
+        btn.className = active
+          ? 'px-3.5 py-2 rounded-lg bg-slate-950 text-white font-bold transition'
+          : 'px-3.5 py-2 rounded-lg bg-white text-slate-800 border border-slate-300 hover:border-slate-900 transition';
+      });
+    }
+
+    setFlowBatch('all');
+  </script>
+</body>
+</html>
