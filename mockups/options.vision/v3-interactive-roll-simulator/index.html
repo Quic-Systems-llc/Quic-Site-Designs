@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>options.vision — V3 Interactive Option Roll, Assignment &amp; Wash-Sale Simulator | Quic Systems LLC</title>
+  <meta name="description" content="Product-led interactive option lifecycle simulator for options.vision: step through STO opening, RollLink adjustment, >= 50% BTC harvest vs. IRS Pub 550 put assignment basis transfer, and IRS § 1091 wash-sale quarantine enforcement." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070B16] text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-[#070B16]/95 border-b border-indigo-500/25 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs uppercase tracking-widest text-indigo-400 font-semibold">options.vision • V3 Lifecycle Simulator</span>
+        </a>
+        <span class="hidden sm:inline text-slate-700">|</span>
+        <span class="hidden sm:inline font-mono text-[11px] text-emerald-400">Account ••••6070 • Chain #RC-189 State Machine</span>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Gallery</a>
+        <a href="../v1-roll-chain-terminal/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V1 Roll Terminal</a>
+        <a href="../v2-swiss-audit-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-emerald-300 border border-slate-800">V2 Swiss Tax Audit</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/50 font-bold">V3 Lifecycle Simulator</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Product-Led Interactive Lifecycle Workbench Hero -->
+  <section class="relative overflow-hidden py-10 lg:py-14 border-b border-slate-800 bg-terminal-grid">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[840px] h-[320px] bg-gradient-to-r from-indigo-500/15 via-cyan-500/15 to-emerald-500/15 blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 font-mono text-xs text-indigo-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>INTERACTIVE POSTGRESQL LIFECYCLE SIMULATOR • QUIC-LEDGER DECIMAL(15,6)</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+            Watch Rolls &amp; Assignments<br />
+            <span class="font-serif italic font-normal text-indigo-300">Balance Live in Double-Entry.</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Click through each lifecycle action below to see how <strong>options.vision</strong> ingests <span class="font-mono text-cyan-300">SHA-256</span> brokerage events, chains defensive rolls via <span class="font-mono text-indigo-300">RollLink</span>, branches cleanly between a <span class="font-mono text-emerald-400">&gt;= 50% Profit Harvest</span> and an <span class="font-mono text-cyan-300">IRS Pub 550 Put Assignment</span>, and enforces 30-day <span class="font-mono text-rose-300">IRS § 1091</span> wash-sale locks.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator Window -->
+      <div class="rounded-3xl bg-[#0B1120] border border-indigo-500/40 shadow-2xl overflow-hidden">
+        <!-- Window Top Chrome + Lifecycle Step Controls -->
+        <div class="p-4 sm:p-6 bg-slate-950/95 border-b border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 font-mono text-xs text-slate-400">options.vision://simulator/chain-RC-189 (Account ••••6070)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <button type="button" onclick="triggerWashGuard()" id="btn-wash" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 font-bold transition">
+                ⚡ Test § 1091 Wash-Sale Guard
+              </button>
+              <button type="button" onclick="resetSimulator()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Primary Lifecycle Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+            <button type="button" onclick="runStep('step1')" data-sbtn="step1" class="text-left p-3.5 rounded-xl bg-indigo-500/20 border border-indigo-400 text-white transition">
+              <div class="flex justify-between items-center text-[10px] text-cyan-300 font-bold">
+                <span>STEP 01 • OPEN</span>
+                <span>+$1.450000 cr</span>
+              </div>
+              <div class="mt-1 font-bold text-sm">STO Short Put ($118P)</div>
+              <div class="mt-0.5 text-[11px] text-slate-300">SHA-256 + PositionLot #PL-701</div>
+            </button>
+
+            <button type="button" onclick="runStep('step2')" data-sbtn="step2" class="text-left p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-indigo-400/60 text-slate-200 transition">
+              <div class="flex justify-between items-center text-[10px] text-indigo-300 font-bold">
+                <span>STEP 02 • ROLL OUT &amp; DOWN</span>
+                <span>+$0.350000 net</span>
+              </div>
+              <div class="mt-1 font-bold text-sm">BTC $118P + STO $115P</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">RollLink #RL-41 + TaxLot #TL-881</div>
+            </button>
+
+            <button type="button" onclick="runStep('step3_harvest')" data-sbtn="step3_harvest" class="text-left p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 text-slate-200 transition">
+              <div class="flex justify-between items-center text-[10px] text-emerald-400 font-bold">
+                <span>STEP 03A • HARVEST BRANCH</span>
+                <span>+54.17% BTC</span>
+              </div>
+              <div class="mt-1 font-bold text-sm">&gt;= 50% Profit Harvest</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Closes #RC-189 (+$125.000000)</div>
+            </button>
+
+            <button type="button" onclick="runStep('step3_assign')" data-sbtn="step3_assign" class="text-left p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/60 text-slate-200 transition">
+              <div class="flex justify-between items-center text-[10px] text-cyan-300 font-bold">
+                <span>STEP 03B • ASSIGN BRANCH</span>
+                <span>IRS PUB 550</span>
+              </div>
+              <div class="mt-1 font-bold text-sm">Put Assigned → 100 Sh</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Basis $115.00 → $113.800000/sh</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Wash-Sale Guard Banner (Hidden until triggered) -->
+        <div id="wash-alert" class="hidden mx-4 sm:mx-6 mt-5 p-4 rounded-2xl bg-rose-950/70 border border-rose-500/50 font-mono text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-rose-300">✕ PRE-TRADE &amp; INGESTION GUARDRAIL FIRED: IRS § 1091 30-DAY QUARANTINE</span>
+            <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">0 WASH VIOLATIONS PRESERVED ✓</span>
+          </div>
+          <p class="font-sans text-slate-200 leading-relaxed">
+            Simulated ticket <span class="font-mono text-rose-200 font-semibold">STO -1 SOFI  270115P00014000</span> (substantially identical short put replacement) intercepted! <span class="font-mono text-white">SOFI</span> has an active 30-calendar-day loss quarantine window through <span class="font-mono text-amber-300">2027-01-03</span> alongside <span class="font-mono text-slate-300">NKE, VALE, IBIT (2027-01-02)</span> and watch locks on <span class="font-mono text-slate-300">FCX (2027-01-09)</span> &amp; <span class="font-mono text-slate-300">SCHD (2027-01-13)</span>. Order blocked before creating a disallowed Schedule D basis deferral.
+          </p>
+        </div>
+
+        <!-- Simulator Live State Telemetry Body -->
+        <div class="p-4 sm:p-6 space-y-6 font-mono text-xs tabular-nums">
+          <!-- 4-Card Live Campaign KPI Readout -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">RollChain #RC-189 Status</div>
+              <div id="sim-status" class="mt-1 text-base sm:text-lg font-bold text-cyan-300">OPEN (STEP 1/3)</div>
+              <div id="sim-events" class="mt-0.5 text-[11px] text-slate-400">1 SHA-256 event committed</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">Cumulative Net Credits</div>
+              <div id="sim-credits" class="mt-1 text-base sm:text-lg font-bold text-emerald-400">+$145.000000</div>
+              <div id="sim-breakeven" class="mt-0.5 text-[11px] text-slate-300">Campaign B/E: $116.550000/sh</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">Statutory Realized P&amp;L</div>
+              <div id="sim-realized" class="mt-1 text-base sm:text-lg font-bold text-white">$0.000000</div>
+              <div id="sim-taxlot-sub" class="mt-0.5 text-[11px] text-slate-400">0 closed TaxLots</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-emerald-500/30">
+              <div class="text-[10px] text-slate-400 uppercase">Collateral / Equity Basis</div>
+              <div id="sim-collateral" class="mt-1 text-base sm:text-lg font-bold text-indigo-300">$11,800.000000 Lock</div>
+              <div class="mt-0.5 text-[11px] text-emerald-400">SUM(dr) == SUM(cr) ✓</div>
+            </div>
+          </div>
+
+          <!-- Two-Column Database State Inspector: Left (Events + Lots + RollLinks) | Right (Balanced LedgerEntries) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Left: Active PostgreSQL Rows -->
+            <div class="lg:col-span-6 rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <span class="font-bold text-white">POSTGRESQL LOT &amp; ROLL-LINK STATE</span>
+                <span id="sim-hash" class="text-[11px] text-cyan-300 truncate max-w-[210px]">sha256:3b81f04e9c12a77d...</span>
+              </div>
+              <div id="sim-db-rows" class="space-y-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Right: Balanced Double-Entry Ledger Postings -->
+            <div class="lg:col-span-6 rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <span class="font-bold text-emerald-400">STEP LEDGER_ENTRIES COMMIT</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[11px]">VARIANCE: $0.000000</span>
+              </div>
+              <div class="border border-slate-800 rounded-xl overflow-hidden">
+                <table class="w-full text-left border-collapse text-[11px]">
+                  <thead>
+                    <tr class="bg-slate-900 text-slate-400 border-b border-slate-800">
+                      <th class="py-2 px-3">account_type</th>
+                      <th class="py-2 px-3 text-right">debit ($)</th>
+                      <th class="py-2 px-3 text-right">credit ($)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sim-ledger-body" class="divide-y divide-slate-800/80">
+                    <!-- Populated by JS -->
+                  </tbody>
+                  <tfoot id="sim-ledger-foot" class="bg-slate-900 font-bold text-emerald-400 border-t border-slate-700">
+                    <!-- Populated by JS -->
+                  </tfoot>
+                </table>
+              </div>
+              <p id="sim-narrative" class="font-sans text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supporting Section: Desk Telemetry & Architectural Guarantees -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+        <div class="font-mono text-xs text-cyan-300 font-bold">01 • TWO-TIER EVENT LINEAGE</div>
+        <h2 class="text-lg font-bold text-white">Idempotent SHA-256 Event Replay</h2>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Every upstream execution, busted trade, or OCC option assignment lands first in <span class="font-mono text-slate-200">raw_brokerage_events</span> with <span class="font-mono text-slate-200">event_version</span> and <span class="font-mono text-slate-200">superseded_by_id</span> pointers—eliminating manual CSV surgery forever.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+        <div class="font-mono text-xs text-indigo-300 font-bold">02 • IRS PUB 550 &amp; IRC § 1256</div>
+        <h2 class="text-lg font-bold text-white">Zero Assignment Basis Mistakes</h2>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Whether harvesting <span class="font-mono text-emerald-400">&gt;= 50%</span> index credit spreads (<span class="font-mono">SPY +54.14%</span>, <span class="font-mono">QQQ +52.04%</span>, <span class="font-mono">IWM +50.00%</span>) or taking 100-share Wheel assignment, statutory basis transfers automatically with zero floating-point math.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+        <div class="font-mono text-xs text-emerald-400 font-bold">03 • CONTINUOUS SNAPSHOT PARITY</div>
+        <h2 class="text-lg font-bold text-white">Verified $0.000000 Account Drift</h2>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Every night, <span class="font-mono text-slate-200">broker_position_snapshots</span> asserts exact quantity and cost-basis equality against open <span class="font-mono text-slate-200">position_lots</span> across <span class="font-mono text-white">Account ••••6070</span> (<span class="font-mono">$10,840.07</span> NAV).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-800 bg-[#04060D] py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved. Verified telemetry: Account ••••6070.</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../index.html" class="hover:text-white">← Back to options.vision Gallery</a>
+        <a href="../../../index.html" class="hover:text-emerald-300">Root Design Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const simStates = {
+      reset: {
+        status: 'READY (0 EVENTS)',
+        events: 'Click Step 01 to ingest first fill',
+        credits: '$0.000000',
+        breakeven: 'Campaign B/E: —',
+        realized: '$0.000000',
+        taxlotSub: '0 closed TaxLots',
+        collateral: '$0.000000 Lock',
+        hash: 'Awaiting RawBrokerageEvent...',
+        dbRows: [
+          ['raw_brokerage_events', ' IDLE ', '0 rows committed in simulation sandbox'],
+          ['position_lots & tax_lots', ' CLEAN ', 'broker_position_snapshots variance == $0.000000'],
+          ['irs_1091_quarantine', ' ARMED ', '6 active blocks: NKE, VALE, IBIT, SOFI, FCX, SCHD']
+        ],
+        entries: [
+          ['No uncommitted postings', '0.000000', '0.000000']
+        ],
+        total: '0.000000',
+        narrative: 'Sandbox reset. Click Step 01 (STO Short Put) above to watch options.vision ingest an immutable SHA-256 fill and open RollChain #RC-189.'
+      },
+      step1: {
+        status: 'OPEN (STEP 1/3)',
+        events: '1 SHA-256 event committed',
+        credits: '+$145.000000',
+        breakeven: 'Campaign B/E: $116.550000/sh',
+        realized: '$0.000000',
+        taxlotSub: 'Deferred until close/roll/assign',
+        collateral: '$11,800.000000 Lock',
+        hash: 'sha256:3b81f04e9c12a77d50e4c819',
+        dbRows: [
+          ['raw_brokerage_events', 'INSERT', 'evt_189_sto_118p • OCC: NVDA  261120P00118000 (v1)'],
+          ['roll_chains #RC-189', 'OPEN', 'Short 1x NVDA $118.00P @ +$1.450000 net credit'],
+          ['position_lots #PL-701', '1.000000 ct', 'initial_qty: 1.000000 • cost_basis_per_unit: $145.000000 cr']
+        ],
+        entries: [
+          ['Asset:BrokerageCash:Acct_6070', '145.000000', '0.000000'],
+          ['Asset:OptionCollateralReserve', '11800.000000', '0.000000'],
+          ['Liability:ShortPut:NVDA_118P', '0.000000', '145.000000'],
+          ['Asset:UnencumberedCash:Acct_6070', '0.000000', '11800.000000']
+        ],
+        total: '11945.000000',
+        narrative: 'Step 01 Complete: STO -1 NVDA $118.00 Put collects +$145.000000 net credit after fees and locks $11,800.000000 cash-secured collateral. Click Step 02 to roll out and down.'
+      },
+      step2: {
+        status: 'ROLLED (STEP 2/3)',
+        events: '2 SHA-256 events • RollLink #RL-41',
+        credits: '+$180.000000',
+        breakeven: 'Campaign B/E: $113.200000/sh',
+        realized: '+$60.000000',
+        taxlotSub: '1 closed TaxLot (#TL-881 FIFO)',
+        collateral: '$11,500.000000 Lock',
+        hash: 'sha256:6e92d15a4f83c01b72e5d930',
+        dbRows: [
+          ['tax_lots #TL-881', '+$60.000000', 'Closed $118P: +$145.000000 cr - $85.000000 BTC dr (FIFO)'],
+          ['roll_links #RL-41', 'LINKED', 'closed_tax_lot #TL-881 → opened_position_lot #PL-742'],
+          ['position_lots #PL-742', '1.000000 ct', 'New STO NVDA $115.00P @ +$120.000000 cr ($300 col freed)']
+        ],
+        entries: [
+          ['Liability:ShortPut:NVDA_118P', '145.000000', '0.000000'],
+          ['Asset:BrokerageCash (Net Roll Cr)', '35.000000', '0.000000'],
+          ['Asset:UnencumberedCash (Col Step)', '300.000000', '0.000000'],
+          ['Liability:ShortPut:NVDA_115P', '0.000000', '120.000000'],
+          ['Revenue:RealizedGain:ShortTerm', '0.000000', '60.000000'],
+          ['Asset:OptionCollateralReserve', '0.000000', '300.000000']
+        ],
+        total: '480.000000',
+        narrative: 'Step 02 Complete: Rolled Out & Down ($118P → $115P) for +$0.350000 net credit. Statutory TaxLot #TL-881 locks +$60.000000 realized gain while RollChain #RC-189 lowers economic break-even to $113.200000/sh. Now compare Step 03A vs. Step 03B!'
+      },
+      step3_harvest: {
+        status: 'CLOSED • HARVESTED',
+        events: '3 SHA-256 events • >= 50% Rule',
+        credits: '+$125.000000 Net',
+        breakeven: '0 Open Exposure ($11.5k Freed)',
+        realized: '+$125.000000',
+        taxlotSub: '2 TaxLots (#TL-881 + #TL-899)',
+        collateral: '$0.000000 Lock',
+        hash: 'sha256:9a44c7120e38b5d160f2a811',
+        dbRows: [
+          ['tax_lots #TL-899', '+$65.000000', 'BTC $115P @ -$55.000000 dr (+54.17% harvest of $120 cr)'],
+          ['roll_chains #RC-189', 'CLOSED', 'Total Realized: +$60.000000 + +$65.000000 == +$125.000000'],
+          ['broker_position_snapshots', 'PARITY ✓', '0.000000 open contracts • $11,500.000000 cash released']
+        ],
+        entries: [
+          ['Liability:ShortPut:NVDA_115P', '120.000000', '0.000000'],
+          ['Asset:UnencumberedCash:Acct_6070', '11500.000000', '0.000000'],
+          ['Asset:BrokerageCash:Acct_6070', '0.000000', '55.000000'],
+          ['Revenue:RealizedGain:ShortTerm', '0.000000', '65.000000'],
+          ['Asset:OptionCollateralReserve', '0.000000', '11500.000000']
+        ],
+        total: '11620.000000',
+        narrative: 'Branch 03A (>= 50% Profit Harvest): BTC closes the rolled $115P at $0.550000 debit (+54.17% profit), realizing +$125.000000 across two CPA-ready Short-Term FIFO TaxLots. Click Step 03B to compare Put Assignment!'
+      },
+      step3_assign: {
+        status: 'ASSIGNED • 100 SHARES',
+        events: '3 SHA-256 events • IRS Pub 550',
+        credits: '+$180.000000',
+        breakeven: 'Econ $113.20 vs. IRS $113.80/sh',
+        realized: '+$60.000000 (Roll 1)',
+        taxlotSub: '$120.000000 folded into stock lot',
+        collateral: '$11,380.000000 Stock Basis',
+        hash: 'sha256:7d2e94c8f1103b6a95e2c714',
+        dbRows: [
+          ['position_lots #PL-742', 'ASSIGNED', 'NVDA $115P closed via OCC exercise notice (0.000000 rem)'],
+          ['position_lots #PL-790', '100.000000 sh', 'IRS Pub 550 Basis: ($11,500 - $120 put cr) = $113.800000/sh'],
+          ['roll_chains #RC-189', 'WHEEL READY', 'Economic B/E $113.200000/sh; ready for Covered Call overlay']
+        ],
+        entries: [
+          ['Asset:EquityLot:NVDA_PL790', '11380.000000', '0.000000'],
+          ['Liability:ShortPut:NVDA_115P', '120.000000', '0.000000'],
+          ['Asset:OptionCollateralReserve', '0.000000', '11500.000000']
+        ],
+        total: '11500.000000',
+        narrative: 'Branch 03B (IRS Pub 550 Put Assignment): Instead of taxing the $120.000000 short put separately, options.vision automatically reduces the 100-share NVDA PositionLot cost_basis_per_unit from $115.000000 to $113.800000/sh while keeping Roll 1 TaxLot #TL-881 (+$60.000000) intact.'
+      }
+    };
+
+    function renderSimState(key) {
+      const s = simStates[key];
+      document.getElementById('sim-status').textContent = s.status;
+      document.getElementById('sim-events').textContent = s.events;
+      document.getElementById('sim-credits').textContent = s.credits;
+      document.getElementById('sim-breakeven').textContent = s.breakeven;
+      document.getElementById('sim-realized').textContent = s.realized;
+      document.getElementById('sim-taxlot-sub').textContent = s.taxlotSub;
+      document.getElementById('sim-collateral').textContent = s.collateral;
+      document.getElementById('sim-hash').textContent = s.hash;
+      document.getElementById('sim-narrative').textContent = s.narrative;
+
+      document.getElementById('sim-db-rows').innerHTML = s.dbRows.map(([tbl, badge, desc]) => `
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-cyan-300">${tbl}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-[10px] font-bold text-emerald-300">${badge}</span>
+          </div>
+          <div class="text-[11px] text-slate-300">${desc}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('sim-ledger-body').innerHTML = s.entries.map(([acct, dr, cr]) => `
+        <tr>
+          <td class="py-2 px-3 text-slate-200">${acct}</td>
+          <td class="py-2 px-3 text-right ${dr !== '0.000000' ? 'text-cyan-300 font-semibold' : 'text-slate-600'}">${dr}</td>
+          <td class="py-2 px-3 text-right ${cr !== '0.000000' ? 'text-emerald-400 font-semibold' : 'text-slate-600'}">${cr}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('sim-ledger-foot').innerHTML = `
+        <tr>
+          <td class="py-2 px-3">SUM(DEBITS) == SUM(CREDITS)</td>
+          <td class="py-2 px-3 text-right">${s.total}</td>
+          <td class="py-2 px-3 text-right">${s.total}</td>
+        </tr>
+      `;
+
+      document.querySelectorAll('[data-sbtn]').forEach((btn) => {
+        const active = btn.dataset.sbtn === key;
+        btn.className = active
+          ? 'text-left p-3.5 rounded-xl bg-indigo-500/25 border border-indigo-400 text-white shadow-lg shadow-indigo-500/10 transition'
+          : 'text-left p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-indigo-400/60 text-slate-200 transition';
+      });
+    }
+
+    function runStep(stepKey) {
+      renderSimState(stepKey);
+    }
+
+    function triggerWashGuard() {
+      const el = document.getElementById('wash-alert');
+      el.classList.toggle('hidden');
+    }
+
+    function resetSimulator() {
+      document.getElementById('wash-alert').classList.add('hidden');
+      renderSimState('reset');
+    }
+
+    renderSimState('step1');
+  </script>
+</body>
+</html>

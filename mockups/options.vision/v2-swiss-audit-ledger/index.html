@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>options.vision — V2 Swiss Two-Tier Ingestion &amp; CPA Tax-Lot Audit Ledger | Quic Systems LLC</title>
+  <meta name="description" content="Swiss editorial tax-lot audit ledger for options.vision featuring an interactive 3-stage RawBrokerageEvent SHA-256 to BrokerageOrder to balanced LedgerEntry proof inspector and 6-platform competitor matrix." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF9F5] text-slate-900 font-sans antialiased selection:bg-emerald-200 selection:text-slate-950 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-slate-950/95 text-slate-100 border-b border-slate-800 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 font-semibold">options.vision • V2 Swiss Tax Audit</span>
+        </a>
+        <span class="hidden sm:inline text-slate-700">|</span>
+        <span class="hidden sm:inline font-mono text-[11px] text-slate-400">QuicFinancialCore::ImmutableRecord • decimal(15,6)</span>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Gallery</a>
+        <a href="../v1-roll-chain-terminal/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V1 Roll Terminal</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 font-bold">V2 Swiss Tax Audit</a>
+        <a href="../v3-interactive-roll-simulator/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-indigo-300 border border-slate-800">V3 Lifecycle Simulator</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Swiss Hairline Masthead -->
+  <header class="border-b border-slate-900/15 bg-[#FAF9F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="options.vision" class="w-7 h-7" />
+        <span class="font-bold text-lg tracking-tight text-slate-950">options.vision</span>
+        <span class="px-2 py-0.5 bg-slate-900 text-white font-mono text-[10px] uppercase tracking-wider">CPA &amp; Institutional Audit Specification</span>
+      </div>
+      <div class="flex items-center gap-6 font-mono text-xs text-slate-600">
+        <a href="#proof-inspector" class="hover:text-slate-950 underline-offset-4 hover:underline">§1 3-Stage Ingestion Proof</a>
+        <a href="#dual-lens" class="hover:text-slate-950 underline-offset-4 hover:underline">§2 Economic vs. Statutory</a>
+        <a href="#competitor-matrix" class="hover:text-slate-950 underline-offset-4 hover:underline">§3 Competitor Matrix</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Swiss Hero -->
+  <section class="border-b border-slate-900/15 bg-swiss-grid py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-4xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-slate-900/20 font-mono text-xs text-slate-800 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span>RAILS 8.1 + POSTGRESQL • TWO-TIER SHA-256 BROKERAGE INGESTION • ACCOUNT ••••6070</span>
+        </div>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-slate-950 leading-[1.02] tracking-tight">
+          From Raw Brokerage Payload to CPA Tax Return—<span class="italic text-emerald-700">Without a Single CSV.</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl">
+          Single-entry option journals lose pennies on regulatory fee roundings, scramble basis on put assignments, and misclassify broad-based index spreads. <strong>options.vision</strong> preserves every upstream API fill in immutable <span class="font-mono text-sm bg-white border border-slate-300 px-1.5 py-0.5 rounded">raw_brokerage_events</span> rows hashed with <span class="font-mono text-sm">SHA-256</span> and proves <span class="font-mono text-sm font-bold text-emerald-800">SUM(debits) == SUM(credits)</span> to six decimal places.
+        </p>
+      </div>
+
+      <!-- 4-Column 1px Hairline Audit Invariant Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-900/20 border border-slate-900/25 rounded-2xl overflow-hidden font-mono tabular-nums shadow-sm">
+        <div class="bg-white p-5">
+          <div class="text-[10px] text-slate-500 uppercase">Tier-1 Event Lineage</div>
+          <div class="mt-1 text-xl font-bold text-slate-950">SHA-256 JSONB</div>
+          <div class="mt-1 text-xs text-emerald-700">event_version + superseded_by_id</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-[10px] text-slate-500 uppercase">Order Fee Identity</div>
+          <div class="mt-1 text-xl font-bold text-slate-950">decimal(15,6)</div>
+          <div class="mt-1 text-xs text-slate-600">|net| == |prem - reg - ct - gold|</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-[10px] text-slate-500 uppercase">Double-Entry Kernel</div>
+          <div class="mt-1 text-xl font-bold text-emerald-700">$0.000000 Drift</div>
+          <div class="mt-1 text-xs text-slate-600">QuicFinancialCore::DoubleEntry</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-[10px] text-slate-500 uppercase">Statutory Tax Coverage</div>
+          <div class="mt-1 text-xl font-bold text-slate-950">FIFO + § 1256</div>
+          <div class="mt-1 text-xs text-emerald-700">Pub 550 Basis + § 1091 Guard</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <!-- Section 1: Interactive 3-Stage Ingestion-to-Ledger Proof Inspector -->
+    <section id="proof-inspector" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs uppercase tracking-widest text-emerald-700 mb-1">§1 • Interactive Two-Tier Ingestion &amp; Double-Entry Audit</div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">Click Any Execution to Trace Its 3-Stage Mathematical Proof</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Select a verified derivatives execution below to inspect Stage 1 (<span class="font-mono text-slate-900">RawBrokerageEvent</span>), Stage 2 (<span class="font-mono text-slate-900">BrokerageOrder</span> + 21-char OCC legs &amp; fee check), and Stage 3 (balanced <span class="font-mono text-slate-900">LedgerEntry</span> postings + statutory <span class="font-mono text-slate-900">TaxLot</span>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Execution Selector Pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs tabular-nums">
+        <button type="button" onclick="inspectExecution(0)" data-ebtn="0" class="text-left p-4 rounded-xl bg-slate-950 text-white border border-slate-950 shadow transition">
+          <div class="flex justify-between items-center text-[11px] text-emerald-400 font-bold">
+            <span>#RC-204 • BTC HARVEST</span>
+            <span>+54.14%</span>
+          </div>
+          <div class="mt-1 text-sm font-bold">SPY -$735C / +$740C</div>
+          <div class="mt-0.5 text-[11px] text-slate-400">Short-Term FIFO: +$72.000000</div>
+        </button>
+
+        <button type="button" onclick="inspectExecution(1)" data-ebtn="1" class="text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-900 transition">
+          <div class="flex justify-between items-center text-[11px] text-emerald-700 font-bold">
+            <span>#RC-205 • BTC HARVEST</span>
+            <span>+52.04%</span>
+          </div>
+          <div class="mt-1 text-sm font-bold">QQQ -$675C / +$679C</div>
+          <div class="mt-0.5 text-[11px] text-slate-500">Short-Term FIFO: +$51.000000</div>
+        </button>
+
+        <button type="button" onclick="inspectExecution(2)" data-ebtn="2" class="text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-900 transition">
+          <div class="flex justify-between items-center text-[11px] text-indigo-700 font-bold">
+            <span>#RC-212 • § 1256 60/40</span>
+            <span>FORM 6781</span>
+          </div>
+          <div class="mt-1 text-sm font-bold">SPXW -$6175C / +$6185C</div>
+          <div class="mt-0.5 text-[11px] text-slate-500">+$260.000000 ($156 LT / $104 ST)</div>
+        </button>
+
+        <button type="button" onclick="inspectExecution(3)" data-ebtn="3" class="text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-900 transition">
+          <div class="flex justify-between items-center text-[11px] text-cyan-800 font-bold">
+            <span>#RC-189 • PUB 550 ASSIGN</span>
+            <span>100 SHARES</span>
+          </div>
+          <div class="mt-1 text-sm font-bold">NVDA $115.00P Assigned</div>
+          <div class="mt-0.5 text-[11px] text-slate-500">Basis $115.00 → $113.800000/sh</div>
+        </button>
+      </div>
+
+      <!-- 3-Column Exposed Hairline Proof Pipeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-px bg-slate-900/25 border border-slate-900/25 rounded-2xl overflow-hidden shadow-md font-mono text-xs tabular-nums">
+
+        <!-- Stage 1: RawBrokerageEvent -->
+        <div class="bg-white p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <span class="font-bold text-slate-950">STAGE 01 • raw_brokerage_events</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-bold text-[11px]">IMMUTABLE</span>
+            </div>
+            <div id="s1-meta" class="space-y-1.5 text-[11px] text-slate-700">
+              <!-- Populated by JS -->
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950 text-emerald-300 overflow-x-auto text-[11px] leading-relaxed">
+              <pre id="s1-json" class="whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200 text-[11px] font-sans text-slate-600">
+            Upstream webhook/API JSONB is hashed with <span class="font-mono text-slate-900">SHA-256</span> prior to normalization. Replay is 100% idempotent.
+          </div>
+        </div>
+
+        <!-- Stage 2: BrokerageOrder + Legs Fee Check -->
+        <div class="bg-[#FAF9F5] p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-300 pb-3">
+              <span class="font-bold text-slate-950">STAGE 02 • brokerage_orders</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[11px]">FEE CHECK ✓</span>
+            </div>
+            <div id="s2-legs" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+            <div id="s2-fees" class="p-3.5 rounded-xl bg-white border border-slate-300 space-y-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div id="s2-invariant" class="p-2.5 rounded-lg bg-emerald-950 text-emerald-300 text-[11px] font-semibold">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Stage 3: LedgerEntry + Statutory TaxLot -->
+        <div class="bg-slate-950 text-slate-100 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="font-bold text-emerald-400">STAGE 03 • ledger_entries &amp; tax_lots</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[11px]">SUM(DR)==SUM(CR)</span>
+            </div>
+
+            <div class="border border-slate-800 rounded-xl overflow-hidden">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="bg-slate-900 text-slate-400 border-b border-slate-800">
+                    <th class="py-2 px-2.5">account_type</th>
+                    <th class="py-2 px-2.5 text-right">debit</th>
+                    <th class="py-2 px-2.5 text-right">credit</th>
+                  </tr>
+                </thead>
+                <tbody id="s3-entries" class="divide-y divide-slate-800/80">
+                  <!-- Populated by JS -->
+                </tbody>
+                <tfoot id="s3-foot" class="bg-slate-900 font-bold text-emerald-400 border-t border-slate-700">
+                  <!-- Populated by JS -->
+                </tfoot>
+              </table>
+            </div>
+
+            <div id="s3-taxlot" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] font-sans text-slate-400">
+            Posted via <span class="font-mono text-slate-200">QuicFinancialCore::ImmutableRecord</span>; mutations require append-only reversal entries.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 2: Dual-Lens Accounting Explainer (RollChain DAG vs. Statutory TaxLot) -->
+    <section id="dual-lens" class="rounded-3xl bg-white border border-slate-900/20 p-6 sm:p-10 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-1">§2 • Why Traders and CPAs Need Separate Views of the Same Ledger</div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">Dual-Lens Attribution on One Immutable Source of Truth</h2>
+        </div>
+        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-[#FAF9F5] border border-slate-300 text-slate-800">Zero Duplicate Data Entry</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-[#FAF9F5] border border-slate-300 space-y-3">
+          <div class="font-mono text-xs font-bold text-cyan-800 uppercase">LENS A • TRADER ECONOMIC CAMPAIGN (roll_chains → roll_links)</div>
+          <h3 class="text-xl font-bold text-slate-950">Cumulative Net Credit &amp; Adjusted Break-Even</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            When you roll a short put down from <span class="font-mono">$118P → $115P</span>, take assignment of <span class="font-mono">100</span> shares, and overlay a <span class="font-mono">$122C</span> covered call (<span class="font-mono">#RC-189</span>), your trading desk needs to know your true campaign break-even (<span class="font-mono font-bold text-slate-950">$111.550000/sh</span>) and total net premium collected (<span class="font-mono font-bold text-emerald-700">+$345.000000</span>) across every linked leg.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#FAF9F5] border border-slate-300 space-y-3">
+          <div class="font-mono text-xs font-bold text-emerald-800 uppercase">LENS B • CPA STATUTORY COMPLIANCE (tax_lots &amp; position_lots)</div>
+          <h3 class="text-xl font-bold text-slate-950">Form 8949 FIFO, Form 6781 § 1256 &amp; IRS Pub 550</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            The IRS taxes each closed leg separately—except when <span class="font-mono">IRS Pub 550</span> folds an assigned option's premium (<span class="font-mono">$120.000000</span>) into the acquired stock's <span class="font-mono">cost_basis_per_unit</span> (<span class="font-mono font-bold text-slate-950">$113.800000/sh</span>), <span class="font-mono">IRC § 1256</span> splits index contracts <span class="font-mono">60/40</span>, or <span class="font-mono">IRS § 1091</span> defers a 30-day replacement loss. <strong>options.vision</strong> computes both lenses simultaneously.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 6-Platform Competitor Comparison Matrix -->
+    <section id="competitor-matrix" class="space-y-6">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-emerald-700 mb-1">§3 • Market &amp; Architectural Teardown</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">How <span class="font-mono text-2xl sm:text-3xl">options.vision</span> Outclasses Legacy Trackers &amp; Spreadsheets</h2>
+      </div>
+
+      <div class="bg-white border border-slate-900/25 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/20 bg-[#F4F2EC] font-mono text-[11px] uppercase text-slate-700">
+                <th class="py-3.5 px-4">Capability / Invariant</th>
+                <th class="py-3.5 px-4 bg-emerald-950 text-emerald-300">options.vision ★</th>
+                <th class="py-3.5 px-4">TraderSync</th>
+                <th class="py-3.5 px-4">Wingman</th>
+                <th class="py-3.5 px-4">OptionStrat</th>
+                <th class="py-3.5 px-4">TradeZella</th>
+                <th class="py-3.5 px-4">Spreadsheets</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-800">
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Two-Tier SHA-256 Event Lineage</td>
+                <td class="py-3.5 px-4 bg-emerald-50/70 font-mono font-bold text-emerald-800">✓ raw_brokerage_events</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Mutable CSV/sync</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Mutable import</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ No broker ledger</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Mutable import</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ Manual copy-paste</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Double-Entry SUM(dr) == SUM(cr)</td>
+                <td class="py-3.5 px-4 bg-emerald-50/70 font-mono font-bold text-emerald-800">✓ decimal(15,6) Kernel</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ Single-entry</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ Single-entry</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ Float payoffs only</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ Single-entry</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ IEEE-754 floats</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Multi-Leg RollChain DAG Attribution</td>
+                <td class="py-3.5 px-4 bg-emerald-50/70 font-mono font-bold text-emerald-800">✓ roll_chains → roll_links</td>
+                <td class="py-3.5 px-4 text-amber-700">Manual grouping</td>
+                <td class="py-3.5 px-4 text-amber-700">Heuristic grouping</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Pre-trade modeler</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Breaks on diagonals</td>
+                <td class="py-3.5 px-4 text-amber-700">Fragile VLOOKUPs</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">IRS Pub 550 Assignment Basis Transfer</td>
+                <td class="py-3.5 px-4 bg-emerald-50/70 font-mono font-bold text-emerald-800">✓ Automatic equity lot</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Manual basis edit</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Campaign-only view</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Unsupported</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Unsupported</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ High audit-error risk</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">IRC § 1256 60/40 &amp; § 1091 Wash Guard</td>
+                <td class="py-3.5 px-4 bg-emerald-50/70 font-mono font-bold text-emerald-800">✓ Form 6781 + 30d Lock</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ No tax-lot engine</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ No § 1091 lock</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ Unsupported</td>
+                <td class="py-3.5 px-4 text-slate-500">✕ No tax-lot engine</td>
+                <td class="py-3.5 px-4 text-rose-700">✕ Misses cross-option wash</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Continuous Snapshot Reconciliation</td>
+                <td class="py-3.5 px-4 bg-emerald-50/70 font-mono font-bold text-emerald-800">✓ $0.000000 Drift Proof</td>
+                <td class="py-3.5 px-4 text-rose-700">Drifts on fees/splits</td>
+                <td class="py-3.5 px-4 text-rose-700">Drifts on cash balance</td>
+                <td class="py-3.5 px-4 text-slate-500">N/A</td>
+                <td class="py-3.5 px-4 text-rose-700">Drifts on partial rolls</td>
+                <td class="py-3.5 px-4 text-rose-700">Constant manual fixes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-300 bg-white py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">Quic Systems LLC</a>. All rights reserved. Audited derivatives ledger: Account ••••6070.</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../v1-roll-chain-terminal/index.html" class="hover:text-slate-950">← V1 Roll Terminal</a>
+        <a href="../v3-interactive-roll-simulator/index.html" class="hover:text-indigo-700 font-semibold">V3 Lifecycle Simulator →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const executions = [
+      {
+        s1Meta: [
+          ['external_id', 'brk_evt_6070_spy_btc_204'],
+          ['event_type / version', 'ORDER_FILLED • v1 (superseded_by_id: null)'],
+          ['payload_hash', 'sha256:9f4c8e21a0b77d3e51c4f09284b6e1d3a7c8b219'],
+          ['broker_timestamp', '2026-12-16T16:30:14.240Z (240.4ms fill)']
+        ],
+        s1Json: `{
+  "account_mask": "6070",
+  "chain_symbol": "SPY",
+  "closing_strategy": "SHORT_CALL_VERTICAL",
+  "legs": [
+    {"occ": "SPY   270115C00735000", "side": "BTC", "qty": "1.000000", "price": "1.840000"},
+    {"occ": "SPY   270115C00740000", "side": "STC", "qty": "1.000000", "price": "1.230800"}
+  ]
+}`,
+        s2Legs: [
+          ['SPY   270115C00735000', 'BUY_TO_CLOSE • 1.000000 ct', 'Settle 2026-12-17 (T+1)'],
+          ['SPY   270115C00740000', 'SELL_TO_CLOSE • 1.000000 ct', 'RollChain #RC-204 Close']
+        ],
+        s2Fees: [
+          ['processed_premium', '-60.920000'],
+          ['regulatory_fees', '0.040000'],
+          ['contract_fees', '0.040000'],
+          ['gold_savings_fees', '0.000000'],
+          ['net_amount (decimal 15,6)', '-61.000000']
+        ],
+        s2Invariant: '|-61.000000| == |-60.920000 - 0.040000 - 0.040000 - 0.000000| ✓',
+        s3Entries: [
+          ['Liability:ShortVertical:SPY_204', '133.000000', '0.000000'],
+          ['Asset:UnencumberedCash:6070', '500.000000', '61.000000'],
+          ['Asset:OptionCollateral:6070', '0.000000', '500.000000'],
+          ['Revenue:RealizedGain:ShortTerm', '0.000000', '72.000000']
+        ],
+        s3Total: '633.000000',
+        s3TaxLot: [
+          ['tax_lots.id', '#TL-904 (Short-Term FIFO • Form 8949 Box A)'],
+          ['opening / closing', '$133.000000 cr → -$61.000000 dr (9d hold)'],
+          ['realized_pnl', '+$72.000000 (+54.14% harvest • $0.000000 wash adjustment)']
+        ]
+      },
+      {
+        s1Meta: [
+          ['external_id', 'brk_evt_6070_qqq_btc_205'],
+          ['event_type / version', 'ORDER_FILLED • v1 (superseded_by_id: null)'],
+          ['payload_hash', 'sha256:4a71e09bc352d81f76e019c83a55f2e9d104c6a1'],
+          ['broker_timestamp', '2026-12-16T14:45:08.112Z']
+        ],
+        s1Json: `{
+  "account_mask": "6070",
+  "chain_symbol": "QQQ",
+  "closing_strategy": "SHORT_CALL_VERTICAL",
+  "legs": [
+    {"occ": "QQQ   261231C00675000", "side": "BTC", "qty": "1.000000", "price": "1.420000"},
+    {"occ": "QQQ   261231C00679000", "side": "STC", "qty": "1.000000", "price": "0.950800"}
+  ]
+}`,
+        s2Legs: [
+          ['QQQ   261231C00675000', 'BUY_TO_CLOSE • 1.000000 ct', 'Settle 2026-12-17 (T+1)'],
+          ['QQQ   261231C00679000', 'SELL_TO_CLOSE • 1.000000 ct', 'RollChain #RC-205 Close']
+        ],
+        s2Fees: [
+          ['processed_premium', '-46.920000'],
+          ['regulatory_fees', '0.040000'],
+          ['contract_fees', '0.040000'],
+          ['gold_savings_fees', '0.000000'],
+          ['net_amount (decimal 15,6)', '-47.000000']
+        ],
+        s2Invariant: '|-47.000000| == |-46.920000 - 0.040000 - 0.040000 - 0.000000| ✓',
+        s3Entries: [
+          ['Liability:ShortVertical:QQQ_205', '98.000000', '0.000000'],
+          ['Asset:UnencumberedCash:6070', '400.000000', '47.000000'],
+          ['Asset:OptionCollateral:6070', '0.000000', '400.000000'],
+          ['Revenue:RealizedGain:ShortTerm', '0.000000', '51.000000']
+        ],
+        s3Total: '498.000000',
+        s3TaxLot: [
+          ['tax_lots.id', '#TL-905 (Short-Term FIFO • Form 8949 Box A)'],
+          ['opening / closing', '$98.000000 cr → -$47.000000 dr (11d hold)'],
+          ['realized_pnl', '+$51.000000 (+52.04% harvest • 15 DTE gamma exit)']
+        ]
+      },
+      {
+        s1Meta: [
+          ['external_id', 'brk_evt_6070_spxw_btc_212'],
+          ['event_type / version', 'ORDER_FILLED • v1 (superseded_by_id: null)'],
+          ['payload_hash', 'sha256:c18b5f03e72a49d681f3c044a9e7b1285d60f42e'],
+          ['broker_timestamp', '2026-12-15T19:10:41.088Z']
+        ],
+        s1Json: `{
+  "account_mask": "6070",
+  "chain_symbol": "SPXW",
+  "section_1256_contract": true,
+  "legs": [
+    {"occ": "SPXW  270115C06175000", "side": "BTC", "qty": "1.000000"},
+    {"occ": "SPXW  270115C06185000", "side": "STC", "qty": "1.000000"}
+  ]
+}`,
+        s2Legs: [
+          ['SPXW  270115C06175000', 'BUY_TO_CLOSE • 1.000000 ct', 'Broad-Based Index (§ 1256)'],
+          ['SPXW  270115C06185000', 'SELL_TO_CLOSE • 1.000000 ct', 'RollLink #RL-58 Final Close']
+        ],
+        s2Fees: [
+          ['processed_premium', '-88.640000'],
+          ['regulatory_fees', '0.120000'],
+          ['contract_fees', '1.240000'],
+          ['gold_savings_fees', '0.000000'],
+          ['net_amount (decimal 15,6)', '-90.000000']
+        ],
+        s2Invariant: '|-90.000000| == |-88.640000 - 0.120000 - 1.240000 - 0.000000| ✓',
+        s3Entries: [
+          ['Liability:ShortIndexSpread:SPX', '210.000000', '0.000000'],
+          ['Asset:BrokerageCash:6070', '0.000000', '90.000000'],
+          ['Revenue:Sec1256_LongTerm_60', '0.000000', '72.000000'],
+          ['Revenue:Sec1256_ShortTerm_40', '0.000000', '48.000000']
+        ],
+        s3Total: '210.000000',
+        s3TaxLot: [
+          ['tax_lots.id', '#TL-928 (IRC § 1256 Form 6781 Mark-to-Market)'],
+          ['Leg 2 Split (60 / 40)', '+$72.000000 Long-Term (60%) + +$48.000000 Short-Term (40%)'],
+          ['Full #RC-212 Campaign', '+$260.000000 Total (60% LT +$156.000000 / 40% ST +$104.000000)']
+        ]
+      },
+      {
+        s1Meta: [
+          ['external_id', 'brk_evt_6070_nvda_asgn_189'],
+          ['event_type / version', 'OPTION_ASSIGNMENT • v1 (superseded_by_id: null)'],
+          ['payload_hash', 'sha256:7d2e94c8f1103b6a95e2c7148f3d0b5a61c8e390'],
+          ['broker_timestamp', '2026-12-18T22:15:00.000Z (OCC Exercise Notice)']
+        ],
+        s1Json: `{
+  "account_mask": "6070",
+  "event": "SHORT_PUT_ASSIGNED",
+  "assigned_occ": "NVDA  261218P00115000",
+  "delivered_symbol": "NVDA",
+  "delivered_shares": "100.000000",
+  "strike_cash_outflow": "-11500.000000"
+}`,
+        s2Legs: [
+          ['NVDA  261218P00115000', 'ASSIGNED_CLOSE • 1.000000 ct', 'Open Credit: +$120.000000'],
+          ['EQUITY:NVDA (Common)', 'BUY_ASSIGNMENT • 100.000000 sh', 'IRS Pub 550 Basis Transfer']
+        ],
+        s2Fees: [
+          ['processed_premium (strike)', '-11500.000000'],
+          ['regulatory_fees', '0.000000'],
+          ['contract_fees', '0.000000'],
+          ['gold_savings_fees', '0.000000'],
+          ['net_amount (decimal 15,6)', '-11500.000000']
+        ],
+        s2Invariant: '|-11500.000000| == |-11500.000000 - 0.000000 - 0.000000 - 0.000000| ✓',
+        s3Entries: [
+          ['Asset:EquityLot:NVDA_PL790', '11380.000000', '0.000000'],
+          ['Liability:ShortPut:NVDA_115P', '120.000000', '0.000000'],
+          ['Asset:CashSecuredReserve:6070', '0.000000', '11500.000000']
+        ],
+        s3Total: '11500.000000',
+        s3TaxLot: [
+          ['position_lots.id', '#PL-790 (100.000000 sh NVDA • No taxable event on assignment)'],
+          ['IRS Pub 550 Basis Math', '($11,500.000000 strike - $120.000000 put cr) / 100 = $113.800000/sh'],
+          ['Economic #RC-189 View', '$111.550000/sh adjusted break-even after Roll #RL-41 + $122C CC']
+        ]
+      }
+    ];
+
+    function inspectExecution(idx) {
+      const e = executions[idx];
+
+      document.getElementById('s1-meta').innerHTML = e.s1Meta.map(([k, v]) => `
+        <div class="flex flex-col border-b border-slate-100 pb-1">
+          <span class="text-[10px] text-slate-400 uppercase">${k}</span>
+          <span class="font-semibold text-slate-900 break-all">${v}</span>
+        </div>
+      `).join('');
+      document.getElementById('s1-json').textContent = e.s1Json;
+
+      document.getElementById('s2-legs').innerHTML = e.s2Legs.map(([occ, action, note]) => `
+        <div class="p-2.5 rounded-lg bg-white border border-slate-300">
+          <div class="font-bold text-slate-950">${occ}</div>
+          <div class="flex justify-between text-[11px] text-slate-600 mt-0.5">
+            <span>${action}</span>
+            <span class="text-emerald-700 font-semibold">${note}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('s2-fees').innerHTML = e.s2Fees.map(([k, v], i) => `
+        <div class="flex justify-between ${i === e.s2Fees.length - 1 ? 'pt-1.5 border-t border-slate-200 font-bold text-slate-950' : 'text-slate-700'}">
+          <span>${k}</span>
+          <span>${v}</span>
+        </div>
+      `).join('');
+      document.getElementById('s2-invariant').textContent = e.s2Invariant;
+
+      document.getElementById('s3-entries').innerHTML = e.s3Entries.map(([acct, dr, cr]) => `
+        <tr>
+          <td class="py-2 px-2.5 text-slate-200">${acct}</td>
+          <td class="py-2 px-2.5 text-right ${dr !== '0.000000' ? 'text-cyan-300 font-semibold' : 'text-slate-600'}">${dr}</td>
+          <td class="py-2 px-2.5 text-right ${cr !== '0.000000' ? 'text-emerald-400 font-semibold' : 'text-slate-600'}">${cr}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('s3-foot').innerHTML = `
+        <tr>
+          <td class="py-2 px-2.5">BALANCED ($0.000000 DRIFT)</td>
+          <td class="py-2 px-2.5 text-right">${e.s3Total}</td>
+          <td class="py-2 px-2.5 text-right">${e.s3Total}</td>
+        </tr>
+      `;
+
+      document.getElementById('s3-taxlot').innerHTML = e.s3TaxLot.map(([k, v]) => `
+        <div>
+          <div class="text-[10px] text-slate-400 uppercase">${k}</div>
+          <div class="text-[11px] font-semibold text-white">${v}</div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-ebtn]').forEach((btn) => {
+        const active = Number(btn.dataset.ebtn) === idx;
+        btn.className = active
+          ? 'text-left p-4 rounded-xl bg-slate-950 text-white border border-slate-950 shadow transition'
+          : 'text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-900 transition';
+      });
+    }
+
+    inspectExecution(0);
+  </script>
+</body>
+</html>

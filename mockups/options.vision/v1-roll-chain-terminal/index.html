@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>options.vision — V1 Institutional Roll-Chain &amp; Tax-Lot Terminal | Quic Systems LLC</title>
+  <meta name="description" content="Institutional multi-leg option roll-chain campaign explorer, IRS Pub 550 assignment basis transfer visualizer, and decimal(15,6) PositionLot / TaxLot reconciliation blotter for options.vision." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#05080F] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-[#05080F]/95 border-b border-cyan-500/20 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs text-cyan-400 font-semibold">ledger@options.vision:~/v1-roll-chain-terminal$</span>
+        </a>
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Account ••••6070 • SNAPSHOT DRIFT $0.000000
+        </span>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-white border border-slate-800">Gallery</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-bold">V1 Roll Terminal</a>
+        <a href="../v2-swiss-audit-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-emerald-300 border border-slate-800">V2 Swiss Tax Audit</a>
+        <a href="../v3-interactive-roll-simulator/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-indigo-300 border border-slate-800">V3 Lifecycle Simulator</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Brand Header -->
+  <header class="border-b border-slate-800/80 bg-[#070B14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="options.vision" class="w-8 h-8" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-lg tracking-tight text-white">options.vision</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/40 font-mono text-[10px] text-indigo-300 font-semibold">RAILS 8.1 + POSTGRESQL DECIMAL(15,6)</span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400 hidden sm:block">Dual-Lens Attribution: RollChain Economic DAG &amp; Statutory FIFO / § 1256 Tax Lots</div>
+        </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-6 text-xs font-mono text-slate-400">
+        <a href="#campaign-explorer" class="hover:text-cyan-400">./roll_chains</a>
+        <a href="#lot-blotter" class="hover:text-cyan-400">./position_and_tax_lots</a>
+        <a href="#wash-quarantine" class="hover:text-cyan-400">./irs_1091_quarantine</a>
+      </div>
+      <a href="#campaign-explorer" class="px-3.5 py-2 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-bold transition">
+        INSPECT ROLL DAG
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero & Continuous Snapshot Parity Card -->
+  <section class="relative overflow-hidden py-10 lg:py-14 border-b border-slate-800 bg-terminal-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+            <span>TWO-TIER SHA-256 INGESTION • 0 MANUAL CSV IMPORTS • FLOAT FORBIDDEN</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+            Multi-Leg Option Roll Chains.<br />
+            <span class="font-serif italic font-normal text-emerald-400">Reconciled to the Sixth Decimal.</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Stop stitching together diagonal rolls, partial leg defenses, and put assignments in broken spreadsheets. <strong>options.vision</strong> links every adjustment across <span class="font-mono text-cyan-300">roll_chains → roll_links</span> for economic break-even tracking while maintaining immutable <span class="font-mono text-emerald-400">tax_lots</span> for statutory FIFO, <span class="font-mono">IRC § 1256</span> 60/40, and <span class="font-mono">IRS Pub 550</span> basis transfers.
+          </p>
+        </div>
+
+        <!-- BrokerPositionSnapshot Parity HUD -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#0A101D] border border-cyan-500/30 p-5 shadow-2xl font-mono text-xs tabular-nums space-y-3">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+            <span class="text-slate-400 uppercase">broker_position_snapshots Parity</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">DRIFT: $0.000000 ✓</span>
+          </div>
+          <div class="space-y-2 text-[12px]">
+            <div class="flex justify-between text-slate-300">
+              <span>Equity PositionLots (7 slots):</span>
+              <span class="text-white font-semibold">13.000000 == 13.000000 sh</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Option Leg PositionLots (6 spreads):</span>
+              <span class="text-cyan-300 font-semibold">14.000000 == 14.000000 ct</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Session Realized Harvests (3/3):</span>
+              <span class="text-emerald-400 font-semibold">+$178.000000 (+52.20% avg)</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>raw_brokerage_events Lineage:</span>
+              <span class="text-indigo-300 font-semibold">superseded_by_id: null</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-baseline justify-between">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Account ••••6070 Reconciled NAV</div>
+              <div class="text-[11px] text-slate-500">SUM(debits) == SUM(credits)</div>
+            </div>
+            <div class="text-xl font-bold text-emerald-400">$10,840.065000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+
+    <!-- Section 1: Interactive Roll-Chain Campaign Explorer -->
+    <section id="campaign-explorer" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-1">Dual-Lens Attribution • roll_chains → roll_links</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Interactive Roll-Chain Campaign DAG Explorer</h2>
+          <p class="text-sm text-slate-400 mt-1">Select any multi-leg campaign below to inspect its node-by-node execution lineage, cumulative net credit, adjusted break-even strike, and exact fee math.</p>
+        </div>
+
+        <!-- Campaign Switcher Tabs -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs" role="tablist" aria-label="Roll-Chain Campaigns">
+          <button type="button" onclick="selectCampaign('rc204')" data-cbtn="rc204" class="px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold transition">#RC-204 SPY (+54.14%)</button>
+          <button type="button" onclick="selectCampaign('rc205')" data-cbtn="rc205" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">#RC-205 QQQ (+52.04%)</button>
+          <button type="button" onclick="selectCampaign('rc189')" data-cbtn="rc189" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">#RC-189 Wheel + Pub 550</button>
+          <button type="button" onclick="selectCampaign('rc212')" data-cbtn="rc212" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">#RC-212 SPX § 1256 60/40</button>
+          <button type="button" onclick="selectCampaign('rc206')" data-cbtn="rc206" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">#RC-206 IWM 2x Reload</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Campaign DAG Viewport -->
+      <div class="rounded-3xl bg-[#0A101D] border border-cyan-500/30 p-6 sm:p-8 shadow-2xl space-y-6">
+        <!-- Top Campaign Summary Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span id="rc-id-badge" class="px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">roll_chains.id = #RC-204</span>
+              <span id="rc-status-badge" class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">status: closed</span>
+              <span id="rc-occ-pill" class="text-slate-400">SPY   270115C00735000 / SPY   270115C00740000</span>
+            </div>
+            <h3 id="rc-title" class="text-xl sm:text-2xl font-bold text-white">SPY Bear Call Vertical — &gt;= 50% Profit Harvest</h3>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs tabular-nums">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">Cumulative Credit</div>
+              <div id="rc-credit" class="text-sm font-bold text-cyan-300 mt-0.5">+$133.000000</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">Adjusted Break-Even</div>
+              <div id="rc-breakeven" class="text-sm font-bold text-white mt-0.5">$736.330000</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">Statutory Realized</div>
+              <div id="rc-realized" class="text-sm font-bold text-emerald-400 mt-0.5">+$72.000000</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">Tax Classification</div>
+              <div id="rc-tax-mode" class="text-sm font-bold text-indigo-300 mt-0.5">Short-Term FIFO</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Node-Link Chain -->
+        <div id="rc-nodes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs tabular-nums">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Bottom Dual-Lens & Fee Identity Bar -->
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4 font-mono text-xs tabular-nums">
+          <div class="space-y-1">
+            <div class="text-[10px] text-emerald-400 uppercase font-bold">BrokerageOrder Fee Invariant Verification</div>
+            <div id="rc-fee-proof" class="text-slate-300">|net_amount| == |processed_premium - regulatory_fees - contract_fees - gold_savings_fees|</div>
+          </div>
+          <div id="rc-hash-pill" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-cyan-300 truncate max-w-md">
+            payload_hash: sha256:9f4c8e21a0b77d3e51c4f09284b6e1d3a7c8...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Filterable PositionLot / TaxLot / IRS § 1091 Quarantine Blotter -->
+    <section id="lot-blotter" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-1">PostgreSQL Lot Ledger • Account ••••6070</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Filterable <span class="font-mono text-cyan-300">position_lots</span>, <span class="font-mono text-emerald-400">tax_lots</span> &amp; <span class="font-mono text-rose-400">§ 1091</span> Blotter</h2>
+          <p class="text-sm text-slate-400 mt-1">Continuous parity between open <span class="font-mono text-slate-200">position_lots.remaining_quantity</span> and upstream <span class="font-mono text-slate-200">broker_position_snapshots.broker_quantity</span>.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs" role="tablist" aria-label="Lot Blotter Filter">
+          <button type="button" onclick="filterLots('all')" data-lbtn="all" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-bold transition">All Records (10)</button>
+          <button type="button" onclick="filterLots('position')" data-lbtn="position" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition">Open PositionLots (4)</button>
+          <button type="button" onclick="filterLots('tax')" data-lbtn="tax" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition">Closed TaxLots (4)</button>
+          <button type="button" onclick="filterLots('wash')" data-lbtn="wash" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition">§ 1091 Quarantine (2)</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#0A101D] border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs font-mono tabular-nums">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/90 text-[11px] uppercase text-slate-400">
+                <th class="py-3.5 px-4">Table / ID</th>
+                <th class="py-3.5 px-4">OCC Symbol / Instrument</th>
+                <th class="py-3.5 px-4">Qty (Rem / Closed)</th>
+                <th class="py-3.5 px-4">Basis / Realized decimal(15,6)</th>
+                <th class="py-3.5 px-4">Statutory Treatment</th>
+                <th class="py-3.5 px-4">Snapshot Parity</th>
+              </tr>
+            </thead>
+            <tbody id="lot-tbody" class="divide-y divide-slate-800/80">
+              <tr data-lkind="tax" class="hover:bg-emerald-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">tax_lots #TL-904</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">SPY   270115C00735000 / +740C <span class="text-slate-400">(#RC-204)</span></td>
+                <td class="py-3.5 px-4 text-slate-300">1.000000 closed</td>
+                <td class="py-3.5 px-4 text-emerald-400 font-bold">+$72.000000 (+54.14%)</td>
+                <td class="py-3.5 px-4 text-slate-300">Short-Term FIFO (9d hold)</td>
+                <td class="py-3.5 px-4 text-emerald-400">0.000000 drift ✓</td>
+              </tr>
+              <tr data-lkind="tax" class="hover:bg-emerald-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">tax_lots #TL-905</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">QQQ   261231C00675000 / +679C <span class="text-slate-400">(#RC-205)</span></td>
+                <td class="py-3.5 px-4 text-slate-300">1.000000 closed</td>
+                <td class="py-3.5 px-4 text-emerald-400 font-bold">+$51.000000 (+52.04%)</td>
+                <td class="py-3.5 px-4 text-slate-300">Short-Term FIFO (11d hold)</td>
+                <td class="py-3.5 px-4 text-emerald-400">0.000000 drift ✓</td>
+              </tr>
+              <tr data-lkind="tax" class="hover:bg-emerald-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">tax_lots #TL-906</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">IWM   270115C00275000 / +280C <span class="text-slate-400">(#RC-206)</span></td>
+                <td class="py-3.5 px-4 text-slate-300">1.000000 closed</td>
+                <td class="py-3.5 px-4 text-emerald-400 font-bold">+$55.000000 (+50.00%)</td>
+                <td class="py-3.5 px-4 text-slate-300">Short-Term FIFO • RollLink #RL-63</td>
+                <td class="py-3.5 px-4 text-emerald-400">0.000000 drift ✓</td>
+              </tr>
+              <tr data-lkind="tax" class="hover:bg-indigo-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">tax_lots #TL-928</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">SPXW  270115C06175000 / +6185C <span class="text-slate-400">(#RC-212)</span></td>
+                <td class="py-3.5 px-4 text-slate-300">1.000000 closed</td>
+                <td class="py-3.5 px-4 text-emerald-400 font-bold">+$260.000000 ($156 LT / $104 ST)</td>
+                <td class="py-3.5 px-4 text-indigo-300">IRC § 1256 60/40 Form 6781</td>
+                <td class="py-3.5 px-4 text-emerald-400">0.000000 drift ✓</td>
+              </tr>
+              <tr data-lkind="position" class="hover:bg-cyan-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">position_lots #PL-834</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">IWM   270115C00270000 / +272C <span class="text-slate-400">(#RC-206)</span></td>
+                <td class="py-3.5 px-4 text-cyan-300">2.000000 open</td>
+                <td class="py-3.5 px-4 text-cyan-300 font-semibold">$0.450000/ct cr ($90.000000)</td>
+                <td class="py-3.5 px-4 text-slate-300">Open Level-3 BCCS ($400 col)</td>
+                <td class="py-3.5 px-4 text-emerald-400">broker_qty == 2.000000 ✓</td>
+              </tr>
+              <tr data-lkind="position" class="hover:bg-cyan-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">position_lots #PL-831</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">QQQ   270115C00665000 / +670C</td>
+                <td class="py-3.5 px-4 text-cyan-300">1.000000 open</td>
+                <td class="py-3.5 px-4 text-cyan-300 font-semibold">$1.360000/ct cr ($136.000000)</td>
+                <td class="py-3.5 px-4 text-slate-300">Open Level-3 BCCS ($500 col)</td>
+                <td class="py-3.5 px-4 text-emerald-400">broker_qty == 1.000000 ✓</td>
+              </tr>
+              <tr data-lkind="position" class="hover:bg-cyan-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">position_lots #PL-790</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">NVDA Assigned Equity Lot <span class="text-slate-400">(#RC-189)</span></td>
+                <td class="py-3.5 px-4 text-cyan-300">100.000000 sh</td>
+                <td class="py-3.5 px-4 text-white font-semibold">$113.800000/sh ($115 - $1.20P)</td>
+                <td class="py-3.5 px-4 text-cyan-300">IRS Pub 550 Put Basis Transfer</td>
+                <td class="py-3.5 px-4 text-emerald-400">broker_qty == 100.000000 ✓</td>
+              </tr>
+              <tr data-lkind="position" class="hover:bg-cyan-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">position_lots #PL-612</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">TLT Settled Tier-A Equity</td>
+                <td class="py-3.5 px-4 text-cyan-300">4.000000 sh</td>
+                <td class="py-3.5 px-4 text-slate-300">$81.020000/sh ($324.080000)</td>
+                <td class="py-3.5 px-4 text-slate-300">T+1+ Settled Equity FIFO</td>
+                <td class="py-3.5 px-4 text-emerald-400">broker_qty == 4.000000 ✓</td>
+              </tr>
+              <tr data-lkind="wash" class="hover:bg-rose-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">§ 1091 BLOCK #WS-11</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">NKE / VALE / IBIT / SOFI</td>
+                <td class="py-3.5 px-4 text-rose-300">0.000000 (Locked)</td>
+                <td class="py-3.5 px-4 text-amber-300">30d window → 2027-01-02 / 01-03</td>
+                <td class="py-3.5 px-4 text-rose-300">Equities + Calls/Puts Blocked</td>
+                <td class="py-3.5 px-4 text-emerald-400">0 Wash Violations ✓</td>
+              </tr>
+              <tr data-lkind="wash" class="hover:bg-rose-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">§ 1091 WATCH #WS-15</span></td>
+                <td class="py-3.5 px-4 text-white font-semibold">FCX &amp; SCHD Rolling Quarantine</td>
+                <td class="py-3.5 px-4 text-amber-300">0.000000 (Locked)</td>
+                <td class="py-3.5 px-4 text-amber-300">Thru 2027-01-09 &amp; 2027-01-13</td>
+                <td class="py-3.5 px-4 text-amber-300">Substantially Identical Option Guard</td>
+                <td class="py-3.5 px-4 text-emerald-400">0 Wash Violations ✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 30-Day IRS § 1091 Wash-Sale Quarantine Blocklist -->
+    <section id="wash-quarantine" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-2xl space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-widest text-amber-400">Automated Statutory Hygiene • 0 Wash-Sale Disallowances</div>
+        <h3 class="text-xl font-bold text-white">30-Day IRS § 1091 Replacement Equity &amp; Option Quarantine</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Whenever a <span class="font-mono text-slate-200">TaxLot</span> closes with <span class="font-mono text-rose-300">realized_pnl &lt; 0.000000</span>, <strong>options.vision</strong> arms an immutable 30-calendar-day quarantine across common shares, calls, and short in-the-money puts so deferred basis traps never pollute year-end Schedule D / Form 8949 filings.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-xs shrink-0">
+        <div class="px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/30">
+          <div class="text-rose-300 font-bold">NKE</div>
+          <div class="text-[11px] text-slate-400">Blocked → 2027-01-02</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/30">
+          <div class="text-rose-300 font-bold">VALE</div>
+          <div class="text-[11px] text-slate-400">Blocked → 2027-01-02</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/30">
+          <div class="text-rose-300 font-bold">IBIT</div>
+          <div class="text-[11px] text-slate-400">Blocked → 2027-01-02</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/30">
+          <div class="text-rose-300 font-bold">SOFI</div>
+          <div class="text-[11px] text-slate-400">Blocked → 2027-01-03</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-slate-950 border border-amber-500/30">
+          <div class="text-amber-300 font-bold">FCX</div>
+          <div class="text-[11px] text-slate-400">Watch → 2027-01-09</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-slate-950 border border-amber-500/30">
+          <div class="text-amber-300 font-bold">SCHD</div>
+          <div class="text-[11px] text-slate-400">Watch → 2027-01-13</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-800 bg-[#030509] py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved. Verified ledger telemetry: Account ••••6070.</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../index.html" class="hover:text-white">Gallery</a>
+        <a href="../v2-swiss-audit-ledger/index.html" class="hover:text-emerald-300">V2 Swiss Tax Audit →</a>
+        <a href="../v3-interactive-roll-simulator/index.html" class="hover:text-indigo-300">V3 Lifecycle Simulator →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const campaigns = {
+      rc204: {
+        idBadge: 'roll_chains.id = #RC-204',
+        statusBadge: 'status: closed',
+        statusClass: 'px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold',
+        occ: 'SPY   270115C00735000 / SPY   270115C00740000',
+        title: 'SPY Bear Call Vertical — Closed >= 50% Profit Harvest (+54.14%)',
+        credit: '+$133.000000',
+        breakeven: '$736.330000',
+        realized: '+$72.000000',
+        taxMode: 'Short-Term FIFO',
+        feeProof: 'STO: |133.000000| == |133.080000 - 0.040000 - 0.040000 - 0.000000| • BTC: |-61.000000| == |-60.920000 - 0.040000 - 0.040000 - 0.000000| ✓',
+        hash: 'payload_hash: sha256:9f4c8e21a0b77d3e51c4f09284b6e1d3a7c8b219...',
+        nodes: [
+          {
+            step: 'NODE 01 • OPENING EXECUTION',
+            tag: 'STO +$1.330000 cr',
+            tagClass: 'text-cyan-300',
+            headline: '-1 SPY $735C / +1 SPY $740C',
+            detail: 'Opens PositionLot #PL-804 ($500.000000 collateral reserve locked in LedgerEntry).'
+          },
+          {
+            step: 'NODE 02 • 9-DAY THETA CARRY',
+            tag: '0 RollLinks Needed',
+            tagClass: 'text-slate-300',
+            headline: 'Mark Decays $1.33 → $0.61',
+            detail: 'BrokerPositionSnapshot verifies remaining_quantity == 1.000000 across 9 sessions ($0.000000 drift).'
+          },
+          {
+            step: 'NODE 03 • >= 50% HARVEST BTC',
+            tag: 'BTC -$0.610000 dr',
+            tagClass: 'text-emerald-400',
+            headline: '240.4ms RTH Limit Fill',
+            detail: 'Closes PositionLot #PL-804 at 54.14% of max credit and releases $500.000000 collateral.'
+          },
+          {
+            step: 'NODE 04 • STATUTORY TAXLOT',
+            tag: 'tax_lots #TL-904',
+            tagClass: 'text-emerald-300',
+            headline: '+$72.000000 Realized Gain',
+            detail: '100% CPA-ready Short-Term FIFO Form 8949 row; RollChain #RC-204 marked status: closed.'
+          }
+        ]
+      },
+      rc205: {
+        idBadge: 'roll_chains.id = #RC-205',
+        statusBadge: 'status: closed',
+        statusClass: 'px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold',
+        occ: 'QQQ   261231C00675000 / QQQ   261231C00679000',
+        title: 'QQQ Year-End Bear Call Vertical — Closed Harvest (+52.04%)',
+        credit: '+$98.000000',
+        breakeven: '$675.980000',
+        realized: '+$51.000000',
+        taxMode: 'Short-Term FIFO',
+        feeProof: 'STO: |98.000000| == |98.080000 - 0.040000 - 0.040000 - 0.000000| • BTC: |-47.000000| == |-46.920000 - 0.040000 - 0.040000 - 0.000000| ✓',
+        hash: 'payload_hash: sha256:4a71e09bc352d81f76e019c83a55f2e9d104c6a1...',
+        nodes: [
+          {
+            step: 'NODE 01 • OPENING EXECUTION',
+            tag: 'STO +$0.980000 cr',
+            tagClass: 'text-cyan-300',
+            headline: '-1 QQQ $675C / +1 QQQ $679C',
+            detail: 'Opens PositionLot #PL-798 ($400.000000 defined-risk collateral locked; max risk $302.000000).'
+          },
+          {
+            step: 'NODE 02 • GAMMA EXIT GATE',
+            tag: '15 DTE Early Exit',
+            tagClass: 'text-cyan-300',
+            headline: 'Mark Decays $0.98 → $0.47',
+            detail: 'Eliminates year-end 2026-12-31 pin & early-assignment risk 15 days before expiration.'
+          },
+          {
+            step: 'NODE 03 • >= 50% HARVEST BTC',
+            tag: 'BTC -$0.470000 dr',
+            tagClass: 'text-emerald-400',
+            headline: '+52.04% Credit Captured',
+            detail: 'BrokerageOrder closes both call legs atomically; remaining_quantity drops to 0.000000.'
+          },
+          {
+            step: 'NODE 04 • STATUTORY TAXLOT',
+            tag: 'tax_lots #TL-905',
+            tagClass: 'text-emerald-300',
+            headline: '+$51.000000 Realized Gain',
+            detail: 'Balanced LedgerEntry credits RealizedOptionAlpha +$51.000000 with $0.000000 variance.'
+          }
+        ]
+      },
+      rc189: {
+        idBadge: 'roll_chains.id = #RC-189',
+        statusBadge: 'status: open (Wheel)',
+        statusClass: 'px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold',
+        occ: 'NVDA  261120P00118000 → 261218P00115000 → 100 sh + 270115C00122000',
+        title: 'Wheel Campaign & IRS Pub 550 Put Assignment Basis Transfer',
+        credit: '+$345.000000',
+        breakeven: '$111.550000 / sh',
+        realized: '+$60.000000 (Roll 1)',
+        taxMode: 'IRS Pub 550 Basis',
+        feeProof: 'Assigned Put ($120.000000 cr) reduces 100-sh NVDA PositionLot #PL-790 cost_basis_per_unit: $115.000000 → $113.800000 ✓',
+        hash: 'payload_hash: sha256:7d2e94c8f1103b6a95e2c7148f3d0b5a61c8e390...',
+        nodes: [
+          {
+            step: 'NODE 01 • OPENING SHORT PUT',
+            tag: 'STO +$1.450000 cr',
+            tagClass: 'text-cyan-300',
+            headline: 'STO -1 NVDA $118.00 Put',
+            detail: 'Collects +$145.000000 net premium into PositionLot #PL-701 ($11,800.000000 cash-secured reserve).'
+          },
+          {
+            step: 'NODE 02 • ROLLLINK #RL-41',
+            tag: 'Net +$0.350000 cr',
+            tagClass: 'text-indigo-300',
+            headline: 'BTC -$0.85 / STO $115P +$1.20',
+            detail: 'Realizes +$60.000000 on TaxLot #TL-881 and links new $115P PositionLot #PL-742 via RollLink #RL-41.'
+          },
+          {
+            step: 'NODE 03 • IRS PUB 550 ASSIGN',
+            tag: '100.000000 Shares',
+            tagClass: 'text-emerald-400',
+            headline: 'Basis: $115.00 → $113.80/sh',
+            detail: 'Put assigned: $120.000000 open put credit automatically folds into equity PositionLot #PL-790 basis.'
+          },
+          {
+            step: 'NODE 04 • COVERED CALL OVERLAY',
+            tag: 'STO +$1.650000 cr',
+            tagClass: 'text-cyan-300',
+            headline: 'STO -1 NVDA 01/15 $122.00C',
+            detail: 'Economic RollChain break-even drops to $111.550000/sh while statutory equity lot stays $113.800000.'
+          }
+        ]
+      },
+      rc212: {
+        idBadge: 'roll_chains.id = #RC-212',
+        statusBadge: 'status: closed (§ 1256)',
+        statusClass: 'px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold',
+        occ: 'SPXW  270115C06150000 → RollLink #RL-58 → SPXW  270115C06175000',
+        title: 'SPX Broad-Based Index Spread — IRC § 1256 60/40 Tax Split',
+        credit: '+$350.000000',
+        breakeven: '$6,178.500000',
+        realized: '+$260.000000',
+        taxMode: '60% LT / 40% ST',
+        feeProof: 'Form 6781 Statutory Split: +$260.000000 == +$156.000000 (60% Long-Term) + +$104.000000 (40% Short-Term) ✓',
+        hash: 'payload_hash: sha256:c18b5f03e72a49d681f3c044a9e7b1285d60f42e...',
+        nodes: [
+          {
+            step: 'NODE 01 • INDEX SPREAD OPEN',
+            tag: 'STO +$2.800000 cr',
+            tagClass: 'text-cyan-300',
+            headline: '-1 SPX $6150C / +1 $6160C',
+            detail: 'Flagged section_1256: true in PostgreSQL; +$280.000000 net credit after exchange index fees.'
+          },
+          {
+            step: 'NODE 02 • ROLLLINK #RL-58',
+            tag: 'Net +$0.700000 cr',
+            tagClass: 'text-indigo-300',
+            headline: 'BTC -$1.40 / STO $6175C +$2.10',
+            detail: 'Locks +$140.000000 on Leg 1 and rolls call resistance 25 pts higher into $6175/$6185 vertical.'
+          },
+          {
+            step: 'NODE 03 • CAMPAIGN HARVEST',
+            tag: 'BTC -$0.900000 dr',
+            tagClass: 'text-emerald-400',
+            headline: '+$120.000000 Leg 2 Harvest',
+            detail: 'Closes rolled vertical for +$260.000000 cumulative campaign profit (+74.29% of total credits).'
+          },
+          {
+            step: 'NODE 04 • FORM 6781 60/40 LOT',
+            tag: '$156 LT / $104 ST',
+            tagClass: 'text-indigo-300',
+            headline: 'IRC § 1256 Statutory Split',
+            detail: 'Automatically bifurcates realized_pnl into 60% Long-Term and 40% Short-Term regardless of hold days.'
+          }
+        ]
+      },
+      rc206: {
+        idBadge: 'roll_chains.id = #RC-206',
+        statusBadge: 'status: open (Reloaded)',
+        statusClass: 'px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold',
+        occ: 'IWM   270115C00275000 (Closed) → 2x IWM   270115C00270000 (Open)',
+        title: 'IWM Russell 2000 Bear Call — +50.00% Harvest & 2x Momentum Reload',
+        credit: '+$200.000000',
+        breakeven: '$270.450000 (2x)',
+        realized: '+$55.000000 (+50%)',
+        taxMode: 'FIFO + Open Lot',
+        feeProof: 'Harvest TaxLot #TL-906: +$55.000000 realized • Active Reload PositionLot #PL-834: 2.000000 ct @ $0.450000 cr ✓',
+        hash: 'payload_hash: sha256:e83a12d94b6f07c351e8d2904a7c6b1f92e40d77...',
+        nodes: [
+          {
+            step: 'NODE 01 • PRIOR SPREAD OPEN',
+            tag: 'STO +$1.100000 cr',
+            tagClass: 'text-cyan-300',
+            headline: '1x IWM -$275C / +$280C',
+            detail: 'Initial Russell 2000 Bear Call Credit Spread opened for +$110.000000 net credit ($500 collateral).'
+          },
+          {
+            step: 'NODE 02 • EXACT 50.00% BTC',
+            tag: 'BTC -$0.550000 dr',
+            tagClass: 'text-emerald-400',
+            headline: 'TaxLot #TL-906: +$55.000000',
+            detail: 'Deterministic 50.00% profit-harvest sweep closes 1x -$275C/+$280C and frees Russell risk budget.'
+          },
+          {
+            step: 'NODE 03 • ROLLLINK #RL-63',
+            tag: 'STO 2x +$0.450000',
+            tagClass: 'text-indigo-300',
+            headline: '2x IWM -$270C / +$272C',
+            detail: 'Filled in 295ms with +$0.01/ct price improvement (+$90.000000 credit, $400.000000 collateral).'
+          },
+          {
+            step: 'NODE 04 • SNAPSHOT PARITY',
+            tag: 'position_lots #PL-834',
+            tagClass: 'text-cyan-300',
+            headline: '2.000000 Open Contracts',
+            detail: 'Target 50% BTC armed at <= $0.220000 debit; broker_position_snapshots variance == $0.000000.'
+          }
+        ]
+      }
+    };
+
+    function selectCampaign(key) {
+      const c = campaigns[key];
+      document.getElementById('rc-id-badge').textContent = c.idBadge;
+      const st = document.getElementById('rc-status-badge');
+      st.textContent = c.statusBadge;
+      st.className = c.statusClass;
+      document.getElementById('rc-occ-pill').textContent = c.occ;
+      document.getElementById('rc-title').textContent = c.title;
+      document.getElementById('rc-credit').textContent = c.credit;
+      document.getElementById('rc-breakeven').textContent = c.breakeven;
+      document.getElementById('rc-realized').textContent = c.realized;
+      document.getElementById('rc-tax-mode').textContent = c.taxMode;
+      document.getElementById('rc-fee-proof').textContent = c.feeProof;
+      document.getElementById('rc-hash-pill').textContent = c.hash;
+
+      document.getElementById('rc-nodes').innerHTML = c.nodes.map((n, idx) => `
+        <div class="relative p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-cyan-500/40 transition flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-400 font-bold">${n.step}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-bold ${n.tagClass}">${n.tag}</span>
+            </div>
+            <div class="text-sm font-bold text-white pt-1">${n.headline}</div>
+            <p class="font-sans text-xs text-slate-400 leading-relaxed">${n.detail}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-900 flex items-center justify-between text-[10px] text-slate-500">
+            <span>Stage 0${idx + 1} / 04</span>
+            <span class="text-emerald-400">${idx < 3 ? 'LINKED →' : 'COMMITTED ✓'}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-cbtn]').forEach((btn) => {
+        const active = btn.dataset.cbtn === key;
+        btn.className = active
+          ? 'px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold transition'
+          : 'px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition';
+      });
+    }
+
+    function filterLots(kind) {
+      document.querySelectorAll('#lot-tbody tr').forEach((row) => {
+        row.style.display = (kind === 'all' || row.dataset.lkind === kind) ? '' : 'none';
+      });
+      document.querySelectorAll('[data-lbtn]').forEach((btn) => {
+        const active = btn.dataset.lbtn === kind;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-bold transition'
+          : 'px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition';
+      });
+    }
+
+    selectCampaign('rc204');
+  </script>
+</body>
+</html>
