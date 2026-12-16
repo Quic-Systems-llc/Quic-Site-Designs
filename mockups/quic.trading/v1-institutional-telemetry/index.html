@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic.trading — V1 Institutional Live Telemetry Terminal | Quic Systems LLC</title>
+  <meta name="description" content="Institutional live execution and risk telemetry terminal for quic.trading featuring verified >= 50% credit-spread profit harvests, sub-360ms fills, and $0.0000 double-entry reconciliation variance." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#05080F] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-[#05080F]/95 border-b border-cyan-500/20 px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs text-cyan-400 font-semibold">desk@quic.trading:~/v1-institutional-telemetry$</span>
+        </a>
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Account ••••6070 • RECONCILED ($0.0000 DRIFT)
+        </span>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-white border border-slate-800">Gallery</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-bold">V1 Telemetry</a>
+        <a href="../v2-alpha-transparency-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-emerald-300 border border-slate-800">V2 Alpha Ledger</a>
+        <a href="../v3-interactive-regime-simulator/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-indigo-300 border border-slate-800">V3 VIX Simulator</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Brand Header -->
+  <header class="border-b border-slate-800/80 bg-[#070B14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="quic.trading" class="w-8 h-8" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-lg tracking-tight text-white">quic.trading</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 font-mono text-[10px] text-amber-300 font-semibold">VIX 24.55 • BEAR-CALL PIVOT</span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400 hidden sm:block">Autonomous 4-Pod Multi-Agent Proprietary Desk • Decimal Fixed-Point Engine</div>
+        </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-6 text-xs font-mono text-slate-400">
+        <a href="#balance-sheet" class="hover:text-cyan-400">./balance_sheet</a>
+        <a href="#execution-blotter" class="hover:text-cyan-400">./intraday_blotter</a>
+        <a href="#carry-book" class="hover:text-cyan-400">./13_slot_book</a>
+        <a href="#guardrails" class="hover:text-cyan-400">./wash_sale_shield</a>
+      </div>
+      <a href="#execution-blotter" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-bold transition">
+        +$178.00 HARVESTED
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero & Desk Balance Sheet -->
+  <section id="balance-sheet" class="relative overflow-hidden py-10 lg:py-14 border-b border-slate-800 bg-terminal-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+            <span>VERIFIED EOD RECONCILIATION • ACCOUNT ••••6070 • 0 OPEN WORKING ORDERS</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+            Systematic Credit-Spread Harvesting.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400">Cent-Exact Risk Guardrails.</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Powered by 100% fixed-precision <span class="font-mono text-cyan-300">Decimal</span> arithmetic (<span class="font-mono">0</span> IEEE-754 floats), our autonomous desk harvests defined-risk option premium at <span class="font-mono text-emerald-400">&gt;= 50.00%</span> max profit while enforcing strict <span class="font-mono">T+1+</span> settled cash floors and dynamic <span class="font-mono">VIX</span> circuit breakers.
+          </p>
+        </div>
+
+        <!-- Double-Entry NAV Equation Card -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#0A101D] border border-cyan-500/30 p-5 shadow-2xl font-mono text-xs tabular-nums space-y-3">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+            <span class="text-slate-400 uppercase">Double-Entry Balance Sheet</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">VARIANCE: $0.0000 ✓</span>
+          </div>
+          <div class="space-y-1.5 text-[13px]">
+            <div class="flex justify-between text-slate-300">
+              <span>Cash Ledger Balance:</span>
+              <span class="text-white font-semibold">$9,201.1600</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Settled Tier-A Equities (7 slots):</span>
+              <span class="text-cyan-300 font-semibold">+$2,195.9050</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Short Level-3 Spreads Mark (6 slots):</span>
+              <span class="text-amber-300 font-semibold">-$557.0000</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-baseline justify-between">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Exact Reconciled NAV</div>
+              <div class="text-[11px] text-slate-500">$10,840.0650 exact midpoint</div>
+            </div>
+            <div class="text-2xl font-bold text-emerald-400">$10,840.07</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Hard Risk Cap Gauges -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 font-mono tabular-nums">
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-emerald-500/30">
+          <div class="flex justify-between text-[11px] text-slate-400"><span>SESSION REALIZED</span><span class="text-emerald-400">100% WIN</span></div>
+          <div class="mt-1 text-2xl font-bold text-emerald-400">+$178.00</div>
+          <div class="mt-1 text-[11px] text-slate-400">3 / 3 harvests &gt;= 50%</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800">
+          <div class="flex justify-between text-[11px] text-slate-400"><span>NET POSITIVE Θ</span><span class="text-cyan-400">DAILY CARRY</span></div>
+          <div class="mt-1 text-2xl font-bold text-cyan-300">+$10.55/d</div>
+          <div class="mt-1 text-[11px] text-slate-400">Across 6 credit spreads</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800">
+          <div class="flex justify-between text-[11px] text-slate-400"><span>DEPLOYED CAP</span><span class="text-emerald-400">&lt;= 70.00%</span></div>
+          <div class="mt-1 text-2xl font-bold text-white">41.47%</div>
+          <div class="mt-2 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-cyan-400 rounded-full" style="width: 59.2%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800">
+          <div class="flex justify-between text-[11px] text-slate-400"><span>OPTION COLLATERAL</span><span class="text-emerald-400">&lt;= 25.00%</span></div>
+          <div class="mt-1 text-2xl font-bold text-white">21.22%</div>
+          <div class="mt-2 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-400 rounded-full" style="width: 84.8%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800">
+          <div class="flex justify-between text-[11px] text-slate-400"><span>T+1+ SETTLED CASH</span><span class="text-emerald-400">&gt;= 20.00%</span></div>
+          <div class="mt-1 text-2xl font-bold text-emerald-300">47.12%</div>
+          <div class="mt-1 text-[11px] text-slate-400">$5,108.37 unencumbered</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800">
+          <div class="flex justify-between text-[11px] text-slate-400"><span>SLOTS &amp; 5D PDT</span><span class="text-cyan-400">GUARDED</span></div>
+          <div class="mt-1 text-2xl font-bold text-white">13/14 <span class="text-sm text-emerald-400">• 0/2</span></div>
+          <div class="mt-1 text-[11px] text-slate-400">7 Equities + 6 Spreads</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+
+    <!-- Interactive Execution Blotter -->
+    <section id="execution-blotter" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-1">Verified Execution Blotter • Regular Trading Hours</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Intraday <span class="font-mono text-emerald-400">&gt;= 50%</span> Profit Harvests &amp; Dynamic BCCS Entries</h2>
+          <p class="text-sm text-slate-400 mt-1">Orthogonal Exit-vs.-Entry Independence: 3 morning/midday defense harvests locked in <span class="font-mono text-emerald-400">+$178.00</span> realized gains while 3 uncorrelated <span class="font-mono">31 DTE</span> Bear Call Credit Spreads reloaded daily theta.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs" role="tablist" aria-label="Blotter Filter">
+          <button type="button" onclick="filterBlotter('all')" data-blotter-btn="all" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-semibold transition">All Fills (6)</button>
+          <button type="button" onclick="filterBlotter('harvest')" data-blotter-btn="harvest" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition">Profit Harvests (3)</button>
+          <button type="button" onclick="filterBlotter('entry')" data-blotter-btn="entry" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition">New Credit Entries (3)</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#0A101D] border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono tabular-nums">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] uppercase text-slate-400">
+                <th class="py-3.5 px-4">Action</th>
+                <th class="py-3.5 px-4">Contract &amp; Structure</th>
+                <th class="py-3.5 px-4">Limit / Fill Price</th>
+                <th class="py-3.5 px-4">Fill Latency</th>
+                <th class="py-3.5 px-4">Realized P&amp;L / RoR</th>
+                <th class="py-3.5 px-4">Execution Audit</th>
+              </tr>
+            </thead>
+            <tbody id="blotter-tbody" class="divide-y divide-slate-800/80">
+              <tr data-kind="harvest" class="hover:bg-emerald-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">CLOSE BTC</span></td>
+                <td class="py-3.5 px-4 font-semibold text-white">1x SPY 2027-01-15 -$735C / +$740C <span class="text-slate-400">BCCS</span></td>
+                <td class="py-3.5 px-4 text-slate-300">$0.6100 debit</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">240.4 ms</span></td>
+                <td class="py-3.5 px-4 font-bold text-emerald-400">+$72.00 (+54.14% max)</td>
+                <td class="py-3.5 px-4 text-slate-400">&gt;= 50% Harvest Rule • Verified</td>
+              </tr>
+              <tr data-kind="harvest" class="hover:bg-emerald-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">CLOSE BTC</span></td>
+                <td class="py-3.5 px-4 font-semibold text-white">1x IWM 2027-01-15 -$275C / +$280C <span class="text-slate-400">BCCS</span></td>
+                <td class="py-3.5 px-4 text-slate-300">$0.5500 debit</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">RTH Limit</span></td>
+                <td class="py-3.5 px-4 font-bold text-emerald-400">+$55.00 (+50.00% max)</td>
+                <td class="py-3.5 px-4 text-slate-400">Exact 50.00% Target • Verified</td>
+              </tr>
+              <tr data-kind="harvest" class="hover:bg-emerald-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">CLOSE BTC</span></td>
+                <td class="py-3.5 px-4 font-semibold text-white">1x QQQ 2026-12-31 -$675C / +$679C <span class="text-slate-400">BCCS</span></td>
+                <td class="py-3.5 px-4 text-slate-300">$0.4700 debit</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">RTH Limit</span></td>
+                <td class="py-3.5 px-4 font-bold text-emerald-400">+$51.00 (+52.04% max)</td>
+                <td class="py-3.5 px-4 text-slate-400">&gt;= 50% Harvest Rule • Verified</td>
+              </tr>
+              <tr data-kind="entry" class="hover:bg-cyan-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">OPEN STO</span></td>
+                <td class="py-3.5 px-4 font-semibold text-white">1x SPY 2027-01-15 -$725C / +$727C <span class="text-slate-400">BCCS</span></td>
+                <td class="py-3.5 px-4 text-cyan-300">$0.5300 credit</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">09:00 CT Window</span></td>
+                <td class="py-3.5 px-4 font-bold text-cyan-300">36.05% RoR ($200 col)</td>
+                <td class="py-3.5 px-4 text-slate-400">VIX &gt; 24 Bear-Call Pivot</td>
+              </tr>
+              <tr data-kind="entry" class="hover:bg-cyan-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">OPEN STO</span></td>
+                <td class="py-3.5 px-4 font-semibold text-white">1x QQQ 2027-01-15 -$665C / +$670C <span class="text-slate-400">BCCS</span></td>
+                <td class="py-3.5 px-4 text-cyan-300">$1.3600 credit</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">356.4 ms</span></td>
+                <td class="py-3.5 px-4 font-bold text-cyan-300">37.36% RoR ($500 col)</td>
+                <td class="py-3.5 px-4 text-slate-400">11:45 CT Midday Window</td>
+              </tr>
+              <tr data-kind="entry" class="hover:bg-cyan-500/5 transition">
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">OPEN STO</span></td>
+                <td class="py-3.5 px-4 font-semibold text-white">2x IWM 2027-01-15 -$270C / +$272C <span class="text-slate-400">BCCS</span></td>
+                <td class="py-3.5 px-4 text-cyan-300">$0.4500 credit <span class="text-emerald-400">(+$0.01 imp)</span></td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">295.0 ms</span></td>
+                <td class="py-3.5 px-4 font-bold text-cyan-300">29.03% RoR ($400 col)</td>
+                <td class="py-3.5 px-4 text-slate-400">14:20 CT r12 Momentum Pivot</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active 13-Slot Carry Book -->
+    <section id="carry-book" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-1">Active 13 / 14 Concurrent Slots</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Live Carry Book: <span class="font-mono text-cyan-400">7</span> Tier-A Equities &amp; <span class="font-mono text-indigo-400">6</span> Defined-Risk Spreads</h2>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <button type="button" onclick="switchBookTab('equities')" id="tab-equities" class="px-3.5 py-2 rounded-lg bg-cyan-500 text-slate-950 font-bold transition">7 Settled Tier-A Equities ($2,195.91)</button>
+          <button type="button" onclick="switchBookTab('spreads')" id="tab-spreads" class="px-3.5 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">6 Level-3 Spreads ($2,300.00 Col)</button>
+        </div>
+      </div>
+
+      <!-- Equities Panel -->
+      <div id="panel-equities" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 font-mono tabular-nums">
+        <!-- AMGN -->
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-base font-bold text-white">AMGN <span class="text-xs text-slate-400 font-normal">• 1 sh (T+1+)</span></span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-xs">EOD $465.12</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Stop $448.26 (-5%)</span>
+            <span>Cost $471.85</span>
+            <span>Target $519.04 (+10%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+            <div class="h-full bg-gradient-to-r from-amber-400 to-cyan-400" style="width: 24%"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>+$16.86 above hard stop</span><span class="text-emerald-400">S1 Ratchet Armed @ $495.44</span></div>
+        </div>
+
+        <!-- GLD -->
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-base font-bold text-white">GLD <span class="text-xs text-slate-400 font-normal">• 1 sh (Safe-Haven)</span></span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-xs">EOD $339.88</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Stop $331.18</span>
+            <span>Cost $348.61</span>
+            <span>Target $383.47</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+            <div class="h-full bg-gradient-to-r from-amber-400 to-cyan-400" style="width: 17%"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>+$8.70 stop cushion</span><span class="text-emerald-400">Low-Beta Ballast</span></div>
+        </div>
+
+        <!-- AAPL -->
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-base font-bold text-white">AAPL <span class="text-xs text-slate-400 font-normal">• 1 sh (T+1+)</span></span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-xs">EOD $329.75</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Stop $324.33</span>
+            <span>Cost $341.40</span>
+            <span>Target $375.54</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+            <div class="h-full bg-amber-400" style="width: 11%"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>+$5.42 stop cushion</span><span class="text-amber-300">08:45 CT Defense Watch</span></div>
+        </div>
+
+        <!-- TLT -->
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-emerald-500/30 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-base font-bold text-white">TLT <span class="text-xs text-slate-400 font-normal">• 4 sh ($329.28)</span></span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs">EOD $82.32 (+1.6%)</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Stop $76.97</span>
+            <span>Cost $81.02</span>
+            <span>Target $89.12</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+            <div class="h-full bg-emerald-400" style="width: 44%"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>+$5.35/sh cushion</span><span class="text-emerald-400">Approaching S1 $85.07</span></div>
+        </div>
+
+        <!-- IEF -->
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-emerald-500/30 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-base font-bold text-white">IEF <span class="text-xs text-slate-400 font-normal">• 3 sh ($276.51)</span></span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs">EOD $92.17 (+1.0%)</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Stop $86.70</span>
+            <span>Cost $91.26</span>
+            <span>Target $100.39</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+            <div class="h-full bg-emerald-400" style="width: 40%"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>+$5.47/sh cushion</span><span class="text-emerald-400">Treasury Rate Hedge</span></div>
+        </div>
+
+        <!-- WM & NDAQ combined row -->
+        <div class="p-4 rounded-xl bg-[#0A101D] border border-slate-800 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-sm font-bold text-white">WM (1 sh) &amp; NDAQ (2 sh)</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-xs">$455.39 Combined</span>
+          </div>
+          <div class="text-[11px] text-slate-300 space-y-1">
+            <div class="flex justify-between"><span>WM EOD $236.83</span><span class="text-amber-300">Stop $233.81 (+$3.02)</span></div>
+            <div class="flex justify-between"><span>NDAQ EOD $109.28</span><span class="text-amber-300">Stop $107.64 (+$1.64)</span></div>
+          </div>
+          <div class="pt-1 border-t border-slate-800/80 text-[11px] text-slate-400">100% T+1+ Settled • S1/S2 Ratchets Monitored 4x Daily</div>
+        </div>
+      </div>
+
+      <!-- Spreads Panel (Hidden by default) -->
+      <div id="panel-spreads" class="hidden rounded-2xl bg-[#0A101D] border border-indigo-500/30 overflow-hidden font-mono text-xs sm:text-sm tabular-nums">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] uppercase text-slate-400">
+                <th class="py-3 px-4">Defined-Risk Spread</th>
+                <th class="py-3 px-4">Strategy</th>
+                <th class="py-3 px-4">Collateral</th>
+                <th class="py-3 px-4">Harvest Status / Defense Gate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 text-slate-200">
+              <tr>
+                <td class="py-3 px-4 font-bold text-white">1x SPY 2027-01-08 -$728C / +$730C</td>
+                <td class="py-3 px-4 text-cyan-300">Bear Call Credit</td>
+                <td class="py-3 px-4">$200.00</td>
+                <td class="py-3 px-4 text-emerald-400">Mark $0.2800 (+39.13% profit • $0.05 from 50% BTC)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-white">1x SPY 2027-01-15 -$725C / +$727C</td>
+                <td class="py-3 px-4 text-cyan-300">Bear Call Credit</td>
+                <td class="py-3 px-4">$200.00</td>
+                <td class="py-3 px-4 text-slate-300">Opened @ $0.5300 cr (36.05% RoR • Target &lt;= $0.26)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-white">1x QQQ 2027-01-15 -$675C / +$680C</td>
+                <td class="py-3 px-4 text-cyan-300">Bear Call Credit</td>
+                <td class="py-3 px-4">$500.00</td>
+                <td class="py-3 px-4 text-slate-300">Active Negative-Delta Nasdaq Carry</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-white">1x QQQ 2027-01-15 -$665C / +$670C</td>
+                <td class="py-3 px-4 text-cyan-300">Bear Call Credit</td>
+                <td class="py-3 px-4">$500.00</td>
+                <td class="py-3 px-4 text-slate-300">Opened @ $1.3600 cr (37.36% RoR • Target &lt;= $0.68)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-white">2x IWM 2027-01-15 -$270C / +$272C</td>
+                <td class="py-3 px-4 text-cyan-300">Bear Call Credit</td>
+                <td class="py-3 px-4">$400.00</td>
+                <td class="py-3 px-4 text-slate-300">Opened @ $0.4500 cr (29.03% RoR • Target &lt;= $0.22)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-white">1x NVDA 2027-01-15 -$115P / +$110P</td>
+                <td class="py-3 px-4 text-indigo-300">Bull Put Credit</td>
+                <td class="py-3 px-4">$500.00</td>
+                <td class="py-3 px-4 text-amber-300">Short Δ -0.3647 (vs -0.4500 trigger • NVDA $120.11)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-Day IRS § 1091 Wash-Sale Shield -->
+    <section id="guardrails" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-1">Tax-Lot Hygiene &amp; Compliance Guardrail</div>
+        <h3 class="text-xl font-bold text-white">30-Day IRS § 1091 Automated Wash-Sale Quarantine</h3>
+        <p class="mt-1.5 text-sm text-slate-400">
+          Every pre-trade review checks our immutable <span class="font-mono text-slate-200">quic-ledger</span> wash-sale blocklist. Any ticker closed at a realized loss is hard-locked across equities and substantially identical options for 30 calendar days (<span class="font-mono text-emerald-400">0 violations</span>).
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 font-mono text-xs">
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/30 text-rose-300">NKE • thru 2027-01-02</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/30 text-rose-300">VALE • thru 2027-01-02</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/30 text-rose-300">IBIT • thru 2027-01-02</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/30 text-rose-300">SOFI • thru 2027-01-03</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/30 text-rose-300">FCX • thru 2027-01-09</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/30 text-rose-300">SCHD • thru 2027-01-13</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-800 bg-[#030509] py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved. Proprietary desk telemetry (Account ••••6070); not investment advice.</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../index.html" class="hover:text-white">Gallery</a>
+        <a href="../v2-alpha-transparency-ledger/index.html" class="hover:text-emerald-300">V2 Alpha Ledger →</a>
+        <a href="../v3-interactive-regime-simulator/index.html" class="hover:text-indigo-300">V3 VIX Simulator →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterBlotter(kind) {
+      const rows = document.querySelectorAll('#blotter-tbody tr');
+      rows.forEach((row) => {
+        row.style.display = (kind === 'all' || row.dataset.kind === kind) ? '' : 'none';
+      });
+      document.querySelectorAll('[data-blotter-btn]').forEach((btn) => {
+        const active = btn.dataset.blotterBtn === kind;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-semibold transition'
+          : 'px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition';
+      });
+    }
+
+    function switchBookTab(tab) {
+      const eqPanel = document.getElementById('panel-equities');
+      const spPanel = document.getElementById('panel-spreads');
+      const eqBtn = document.getElementById('tab-equities');
+      const spBtn = document.getElementById('tab-spreads');
+      if (tab === 'equities') {
+        eqPanel.classList.remove('hidden');
+        spPanel.classList.add('hidden');
+        eqBtn.className = 'px-3.5 py-2 rounded-lg bg-cyan-500 text-slate-950 font-bold transition';
+        spBtn.className = 'px-3.5 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition';
+      } else {
+        eqPanel.classList.add('hidden');
+        spPanel.classList.remove('hidden');
+        spBtn.className = 'px-3.5 py-2 rounded-lg bg-indigo-500 text-white font-bold transition';
+        eqBtn.className = 'px-3.5 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition';
+      }
+    }
+  </script>
+</body>
+</html>
