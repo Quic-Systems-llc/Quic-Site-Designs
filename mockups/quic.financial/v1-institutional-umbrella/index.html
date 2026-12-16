@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic.financial — V1 Institutional Holding & Ecosystem Portal | Quic Systems LLC</title>
+  <meta name="description" content="Flagship institutional financial systems portal uniting spending.money, options.vision, quic.trading, and quic-ledger under zero-drift double-entry accounting." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#050811] text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-[#050811]/95 border-b border-indigo-500/20 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs uppercase tracking-widest text-indigo-300 font-semibold">quic.financial • V1 Institutional Umbrella</span>
+        </a>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Gallery</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/50 font-bold">V1 Umbrella</a>
+        <a href="../v2-swiss-architectural-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-emerald-300 border border-slate-800">V2 Swiss Ledger</a>
+        <a href="../v3-interactive-ecosystem-command/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V3 Command Hub</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Executive Masthead -->
+  <header class="border-b border-slate-800/80 bg-[#070B16]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="quic.financial" class="w-8 h-8" />
+        <span class="font-bold text-xl tracking-tight text-white">quic.financial</span>
+        <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-400">QUIC SYSTEMS LLC • FINANCIAL DIVISION</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-xs font-mono text-slate-400">
+        <a href="#four-pillars" class="hover:text-white">Architecture Explorer</a>
+        <a href="#invariants" class="hover:text-white">Mathematical Invariants</a>
+        <a href="../../spending.money/index.html" class="hover:text-emerald-400">spending.money ↗</a>
+        <a href="../../quic.trading/index.html" class="hover:text-cyan-300">quic.trading ↗</a>
+      </div>
+      <a href="#four-pillars" class="px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-mono text-xs font-bold transition">
+        EXPLORE 4 PILLARS
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-16 lg:py-24 border-b border-slate-800 bg-terminal-grid">
+    <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[860px] h-[360px] bg-gradient-to-r from-indigo-600/15 via-emerald-500/15 to-cyan-500/15 blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-indigo-500/30 font-mono text-xs text-indigo-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>ZERO FLOATING-POINT DRIFT • INTEGER _CENTS &amp; FIXED-PRECISION DECIMAL</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+          Financial Software Built on<br />
+          <span class="font-serif italic font-normal text-emerald-400">Proofs, Not Approximations.</span>
+        </h1>
+        <p class="text-lg text-slate-300 leading-relaxed max-w-2xl">
+          From sovereign local-first household budgeting to automated multi-leg derivatives accounting and autonomous proprietary desk execution, every Quic Financial system runs on one canonical double-entry state machine: <span class="font-mono text-emerald-400">SUM(debits) == SUM(credits)</span>.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../../spending.money/index.html" class="px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+            spending.money Storefront ($79) →
+          </a>
+          <a href="../../quic.trading/index.html" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 font-semibold text-sm transition">
+            quic.trading Live Telemetry →
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Live Division Telemetry Matrix -->
+      <div class="lg:col-span-5 rounded-2xl bg-[#0A101F] border border-slate-800 p-6 shadow-2xl font-mono text-xs tabular-nums space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <span class="text-slate-400 uppercase">Division Invariant Status</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">ALL 4 SYSTEMS GREEN</span>
+        </div>
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between">
+            <div>
+              <div class="text-emerald-400 font-bold">spending.money</div>
+              <div class="text-[11px] text-slate-400">Go + Wails + SQLite WAL • Ed25519</div>
+            </div>
+            <span class="text-white font-semibold">&lt; 1.2ms • $79 Once</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between">
+            <div>
+              <div class="text-cyan-300 font-bold">options.vision</div>
+              <div class="text-[11px] text-slate-400">RawBrokerageEvent SHA-256 • Roll Chains</div>
+            </div>
+            <span class="text-white font-semibold">FIFO + § 1256</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between">
+            <div>
+              <div class="text-indigo-300 font-bold">quic.trading (••••6070)</div>
+              <div class="text-[11px] text-slate-400">NAV $10,840.07 • +$10.55/d Net Θ</div>
+            </div>
+            <span class="text-emerald-400 font-bold">+$178.00 (3/3)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/30 flex items-center justify-between">
+            <div>
+              <div class="text-white font-bold">quic-ledger Kernel</div>
+              <div class="text-[11px] text-slate-400">Ruby + Go Canonical State Machine</div>
+            </div>
+            <span class="text-emerald-400 font-bold">10 / 10 Vectors ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content: Interactive 4-Pillar Architecture Explorer -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+
+    <section id="four-pillars" class="space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-indigo-400 mb-2">Interactive Ecosystem Architecture</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Inspect Each Quic Financial Pillar</h2>
+          <p class="mt-2 text-slate-400 max-w-2xl">Select a property below to inspect its runtime stack, accounting guarantees, licensing/access model, and live engineering interfaces.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs" role="tablist">
+          <button type="button" onclick="selectPillar('spending')" data-pbtn="spending" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold transition">01. spending.money</button>
+          <button type="button" onclick="selectPillar('options')" data-pbtn="options" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">02. options.vision</button>
+          <button type="button" onclick="selectPillar('trading')" data-pbtn="trading" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">03. quic.trading</button>
+          <button type="button" onclick="selectPillar('ledger')" data-pbtn="ledger" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">04. quic-ledger</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Pillar Detail Panel -->
+      <div id="pillar-panel" class="rounded-3xl bg-[#0A101F] border border-indigo-500/30 p-6 sm:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Non-Negotiable Mathematical Invariants -->
+    <section id="invariants" class="space-y-6">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-1">Unified Division Standards</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Four Non-Negotiable Engineering Invariants</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-emerald-400 font-bold">INVARIANT 01</div>
+          <h3 class="text-lg font-bold text-white">Zero IEEE-754 Floats</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Consumer balances store integer <span class="font-mono text-slate-200">_cents</span> (<span class="font-mono">int64</span>); institutional derivatives and desk telemetry execute in exact fixed-precision <span class="font-mono text-slate-200">BigDecimal</span> / <span class="font-mono text-slate-200">Decimal</span>.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-cyan-300 font-bold">INVARIANT 02</div>
+          <h3 class="text-lg font-bold text-white">Balanced Journal Kernel</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">No balance column mutates directly. Every envelope move, option fill, or collateral lock posts an immutable entry where <span class="font-mono text-slate-200">SUM(dr) == SUM(cr)</span>.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-indigo-300 font-bold">INVARIANT 03</div>
+          <h3 class="text-lg font-bold text-white">Cryptographic Provenance</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Offline <span class="font-mono text-slate-200">Ed25519</span> license signatures for desktop sovereignty and <span class="font-mono text-slate-200">SHA-256</span> payload hashing on every ingested brokerage API event.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-amber-300 font-bold">INVARIANT 04</div>
+          <h3 class="text-lg font-bold text-white">Bounded Autonomous Risk</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Hard <span class="font-mono text-slate-200">T+1+</span> settled cash floors (<span class="font-mono">&gt;= 20%</span>), <span class="font-mono">25%</span> option collateral sub-caps, <span class="font-mono">&gt;= 50%</span> spread profit harvests, and 30-day IRS § 1091 wash-sale blocks.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-800 bg-[#03050B] py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../index.html" class="hover:text-white">Gallery</a>
+        <a href="../v2-swiss-architectural-ledger/index.html" class="hover:text-emerald-300">V2 Swiss Ledger →</a>
+        <a href="../v3-interactive-ecosystem-command/index.html" class="hover:text-cyan-300">V3 Command Hub →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const pillars = {
+      spending: {
+        tag: 'PILLAR 01 • CONSUMER DESKTOP FINTECH',
+        name: 'spending.money',
+        headline: 'Local-First Zero-Based Envelope Budgeting. Zero Subscriptions.',
+        desc: 'Native Go + Wails desktop suite backed by a local pure-Go SQLite WAL database on your own machine. Combines YNAB 4 classic zero-based envelope budgeting and automatic Credit Card Payment Reservation accounting with an offline-verifiable Ed25519 perpetual desktop license ($64 early / $79 standard one-time).',
+        ctaLabel: 'Explore 5 spending.money Storefront Mockups →',
+        ctaHref: '../../spending.money/index.html',
+        specs: [
+          ['Runtime Stack', 'Go 1.23 + Wails Desktop + Pure-Go SQLite WAL'],
+          ['Precision Model', '64-bit integer _cents (Available_To_Budget == 0)'],
+          ['Licensing Model', '$64 / $79 One-Time Ed25519 Signed Offline Key'],
+          ['Cloud Lock-In', '0.00% — Your SQLite file lives on your NVMe']
+        ]
+      },
+      options: {
+        tag: 'PILLAR 02 • DERIVATIVES & TAX-LOT ACCOUNTING',
+        name: 'options.vision',
+        headline: '100% Automated Brokerage Ingestion, Roll-Chain Attribution & Tax Lots.',
+        desc: 'Institutional multi-leg options and equities accounting engine built on Rails 8 + PostgreSQL. Every upstream fill lands first in an immutable RawBrokerageEvent table hashed with SHA-256 before attributing net P&L across multi-month option roll chains, assignments, and FIFO / IRC § 1256 tax lots.',
+        ctaLabel: 'Inspect Cross-Product Ledger Flow in V2 →',
+        ctaHref: '../v2-swiss-architectural-ledger/index.html',
+        specs: [
+          ['Ingestion Pipeline', 'Two-Tier RawBrokerageEvent + SHA-256 Deduplication'],
+          ['Chain Attribution', 'Multi-leg vertical, iron condor & diagonal roll trees'],
+          ['Tax Compliance', 'FIFO equity lots, § 1256 60/40 contracts & § 1091 wash checks'],
+          ['Manual CSV Entry', 'Eliminated — 100% deterministic API event replay']
+        ]
+      },
+      trading: {
+        tag: 'PILLAR 03 • AUTONOMOUS PROPRIETARY DESK',
+        name: 'quic.trading',
+        headline: '4-Pod Autonomous Execution & >= 50% Credit-Spread Profit Harvesting.',
+        desc: 'Our live proprietary trading desk (Account ••••6070) executes bounded, deterministic equity and Level-3 defined-risk option strategies. Reconciled EOD telemetry: $10,840.07 Total NAV ($0.0000 double-entry variance), +$178.00 single-session realized harvests (3/3 closed green), +$10.55/day net theta, and VIX 24.55 Bear-Call Pivot.',
+        ctaLabel: 'Explore 3 quic.trading Live Desk Mockups →',
+        ctaHref: '../../quic.trading/index.html',
+        specs: [
+          ['Reconciled Desk NAV', '$10,840.07 ($9,201.16 Cash + $2,195.91 Eq - $557.00 Opt)'],
+          ['Verified Session Alpha', '+$178.00 Realized (SPY +54.14%, QQQ +52.04%, IWM +50.00%)'],
+          ['Hard Risk Ceilings', '41.47% <= 70% Deployed • 21.22% <= 25% Option Sub-Cap'],
+          ['Liquidity Floor', '47.12% >= 20.00% Strict T+1+ Settled Unencumbered Cash']
+        ]
+      },
+      ledger: {
+        tag: 'PILLAR 04 • SHARED DOUBLE-ENTRY KERNEL',
+        name: 'quic-ledger',
+        headline: 'One Canonical Double-Entry State Machine Across Ruby & Go.',
+        desc: 'The mathematical spine of Quic Financial. Implemented identically in Ruby (powering options.vision & quic.financial) and Go (compiled natively into spending.money), verified against 10 / 10 golden cross-language state vectors so realized trading alpha transfers seamlessly into household budget envelopes.',
+        ctaLabel: 'Launch V3 Unified Command Hub →',
+        ctaHref: '../v3-interactive-ecosystem-command/index.html',
+        specs: [
+          ['Dual Implementations', 'Idiomatic Ruby Gem + Pure Go Module'],
+          ['Verification Suite', '10 / 10 Cross-Language Golden State Vectors Passing'],
+          ['Core Invariant', 'SUM(postings.debit) == SUM(postings.credit) on commit'],
+          ['Audit Semantics', 'Append-only reversals; zero destructive row updates']
+        ]
+      }
+    };
+
+    function selectPillar(key) {
+      const p = pillars[key];
+      document.getElementById('pillar-panel').innerHTML = `
+        <div class="lg:col-span-7 space-y-4">
+          <div class="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider">${p.tag}</div>
+          <div class="font-mono text-2xl sm:text-3xl font-extrabold text-white">${p.name}</div>
+          <h3 class="text-xl sm:text-2xl font-semibold text-indigo-200">${p.headline}</h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${p.desc}</p>
+          <div class="pt-3">
+            <a href="${p.ctaHref}" class="inline-flex items-center px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">${p.ctaLabel}</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-3 font-mono text-xs">
+          ${p.specs.map(([k, v]) => `
+            <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase">${k}</div>
+              <div class="mt-1 text-sm font-bold text-white">${v}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('[data-pbtn]').forEach((btn) => {
+        const active = btn.dataset.pbtn === key;
+        btn.className = active
+          ? 'px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold transition'
+          : 'px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition';
+      });
+    }
+
+    selectPillar('spending');
+  </script>
+</body>
+</html>
