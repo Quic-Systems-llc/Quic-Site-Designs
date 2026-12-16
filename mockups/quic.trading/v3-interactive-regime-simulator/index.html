@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic.trading — V3 Interactive VIX Macro Regime & Circuit-Breaker Simulator | Quic Systems LLC</title>
+  <meta name="description" content="Interactive VIX macro regime simulator (12.0 Calm Bull to 30.0+ Preservation) demonstrating quic.trading autonomous circuit breakers, Bear-Call pivots, and pre-trade combo-width gates." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070B16] text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-[#070B16]/95 border-b border-indigo-500/25 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs uppercase tracking-widest text-indigo-400 font-semibold">quic.trading • V3 Regime Simulator</span>
+        </a>
+        <span class="hidden sm:inline text-slate-700">|</span>
+        <span class="hidden sm:inline font-mono text-[11px] text-emerald-400">Account ••••6070 • NAV $10,840.07</span>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Gallery</a>
+        <a href="../v1-institutional-telemetry/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V1 Telemetry</a>
+        <a href="../v2-alpha-transparency-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-emerald-300 border border-slate-800">V2 Alpha Ledger</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/50 font-bold">V3 VIX Simulator</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero with Live Interactive VIX Macro Regime Workbench -->
+  <section class="relative overflow-hidden py-12 lg:py-16 border-b border-slate-800 bg-terminal-grid">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[820px] h-[300px] bg-gradient-to-r from-indigo-500/15 via-cyan-500/10 to-emerald-500/15 blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative space-y-10">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 font-mono text-xs text-indigo-300">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>INTERACTIVE CIRCUIT-BREAKER ENGINE • LIVE SESSION BENCHMARK: VIX 24.55</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
+          Autonomous Volatility Gating.<br />
+          <span class="font-serif italic font-normal text-indigo-300">Test Our Circuit Breakers Live.</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Most trading bots blow up because they buy bullish dips into macro volatility spikes. Drag the <span class="font-mono text-amber-300">VIX</span> slider below to experience how <strong>quic.trading</strong> dynamically gates bullish equities, pivots into <span class="font-mono text-cyan-300">31 DTE</span> Bear Call Credit Spreads at <span class="font-mono">VIX 24.55</span>, and locks down capital above <span class="font-mono">28.00</span>.
+        </p>
+      </div>
+
+      <!-- Interactive Regime Simulator Card -->
+      <div class="rounded-3xl bg-[#0B1120] border border-indigo-500/40 shadow-2xl p-6 sm:p-8 space-y-8">
+        <!-- Slider Controls -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-baseline gap-3 font-mono tabular-nums">
+              <span class="text-xs uppercase text-slate-400">Simulated CBOE VIX:</span>
+              <span id="vix-readout" class="text-4xl font-extrabold text-amber-300">24.55</span>
+              <span id="regime-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                SPLIT CIRCUIT BREAKER • BEAR-CALL PIVOT (LIVE DESK)
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <button type="button" onclick="setVix(13.5)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 transition">13.5 Calm Bull</button>
+              <button type="button" onclick="setVix(21.5)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 transition">21.5 Two-Way</button>
+              <button type="button" onclick="setVix(24.55)" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-200 font-bold transition">24.55 Live Desk ★</button>
+              <button type="button" onclick="setVix(30.4)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-rose-300 transition">30.4 Lockdown</button>
+            </div>
+          </div>
+
+          <input id="vix-slider" type="range" min="12.0" max="32.0" step="0.05" value="24.55" oninput="setVix(this.value)" class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400" aria-label="VIX Macro Volatility Slider" />
+
+          <div class="grid grid-cols-4 text-[11px] font-mono text-slate-400 pt-1">
+            <span>12.0 — Calm Bull (&lt;18)</span>
+            <span class="text-center">18.0–24.0 — Two-Way Active</span>
+            <span class="text-center text-amber-300">24.0–28.0 — Bear-Call Pivot</span>
+            <span class="text-right text-rose-400">&gt;28.0 — Preservation Halt</span>
+          </div>
+        </div>
+
+        <!-- 4 Dynamic Gate Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+            <div class="text-[10px] text-slate-400 uppercase">Bullish Tier-A Equities &amp; PCS</div>
+            <div id="gate-bull" class="text-base font-bold text-rose-400">GATED OFF (BLOCKED)</div>
+            <p id="gate-bull-desc" class="text-[11px] text-slate-400 font-sans">VIX &gt; 24.00 halts new bullish equity &amp; Bull Put Spread openings; existing 7 settled equities remain protected by hard stops.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+            <div class="text-[10px] text-slate-400 uppercase">Index Bear Call Spreads (BCCS)</div>
+            <div id="gate-bccs" class="text-base font-bold text-emerald-400">AUTHORIZED (&lt;= 28.00)</div>
+            <p id="gate-bccs-desc" class="text-[11px] text-slate-400 font-sans">31 DTE SPY, QQQ, and IWM Bear Call Credit Spreads authorized below RTH 5m VWAP with Short Δ in [+0.20, +0.30].</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+            <div class="text-[10px] text-slate-400 uppercase">Low-Beta &amp; Safe-Haven Quota</div>
+            <div id="gate-beta" class="text-base font-bold text-cyan-300">GLD / TLT / IEF ACTIVE</div>
+            <p id="gate-beta-desc" class="text-[11px] text-slate-400 font-sans">Beta &lt;= 0.85 ballast enforced; GLD (1 sh), TLT (4 sh), and IEF (3 sh) anchor the carry book against equity drawdowns.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+            <div class="text-[10px] text-slate-400 uppercase">&gt;= 50% Profit-Harvest Engine</div>
+            <div id="gate-harvest" class="text-base font-bold text-emerald-400">ALWAYS ARMED (3/3 WON)</div>
+            <p id="gate-harvest-desc" class="text-[11px] text-slate-400 font-sans">Orthogonal Exit Independence: Buy-to-Close profit harvests (+$178.00 session realized) execute in every volatility regime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Section: Interactive Pre-Trade Gate & Candidate Ticket Inspector -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+
+    <section class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-indigo-400 mb-1">Live 14:20 CT Candidate Gate Audit (Account ••••6070)</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Pre-Trade <span class="font-mono text-cyan-300">review_option_order</span> Inspector</h2>
+          <p class="text-sm text-slate-400 mt-1">Click each candidate evaluated during our afternoon momentum window to see why <span class="font-mono text-emerald-400">2x IWM -$270C/+$272C</span> won execution while wider or wash-blocked candidates were rejected.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-3 font-mono text-xs">
+          <button type="button" onclick="inspectTicket(0)" data-tbtn="0" class="w-full text-left p-4 rounded-2xl bg-indigo-500/20 border border-indigo-400 text-white transition">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-emerald-400">✓ SELECTED &amp; FILLED (295 ms)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">29.03% RoR</span>
+            </div>
+            <div class="mt-1 text-sm font-bold">2x IWM 2027-01-15 -$270C / +$272C BCCS</div>
+            <div class="mt-1 text-[11px] text-slate-300">Filled @ $0.4500 cr (+$0.01/ct price improvement)</div>
+          </button>
+
+          <button type="button" onclick="inspectTicket(1)" data-tbtn="1" class="w-full text-left p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-200 transition">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-400">✕ REJECTED: COMBO WIDTH GATE</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">CW $0.70</span>
+            </div>
+            <div class="mt-1 text-sm font-bold">1x SMH 2027-01-15 -$460C / +$465C BCCS</div>
+            <div class="mt-1 text-[11px] text-slate-400">Natural $0.70 × $1.40 failed slippage ceiling</div>
+          </button>
+
+          <button type="button" onclick="inspectTicket(2)" data-tbtn="2" class="w-full text-left p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-200 transition">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-rose-400">✕ HARD EXCLUDED: IRS § 1091</span>
+              <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">30D BLOCK</span>
+            </div>
+            <div class="mt-1 text-sm font-bold">SCHD Defensive Dividend Equity / Options</div>
+            <div class="mt-1 text-[11px] text-slate-400">Quarantined through 2027-01-13 (0 violations)</div>
+          </button>
+        </div>
+
+        <!-- Ticket Gate Breakdown -->
+        <div class="lg:col-span-7 rounded-2xl bg-[#0B1120] border border-slate-800 p-6 font-mono text-xs tabular-nums space-y-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Deterministic Pre-Trade Gate Receipt</div>
+              <div id="t-heading" class="text-base font-bold text-white mt-0.5">2x IWM 2027-01-15 -$270.00C / +$272.00C BCCS</div>
+            </div>
+            <span id="t-verdict" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">100% GATES PASSED</span>
+          </div>
+
+          <div id="t-checks" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Session Scoreboard Banner -->
+    <section class="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/60 to-emerald-950/40 border border-emerald-500/30 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 font-mono tabular-nums">
+      <div>
+        <div class="text-[11px] text-slate-400 uppercase">Total Desk NAV</div>
+        <div class="mt-1 text-2xl font-bold text-white">$10,840.07</div>
+        <div class="text-[11px] text-emerald-400">$0.0000 double-entry drift</div>
+      </div>
+      <div>
+        <div class="text-[11px] text-slate-400 uppercase">Realized Harvests</div>
+        <div class="mt-1 text-2xl font-bold text-emerald-400">+$178.00</div>
+        <div class="text-[11px] text-slate-300">SPY +$72 • IWM +$55 • QQQ +$51</div>
+      </div>
+      <div>
+        <div class="text-[11px] text-slate-400 uppercase">Option Sub-Cap</div>
+        <div class="mt-1 text-2xl font-bold text-cyan-300">21.22% / 25%</div>
+        <div class="text-[11px] text-slate-300">$2,300.00 collateral locked</div>
+      </div>
+      <div>
+        <div class="text-[11px] text-slate-400 uppercase">Net Positive Theta</div>
+        <div class="mt-1 text-2xl font-bold text-indigo-300">+$10.55/day</div>
+        <div class="text-[11px] text-slate-300">13 / 14 active slots • 0/2 PDT</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-800 bg-[#04060D] py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved. Masked telemetry: Account ••••6070.</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../index.html" class="hover:text-white">← Back to quic.trading Gallery</a>
+        <a href="../../../index.html" class="hover:text-emerald-300">Design Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setVix(val) {
+      const v = parseFloat(val);
+      document.getElementById('vix-slider').value = v;
+      document.getElementById('vix-readout').textContent = v.toFixed(2);
+
+      const pill = document.getElementById('regime-pill');
+      const gBull = document.getElementById('gate-bull');
+      const gBullD = document.getElementById('gate-bull-desc');
+      const gBccs = document.getElementById('gate-bccs');
+      const gBccsD = document.getElementById('gate-bccs-desc');
+      const gBeta = document.getElementById('gate-beta');
+
+      if (v < 18.0) {
+        pill.textContent = 'CALM BULL REGIME (VIX < 18.0)';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        gBull.textContent = 'AUTHORIZED (<= 70% CAP)';
+        gBull.className = 'text-base font-bold text-emerald-400';
+        gBullD.textContent = 'Tier-A (-5% / +10%) trend equities and Bull Put Credit Spreads open normally up to 3 bounded entries/day.';
+        gBccs.textContent = 'SELECTIVE HEDGE ONLY';
+        gBccs.className = 'text-base font-bold text-cyan-300';
+        gBccsD.textContent = 'Bear Call Spreads reserved for overbought resistance overlays; primary theta comes from Bull Put Credit Spreads.';
+        gBeta.textContent = 'STANDARD DIVERSIFICATION';
+      } else if (v <= 24.0) {
+        pill.textContent = 'TWO-WAY ACTIVE REGIME (18.0 <= VIX <= 24.0)';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+        gBull.textContent = 'SELECTIVE + LOW-BETA QUOTA';
+        gBull.className = 'text-base font-bold text-cyan-300';
+        gBullD.textContent = 'Requires strict RTH 5m VWAP confirmation and enforces Beta <= 0.85 defensive ballast across equity slots.';
+        gBccs.textContent = 'AUTHORIZED TWO-WAY';
+        gBccs.className = 'text-base font-bold text-emerald-400';
+        gBccsD.textContent = 'Balanced Bull Put & Bear Call verticals harvest elevated implied volatility within the 25.00% options sub-cap.';
+        gBeta.textContent = 'BETA <= 0.85 QUOTA ARMED';
+      } else if (v <= 28.0) {
+        pill.textContent = Math.abs(v - 24.55) < 0.15
+          ? 'SPLIT CIRCUIT BREAKER • BEAR-CALL PIVOT (LIVE DESK)'
+          : 'SPLIT CIRCUIT BREAKER • BEAR-CALL PIVOT (24 < VIX <= 28)';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        gBull.textContent = 'GATED OFF (BLOCKED)';
+        gBull.className = 'text-base font-bold text-rose-400';
+        gBullD.textContent = 'VIX > 24.00 halts new bullish equity & Bull Put Spread openings; existing 7 settled equities stay guarded by hard stops.';
+        gBccs.textContent = 'AUTHORIZED (<= 28.00)';
+        gBccs.className = 'text-base font-bold text-emerald-400';
+        gBccsD.textContent = '31 DTE SPY, QQQ, and IWM Bear Call Credit Spreads authorized below RTH 5m VWAP with Short Δ in [+0.20, +0.30].';
+        gBeta.textContent = 'GLD / TLT / IEF ACTIVE';
+      } else {
+        pill.textContent = 'CAPITAL PRESERVATION LOCKDOWN (VIX > 28.0)';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        gBull.textContent = 'HARD LOCKDOWN (0 ENTRIES)';
+        gBull.className = 'text-base font-bold text-rose-400';
+        gBullD.textContent = 'Zero new long equity or short put exposure permitted during acute tail-volatility expansion.';
+        gBccs.textContent = 'HALTED (SPREAD SLIPPAGE)';
+        gBccs.className = 'text-base font-bold text-rose-400';
+        gBccsD.textContent = 'New short option entries paused above VIX 28.00 to preserve 47.12% T+1+ settled cash for post-spike dislocation.';
+        gBeta.textContent = 'CASH FLOOR 47.12% >= 20%';
+      }
+    }
+
+    const tickets = [
+      {
+        heading: '2x IWM 2027-01-15 -$270.00C / +$272.00C BCCS (31 DTE)',
+        verdict: '100% GATES PASSED • FILLED 295 MS',
+        verdictClass: 'px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold',
+        checks: [
+          ['Gao-Han-Li-Zhou r12 Tape', 'IWM $257.38 < 5m VWAP $259.16 (r12 = -0.4545% weakest index)', 'PASS'],
+          ['Short Strike Liquidity & Delta', 'Short $270C OI = 11,305 (>= 5,000 gate) • Short Δ = +0.2296', 'PASS'],
+          ['Combo Bid-Ask Slippage Gate', 'Natural $0.43 × $0.49 -> CW = $0.0600 <= $0.2500 ceiling', 'PASS'],
+          ['Sub-Cap & Execution Result', '$400 collateral (21.22% <= 25%) • Filled @ $0.4500 cr (+$0.01 imp)', 'FILLED']
+        ]
+      },
+      {
+        heading: '1x SMH 2027-01-15 -$460.00C / +$465.00C BCCS (31 DTE)',
+        verdict: 'REJECTED • WIDE COMBO SPREAD',
+        verdictClass: 'px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold',
+        checks: [
+          ['Macro & VWAP Alignment', 'SMH $413.85 < 5m VWAP $416.31 • Short Δ = +0.2501', 'PASS'],
+          ['Long Leg Open Interest', 'Short OI = 6,577 / Long $465C OI = 832 (thin wing)', 'WARN'],
+          ['Combo Bid-Ask Slippage Gate', 'Natural $0.70 × $1.40 -> CW = $0.7000 > $0.3675 ceiling', 'FAIL'],
+          ['Autonomous Desk Action', 'Order blocked pre-submission; zero slippage leaked', 'BLOCKED']
+        ]
+      },
+      {
+        heading: 'SCHD Defensive Dividend Equity / Option Chain',
+        verdict: 'HARD EXCLUDED • IRS § 1091 QUARANTINE',
+        verdictClass: 'px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold',
+        checks: [
+          ['Low-Beta Defensive Screen', 'Beta <= 0.85 defensive profile matches VIX 24.55 filter', 'PASS'],
+          ['30-Day Wash-Sale Ledger Check', 'Active IRS § 1091 quarantine window through 2027-01-13', 'FAIL'],
+          ['Substantially Identical Options', 'Calls, puts, and shares hard-locked in quic-ledger', 'BLOCKED'],
+          ['Compliance Audit Count', '0 wash-sale violations across entire account history', 'VERIFIED']
+        ]
+      }
+    ];
+
+    function inspectTicket(idx) {
+      const t = tickets[idx];
+      document.getElementById('t-heading').textContent = t.heading;
+      const v = document.getElementById('t-verdict');
+      v.textContent = t.verdict;
+      v.className = t.verdictClass;
+      document.getElementById('t-checks').innerHTML = t.checks.map(([name, detail, status]) => {
+        const badge = (status === 'PASS' || status === 'FILLED' || status === 'VERIFIED')
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          : (status === 'WARN' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-rose-500/20 text-rose-300 border-rose-500/40');
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-white font-semibold">${name}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${detail}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded border text-[11px] font-bold self-start sm:self-center shrink-0 ${badge}">${status}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-tbtn]').forEach((btn) => {
+        const active = Number(btn.dataset.tbtn) === idx;
+        btn.className = active
+          ? 'w-full text-left p-4 rounded-2xl bg-indigo-500/20 border border-indigo-400 text-white transition'
+          : 'w-full text-left p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-200 transition';
+      });
+    }
+
+    setVix(24.55);
+    inspectTicket(0);
+  </script>
+</body>
+</html>

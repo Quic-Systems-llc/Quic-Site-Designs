@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic.trading — V2 Editorial Alpha Transparency Ledger | Quic Systems LLC</title>
+  <meta name="description" content="Editorial public track-record and verifiable double-entry alpha ledger for quic.trading: +$178.00 realized >= 50% credit-spread harvests, +$10.55/day net theta, and balanced journal proofs." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF9F5] text-slate-900 font-sans antialiased selection:bg-emerald-200 selection:text-slate-950 min-h-screen flex flex-col">
+
+  <!-- Mandatory Global Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 quic-concept-bar bg-slate-950/95 text-slate-100 border-b border-slate-800 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html" class="flex items-center gap-2 group">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5 transition-transform group-hover:rotate-12" />
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 font-semibold">quic.trading • V2 Alpha Ledger</span>
+        </a>
+        <span class="hidden sm:inline text-slate-700">|</span>
+        <span class="hidden sm:inline font-mono text-[11px] text-slate-400">Account ••••6070 • Audited Decimal Proof</span>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
+        <a href="../../../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
+        <a href="../index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Gallery</a>
+        <a href="../v1-institutional-telemetry/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V1 Telemetry</a>
+        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 font-bold">V2 Alpha Ledger</a>
+        <a href="../v3-interactive-regime-simulator/index.html" class="quic-concept-pill px-2.5 py-1 rounded bg-slate-900 text-slate-300 hover:text-indigo-300 border border-slate-800">V3 VIX Simulator</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Editorial Masthead -->
+  <header class="border-b border-slate-300/80 bg-[#FAF9F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="quic.trading" class="w-8 h-8" />
+        <div>
+          <span class="font-bold text-xl tracking-tight text-slate-950">quic.trading</span>
+          <span class="ml-2 px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] uppercase tracking-wider">Public Alpha Memorandum</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-xs font-mono text-slate-600">
+        <a href="#harvest-curve" class="hover:text-slate-950 underline-offset-4 hover:underline">01. Profit &amp; Theta Curve</a>
+        <a href="#journal-inspector" class="hover:text-slate-950 underline-offset-4 hover:underline">02. Double-Entry Proofs</a>
+        <a href="#four-pod-cadence" class="hover:text-slate-950 underline-offset-4 hover:underline">03. 4-Pod Cadence</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero -->
+  <section class="border-b border-slate-300/90 bg-swiss-grid py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-300 font-mono text-xs text-slate-700 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span>VERIFIED PROPRIETARY DESK LEDGER • ACCOUNT ••••6070</span>
+        </div>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-slate-950 leading-[1.02] tracking-tight">
+          Alpha You Can Reconcile<br />
+          <span class="italic text-emerald-700">Down to the Fourth Decimal.</span>
+        </h1>
+        <p class="text-lg text-slate-700 leading-relaxed max-w-2xl">
+          Retail trading platforms market backtested screenshots. <strong>quic.trading</strong> publishes balanced double-entry accounting proofs. Every credit-spread harvest at <span class="font-mono text-sm bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded">&gt;= 50.00%</span> max profit reconciles directly against our <span class="font-mono text-sm">$10,840.0650</span> Net Asset Value with <span class="font-mono text-sm font-bold">$0.0000</span> variance.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-slate-300 border border-slate-300 rounded-xl overflow-hidden font-mono tabular-nums shadow-sm">
+          <div class="bg-white p-4">
+            <div class="text-[10px] text-slate-500 uppercase">Reconciled NAV</div>
+            <div class="mt-1 text-xl font-bold text-slate-950">$10,840.07</div>
+            <div class="text-[11px] text-emerald-700">$0.0000 drift</div>
+          </div>
+          <div class="bg-white p-4">
+            <div class="text-[10px] text-slate-500 uppercase">Session Realized</div>
+            <div class="mt-1 text-xl font-bold text-emerald-700">+$178.00</div>
+            <div class="text-[11px] text-slate-600">3 / 3 closed green</div>
+          </div>
+          <div class="bg-white p-4">
+            <div class="text-[10px] text-slate-500 uppercase">Net Positive Θ</div>
+            <div class="mt-1 text-xl font-bold text-slate-950">+$10.55/d</div>
+            <div class="text-[11px] text-cyan-700">6 Level-3 spreads</div>
+          </div>
+          <div class="bg-white p-4">
+            <div class="text-[10px] text-slate-500 uppercase">Settled T+1+ Cash</div>
+            <div class="mt-1 text-xl font-bold text-slate-950">47.12%</div>
+            <div class="text-[11px] text-emerald-700">&gt;= 20.00% floor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Cumulative Profit / Theta Chart Card -->
+      <div id="harvest-curve" class="lg:col-span-5 bg-white rounded-2xl border border-slate-300 shadow-lg p-6 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Interactive Telemetry Curve</div>
+            <h2 id="chart-title" class="text-lg font-bold text-slate-950">Cumulative Intraday Realized Harvests (+$178.00)</h2>
+          </div>
+          <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-slate-100 font-mono text-xs">
+            <button type="button" id="btn-mode-pnl" onclick="setChartMode('pnl')" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-semibold">Realized P&amp;L</button>
+            <button type="button" id="btn-mode-theta" onclick="setChartMode('theta')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-950">Net Theta/d</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Bar & Step Visualization -->
+        <div id="chart-bars" class="space-y-3 font-mono text-xs tabular-nums pt-2">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-600">
+          <span>Closed-Spread Win Rate: <strong class="text-emerald-700">100.0% (3/3)</strong></span>
+          <span>5D Rolling PDT: <strong class="text-slate-950">0 / 2</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <!-- Section 2: Click-to-Inspect Double-Entry Journal Drawer -->
+    <section id="journal-inspector" class="space-y-6">
+      <div class="max-w-3xl">
+        <div class="font-mono text-xs uppercase tracking-widest text-emerald-700 mb-1">02 • Click-to-Inspect Ledger Audit</div>
+        <h2 class="font-serif text-4xl text-slate-950">Every Fill Produces a Balanced Double-Entry Journal</h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base">
+          Select any of today's 6 verified option executions on <span class="font-mono text-slate-900">Account ••••6070</span> to inspect the immutable <span class="font-mono text-slate-900">quic-ledger</span> debit/credit legs, execution latency, and return-on-risk math.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left List of Fills -->
+        <div class="lg:col-span-6 space-y-2.5 font-mono text-xs tabular-nums">
+          <button type="button" onclick="selectJournal(0)" data-jbtn="0" class="w-full text-left p-4 rounded-xl bg-slate-900 text-white border border-slate-900 shadow transition flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-emerald-400 font-bold">HARVEST #1 • +54.14% MAX PROFIT (240.4 ms)</div>
+              <div class="text-sm font-bold mt-0.5">CLOSE 1x SPY 2027-01-15 -$735C / +$740C</div>
+            </div>
+            <span class="text-base font-bold text-emerald-400">+$72.00</span>
+          </button>
+
+          <button type="button" onclick="selectJournal(1)" data-jbtn="1" class="w-full text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-500 transition flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-emerald-700 font-bold">HARVEST #2 • +50.00% MAX PROFIT</div>
+              <div class="text-sm font-bold mt-0.5">CLOSE 1x IWM 2027-01-15 -$275C / +$280C</div>
+            </div>
+            <span class="text-base font-bold text-emerald-700">+$55.00</span>
+          </button>
+
+          <button type="button" onclick="selectJournal(2)" data-jbtn="2" class="w-full text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-500 transition flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-emerald-700 font-bold">HARVEST #3 • +52.04% MAX PROFIT</div>
+              <div class="text-sm font-bold mt-0.5">CLOSE 1x QQQ 2026-12-31 -$675C / +$679C</div>
+            </div>
+            <span class="text-base font-bold text-emerald-700">+$51.00</span>
+          </button>
+
+          <button type="button" onclick="selectJournal(3)" data-jbtn="3" class="w-full text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-500 transition flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-cyan-700 font-bold">ENTRY #1 • 36.05% RoR • VIX BEAR-CALL PIVOT</div>
+              <div class="text-sm font-bold mt-0.5">OPEN 1x SPY 2027-01-15 -$725C / +$727C</div>
+            </div>
+            <span class="text-sm font-bold text-cyan-700">+$53.00 cr</span>
+          </button>
+
+          <button type="button" onclick="selectJournal(4)" data-jbtn="4" class="w-full text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-500 transition flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-cyan-700 font-bold">ENTRY #2 • 37.36% RoR (356.4 ms fill)</div>
+              <div class="text-sm font-bold mt-0.5">OPEN 1x QQQ 2027-01-15 -$665C / +$670C</div>
+            </div>
+            <span class="text-sm font-bold text-cyan-700">+$136.00 cr</span>
+          </button>
+
+          <button type="button" onclick="selectJournal(5)" data-jbtn="5" class="w-full text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-500 transition flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-cyan-700 font-bold">ENTRY #3 • 29.03% RoR (295 ms • +$0.01/ct imp)</div>
+              <div class="text-sm font-bold mt-0.5">OPEN 2x IWM 2027-01-15 -$270C / +$272C</div>
+            </div>
+            <span class="text-sm font-bold text-cyan-700">+$90.00 cr</span>
+          </button>
+        </div>
+
+        <!-- Right Double-Entry Journal Proof Drawer -->
+        <div class="lg:col-span-6 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 p-6 shadow-2xl font-mono text-xs tabular-nums space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <div id="j-badge" class="text-[11px] text-emerald-400 uppercase font-bold">QUIC-LEDGER JOURNAL PROOF</div>
+              <div id="j-title" class="text-base font-bold text-white mt-0.5">CLOSE 1x SPY 2027-01-15 -$735C / +$740C</div>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">SUM(DR) == SUM(CR) ✓</span>
+          </div>
+
+          <div id="j-meta" class="grid grid-cols-3 gap-3 p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="border border-slate-800 rounded-xl overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                  <th class="py-2.5 px-3">Ledger Account (Account ••••6070)</th>
+                  <th class="py-2.5 px-3 text-right">Debit ($)</th>
+                  <th class="py-2.5 px-3 text-right">Credit ($)</th>
+                </tr>
+              </thead>
+              <tbody id="j-legs" class="divide-y divide-slate-800/80">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot id="j-foot" class="bg-slate-900/90 border-t border-slate-700 font-bold text-emerald-400">
+                <!-- Populated by JS -->
+              </tfoot>
+            </table>
+          </div>
+
+          <p id="j-note" class="text-slate-400 leading-relaxed text-[11px]"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Pod Autonomous Daily Execution Timeline -->
+    <section id="four-pod-cadence" class="rounded-3xl bg-white border border-slate-300 p-6 sm:p-10 shadow-sm space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-1">03 • Deterministic Multi-Agent Governance</div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">The 4-Pod Weekday Autonomous Cadence</h2>
+        </div>
+        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800">100% Python Decimal • 0 Stale CSV Quotes</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-5 rounded-2xl bg-[#FAF9F5] border border-slate-200 space-y-2">
+          <div class="font-mono text-xs font-bold text-emerald-700">07:30 AM CT • POD 1</div>
+          <h3 class="font-bold text-base text-slate-950">Pre-Market Factor &amp; Macro Synthesis</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Verifies fresh fundamental snapshots, screens 10-day earnings blackouts and 30-day IRS § 1091 wash-sale blocks, and locks the session <span class="font-mono">VIX</span> regime posture.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#FAF9F5] border border-slate-200 space-y-2">
+          <div class="font-mono text-xs font-bold text-emerald-700">08:45 AM CT • POD 2</div>
+          <h3 class="font-bold text-base text-slate-950">Defense &amp; &gt;= 50% Profit-Harvest Sweep</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Executes systematic Buy-to-Close orders on credit spreads reaching <span class="font-mono">&gt;= 50.00%</span> max profit (<span class="font-mono">+$178.00</span> harvested across <span class="font-mono">SPY</span>, <span class="font-mono">QQQ</span>, <span class="font-mono">IWM</span>) and ratchets Tier-A equity stops.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#FAF9F5] border border-slate-200 space-y-2">
+          <div class="font-mono text-xs font-bold text-cyan-700">09:00 &amp; 11:45 CT • POD 3</div>
+          <h3 class="font-bold text-base text-slate-950">Bounded Single-Mutation Entry Windows</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Enforces at most 1 mutating brokerage order per window after <span class="font-mono">review_option_order</span> passes <span class="font-mono">OI &gt;= 5,000</span>, combo-width <span class="font-mono">&lt;= $0.25</span>, and <span class="font-mono">25%</span> option collateral sub-cap gates.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#FAF9F5] border border-slate-200 space-y-2">
+          <div class="font-mono text-xs font-bold text-indigo-700">02:20 PM CT • POD 4</div>
+          <h3 class="font-bold text-base text-slate-950">Gao-Han-Li-Zhou r12 &amp; EOD Ledger Audit</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Evaluates opening (<span class="font-mono">r1</span>) vs. penultimate-half-hour (<span class="font-mono">r12</span>) index momentum ahead of RTH close and reconciles exact <span class="font-mono">$10,840.0650</span> NAV (<span class="font-mono">$0.0000</span> drift).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Copyright Footer -->
+  <footer class="border-t border-slate-300 bg-white py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <div class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">Quic Systems LLC</a>. All rights reserved. Proprietary desk ledger (Account ••••6070).</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="../v1-institutional-telemetry/index.html" class="hover:text-slate-950">← V1 Telemetry</a>
+        <a href="../v3-interactive-regime-simulator/index.html" class="hover:text-indigo-700 font-semibold">V3 VIX Simulator →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const chartModes = {
+      pnl: {
+        title: 'Cumulative Intraday Realized Harvests (+$178.00)',
+        bars: [
+          { label: '08:45 CT • QQQ 12/31 -$675C/+$679C (+52.04%)', value: '+$51.00', pct: 29, color: 'bg-emerald-600' },
+          { label: '10:30 CT • SPY 01/15 -$735C/+$740C (+54.14%)', value: '+$123.00 cum (+$72)', pct: 69, color: 'bg-emerald-600' },
+          { label: '13:15 CT • IWM 01/15 -$275C/+$280C (+50.00%)', value: '+$178.00 cum (+$55)', pct: 100, color: 'bg-emerald-700' }
+        ]
+      },
+      theta: {
+        title: 'Active Daily Net Positive Theta Carry (+$10.55/day)',
+        bars: [
+          { label: '2x SPY BCCS (01/08 -$728C & 01/15 -$725C)', value: '+$3.18 / day', pct: 62, color: 'bg-cyan-600' },
+          { label: '2x QQQ BCCS (01/15 -$675C & 01/15 -$665C)', value: '+$3.81 / day', pct: 75, color: 'bg-cyan-700' },
+          { label: '2x IWM BCCS (-$270C) + 1x NVDA BPCS (-$115P)', value: '+$3.56 / day', pct: 70, color: 'bg-indigo-600' }
+        ]
+      }
+    };
+
+    function setChartMode(mode) {
+      const data = chartModes[mode];
+      document.getElementById('chart-title').textContent = data.title;
+      document.getElementById('btn-mode-pnl').className = mode === 'pnl'
+        ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white font-semibold'
+        : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-950';
+      document.getElementById('btn-mode-theta').className = mode === 'theta'
+        ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white font-semibold'
+        : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-950';
+
+      const container = document.getElementById('chart-bars');
+      container.innerHTML = data.bars.map((b) => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-slate-700">
+            <span>${b.label}</span>
+            <span class="font-bold text-slate-950">${b.value}</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
+            <div class="h-full ${b.color} rounded-full transition-all duration-300" style="width: ${b.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const journals = [
+      {
+        badge: 'HARVEST JOURNAL #QT-151 • 240.4 MS FILL',
+        title: 'CLOSE 1x SPY 2027-01-15 -$735C / +$740C BCCS',
+        meta: [['Entry Credit', '$1.3300 ($133)'], ['Close Debit', '$0.6100 ($61)'], ['Realized Gain', '+$72.00 (+54.14%)']],
+        legs: [
+          ['Liability:ShortSpread:SPY_735C_740C', '133.0000', '0.0000'],
+          ['Asset:BrokerageCash:Acct_6070', '0.0000', '61.0000'],
+          ['Revenue:RealizedOptionAlpha:Harvest', '0.0000', '72.0000']
+        ],
+        total: '133.0000',
+        note: 'Closed at 54.14% of maximum credit in 240.4 ms during regular trading hours, releasing $500.00 locked collateral back to settled cash.'
+      },
+      {
+        badge: 'HARVEST JOURNAL #QT-153 • EXACT 50.00% RULE',
+        title: 'CLOSE 1x IWM 2027-01-15 -$275C / +$280C BCCS',
+        meta: [['Entry Credit', '$1.1000 ($110)'], ['Close Debit', '$0.5500 ($55)'], ['Realized Gain', '+$55.00 (+50.00%)']],
+        legs: [
+          ['Liability:ShortSpread:IWM_275C_280C', '110.0000', '0.0000'],
+          ['Asset:BrokerageCash:Acct_6070', '0.0000', '55.0000'],
+          ['Revenue:RealizedOptionAlpha:Harvest', '0.0000', '55.0000']
+        ],
+        total: '110.0000',
+        note: 'Triggered deterministic >= 50.00% profit harvest on Russell 2000 Bear Call Credit Spread, freeing Russell delta slot for afternoon reload.'
+      },
+      {
+        badge: 'HARVEST JOURNAL #QT-149 • +52.04% MAX PROFIT',
+        title: 'CLOSE 1x QQQ 2026-12-31 -$675C / +$679C BCCS',
+        meta: [['Entry Credit', '$0.9800 ($98)'], ['Close Debit', '$0.4700 ($47)'], ['Realized Gain', '+$51.00 (+52.04%)']],
+        legs: [
+          ['Liability:ShortSpread:QQQ_675C_679C', '98.0000', '0.0000'],
+          ['Asset:BrokerageCash:Acct_6070', '0.0000', '47.0000'],
+          ['Revenue:RealizedOptionAlpha:Harvest', '0.0000', '51.0000']
+        ],
+        total: '98.0000',
+        note: 'Harvested +52.04% max profit ahead of year-end gamma acceleration, eliminating pin risk 15 days prior to expiration.'
+      },
+      {
+        badge: 'OPENING JOURNAL #QT-150 • 36.05% ROR',
+        title: 'OPEN 1x SPY 2027-01-15 -$725C / +$727C BCCS',
+        meta: [['Net Credit', '$0.5300 ($53)'], ['Collateral', '$200.0000'], ['Max Risk / RoR', '$147.00 / 36.05%']],
+        legs: [
+          ['Asset:BrokerageCash:Acct_6070', '53.0000', '0.0000'],
+          ['Asset:CollateralReserve:Options_SubCap', '200.0000', '0.0000'],
+          ['Liability:ShortSpread:SPY_725C_727C', '0.0000', '53.0000'],
+          ['Asset:UnencumberedBuyingPower:Acct_6070', '0.0000', '200.0000']
+        ],
+        total: '253.0000',
+        note: 'Opened under VIX > 24.00 Dynamic Bear-Call Pivot with SPY trading below RTH 5m VWAP and falling 20D/50D SMAs.'
+      },
+      {
+        badge: 'OPENING JOURNAL #QT-152 • 356.4 MS FILL',
+        title: 'OPEN 1x QQQ 2027-01-15 -$665C / +$670C BCCS',
+        meta: [['Net Credit', '$1.3600 ($136)'], ['Collateral', '$500.0000'], ['Max Risk / RoR', '$364.00 / 37.36%']],
+        legs: [
+          ['Asset:BrokerageCash:Acct_6070', '136.0000', '0.0000'],
+          ['Asset:CollateralReserve:Options_SubCap', '500.0000', '0.0000'],
+          ['Liability:ShortSpread:QQQ_665C_670C', '0.0000', '136.0000'],
+          ['Asset:UnencumberedBuyingPower:Acct_6070', '0.0000', '500.0000']
+        ],
+        total: '636.0000',
+        note: 'Midday 11:45 CT entry filled in 356.4 ms at $1.3600 net credit; 50% BTC harvest target armed at <= $0.6800 debit.'
+      },
+      {
+        badge: 'OPENING JOURNAL #QT-154 • 295 MS • +$0.01/CT IMPROVEMENT',
+        title: 'OPEN 2x IWM 2027-01-15 -$270C / +$272C BCCS',
+        meta: [['Net Credit', '$0.4500 x 2 ($90)'], ['Collateral', '$400.0000'], ['Max Risk / RoR', '$310.00 / 29.03%']],
+        legs: [
+          ['Asset:BrokerageCash:Acct_6070', '90.0000', '0.0000'],
+          ['Asset:CollateralReserve:Options_SubCap', '400.0000', '0.0000'],
+          ['Liability:ShortSpread:IWM_270C_272C_x2', '0.0000', '90.0000'],
+          ['Asset:UnencumberedBuyingPower:Acct_6070', '0.0000', '400.0000']
+        ],
+        total: '490.0000',
+        note: 'Afternoon 14:20 CT Gao-Han-Li-Zhou r12 momentum entry. Limit $0.4400 filled at $0.4500 (+$0.01/ct price improvement) in 295 ms; Short OI = 11,305 >= 5,000.'
+      }
+    ];
+
+    function selectJournal(idx) {
+      const j = journals[idx];
+      document.getElementById('j-badge').textContent = j.badge;
+      document.getElementById('j-title').textContent = j.title;
+      document.getElementById('j-meta').innerHTML = j.meta.map(([k, v]) => `
+        <div>
+          <div class="text-[10px] text-slate-400 uppercase">${k}</div>
+          <div class="text-xs font-bold text-white mt-0.5">${v}</div>
+        </div>
+      `).join('');
+      document.getElementById('j-legs').innerHTML = j.legs.map(([acct, dr, cr]) => `
+        <tr>
+          <td class="py-2.5 px-3 text-slate-200">${acct}</td>
+          <td class="py-2.5 px-3 text-right ${dr !== '0.0000' ? 'text-cyan-300 font-semibold' : 'text-slate-600'}">${dr}</td>
+          <td class="py-2.5 px-3 text-right ${cr !== '0.0000' ? 'text-emerald-400 font-semibold' : 'text-slate-600'}">${cr}</td>
+        </tr>
+      `).join('');
+      document.getElementById('j-foot').innerHTML = `
+        <tr>
+          <td class="py-2.5 px-3">BALANCED JOURNAL TOTAL ($0.0000 VARIANCE)</td>
+          <td class="py-2.5 px-3 text-right">${j.total}</td>
+          <td class="py-2.5 px-3 text-right">${j.total}</td>
+        </tr>
+      `;
+      document.getElementById('j-note').textContent = j.note;
+
+      document.querySelectorAll('[data-jbtn]').forEach((btn) => {
+        const active = Number(btn.dataset.jbtn) === idx;
+        btn.className = active
+          ? 'w-full text-left p-4 rounded-xl bg-slate-900 text-white border border-slate-900 shadow transition flex items-center justify-between'
+          : 'w-full text-left p-4 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-slate-500 transition flex items-center justify-between';
+      });
+    }
+
+    setChartMode('pnl');
+    selectJournal(0);
+  </script>
+</body>
+</html>
