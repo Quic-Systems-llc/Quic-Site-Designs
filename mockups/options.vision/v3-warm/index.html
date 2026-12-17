@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>options.vision — V3 Warm Storefront | Automated Multi-Leg Options &amp; Tax-Lot Ledger</title>
+  <meta name="description" content="Reconcile every option roll, Wheel assignment, and FIFO / § 1256 tax lot automatically from read-only Schwab and Robinhood API feeds—without a single CSV upload." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../../shared/v3-warm-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="v3-warm-body bg-[#FBF8F3] text-stone-900 antialiased">
+
+  <!-- Unified V3 Warm Ecosystem Ribbon -->
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../../../index.html" class="flex items-center gap-2">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+          <span class="v3-mono text-xs text-amber-800 font-semibold">OPTIONS.VISION // V3 WARM STOREFRONT</span>
+        </a>
+      </div>
+      <nav aria-label="Ecosystem Navigation" class="flex items-center gap-1.5 overflow-x-auto text-xs v3-mono">
+        <a href="../../../index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">Design Hub</a>
+        <a href="../../quic.financial/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">quic.financial</a>
+        <a href="../../spending.money/v3-warm-minimalist/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">spending.money</a>
+        <a href="./index.html" aria-current="page" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">options.vision</a>
+        <a href="./app.html" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/70 font-semibold hover:bg-amber-200 transition">Launch App Suite</a>
+        <a href="../../quic-ledger/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">quic-ledger</a>
+        <a href="../../quic.trading/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">quic.trading</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+    <a href="./index.html" class="flex items-center gap-3">
+      <img src="../../../assets/shared/logos/quic-logo.svg" alt="options.vision" class="w-8 h-8" />
+      <span class="v3-display font-bold text-2xl text-stone-900">options.vision</span>
+    </a>
+    <nav aria-label="Storefront Sections" class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+      <a href="#proof" class="hover:text-stone-900 transition">Ledger Proof</a>
+      <a href="#pillars" class="hover:text-stone-900 transition">How It Works</a>
+      <a href="#tax-lens" class="hover:text-stone-900 transition">Cashflow vs. Tax</a>
+      <a href="#faq" class="hover:text-stone-900 transition">Security FAQ</a>
+    </nav>
+    <a href="./app.html" class="px-5 py-2.5 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-sm">
+      Open Interactive App
+    </a>
+  </header>
+
+  <!-- Hero Section (<3s Empathy Validation + Single Dominant CTA + Read-Only Microcopy) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6">
+        <div class="v3-badge-craft mb-6">
+          <span>Accounting-First Derivatives Ledger · Zero CSV Uploads</span>
+        </div>
+        <h1 class="v3-display text-4xl sm:text-6xl font-semibold text-stone-900 leading-[1.08] tracking-tight">
+          Every option roll, Wheel assignment, and tax lot—reconciled without a single CSV.
+        </h1>
+        <p class="mt-6 text-lg text-stone-600 leading-relaxed max-w-xl">
+          Spreadsheets and retail trade journals lose your true breakeven after two defensive rolls or an early put assignment. <strong>options.vision</strong> streams read-only events from Charles Schwab and Robinhood directly into an immutable <span class="v3-mono text-sm text-stone-800">quic-ledger</span> double-entry journal.
+        </p>
+
+        <!-- Single Dominant CTA + Quiet Link + Mandatory Read-Only Microcopy -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="./app.html#sync" class="v3-btn-primary shadow-sm">
+            <span>Connect Read-Only Brokerage Feed</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="./app.html" class="v3-btn-quiet">
+            <span>Explore live 5-view tracker workspace</span>
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-stone-500 leading-relaxed">
+          Read-only trade events · We can never place orders or move funds · Supports Charles Schwab OAuth 2.0 &amp; Robinhood
+        </p>
+      </div>
+
+      <!-- Right Hero Card: Live Roll-Chain & Wheel Lineage Preview -->
+      <div class="lg:col-span-6">
+        <div class="v3-card p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+            <div>
+              <div class="v3-mono text-[11px] uppercase tracking-wider text-stone-400">Automated Roll-Chain Lineage · #RC-204</div>
+              <div class="v3-display text-xl font-semibold text-stone-900 mt-0.5">NVDA Wheel Campaign (Schwab ••••6070)</div>
+            </div>
+            <span class="v3-badge-sage tabular-nums">Basis: $123.60/sh ✓</span>
+          </div>
+
+          <!-- 3 Chronological Lineage Nodes (Chunked <= 4) -->
+          <div class="space-y-3 tabular-nums text-xs">
+            <div class="p-3.5 rounded-2xl bg-[#FBF8F3] border border-stone-200 flex items-center justify-between gap-3">
+              <div>
+                <span class="v3-mono font-semibold text-emerald-800">01 · STO + ROLL</span>
+                <div class="font-semibold text-stone-900 text-sm mt-0.5">NVDA $132P → Rolled to $130P (2 Cycles)</div>
+                <div class="text-stone-500">Net harvested credit across 2 defensive rolls</div>
+              </div>
+              <span class="v3-mono font-semibold text-emerald-800 text-sm">+$420.00</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FBF8F3] border border-stone-200 flex items-center justify-between gap-3">
+              <div>
+                <span class="v3-mono font-semibold text-amber-800">02 · OASGN (IRS PUB 550)</span>
+                <div class="font-semibold text-stone-900 text-sm mt-0.5">Assigned 100 NVDA @ $130.00 Strike</div>
+                <div class="text-stone-500">$340.00 put premium folded automatically into FIFO TaxLot</div>
+              </div>
+              <span class="v3-mono font-semibold text-stone-800 text-sm">$12,660.00</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
+              <div>
+                <span class="v3-mono font-semibold text-emerald-900">03 · COVERED CALL ACTIVE</span>
+                <div class="font-semibold text-emerald-950 text-sm mt-0.5">Short 1x NVDA Jan 16 $138C · 100 Shares Locked</div>
+                <div class="text-emerald-800">19 DTE · Δ +0.27 · Θ +$6.40/d · Campaign breakeven $123.60</div>
+              </div>
+              <span class="v3-mono font-bold text-emerald-900 text-sm">+$220.00</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs v3-mono text-stone-500">
+            <span>SHA-256 RawBrokerageEvent verified</span>
+            <a href="./app.html#rolls" class="text-emerald-800 font-semibold hover:underline">Inspect Full DAG in App →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof / Credibility Strip: 4 Verified Architectural Metrics (Strictly 4 Items) -->
+  <section id="proof" class="py-16 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 tabular-nums">
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Ingestion Pipeline</div>
+          <div class="mt-1 v3-display text-3xl font-semibold text-stone-900">0 Manual CSVs</div>
+          <p class="mt-1.5 text-xs text-stone-600">100% automated read-only API streams from Schwab &amp; Robinhood.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Brokerage Parity</div>
+          <div class="mt-1 v3-mono text-2xl font-semibold text-emerald-800">$0.000000</div>
+          <p class="mt-1.5 text-xs text-stone-600">Fixed-precision <span class="v3-mono">decimal(15,6)</span> double-entry postings—zero float drift.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Audit Immutability</div>
+          <div class="mt-1 v3-display text-3xl font-semibold text-stone-900">SHA-256 Receipts</div>
+          <p class="mt-1.5 text-xs text-stone-600">Append-only journal entries—zero mutable trade row-edit hacks.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Statutory Tax Rules</div>
+          <div class="mt-1 v3-display text-3xl font-semibold text-stone-900">FIFO · § 1256</div>
+          <p class="mt-1.5 text-xs text-stone-600">Built-in IRS Pub 550 assignment basis &amp; 30-day § 1091 wash-sale tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Offer: 3 Outcome Pillars (Third Friend: Working-Memory Chunking) -->
+  <section id="pillars" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="v3-eyebrow mb-2">Three Outcome Pillars</div>
+      <h2 class="v3-display text-3xl sm:text-4xl font-semibold text-stone-900">Built for Multi-Leg Reality, Not Single-Tick Toys</h2>
+      <p class="mt-3 text-stone-600">Every workflow in <strong>options.vision</strong> is grounded in real multi-account derivatives accounting.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <article class="v3-card p-8">
+        <div class="v3-mono text-xs text-emerald-800 font-semibold mb-3">01 // ZERO MANUAL ENTRY</div>
+        <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2.5">Automated Read-Only Sync</h3>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Fills, multi-leg spreads, dividends, ACH transfers, expirations (<span class="v3-mono text-xs">OEXP</span>), and assignments (<span class="v3-mono text-xs">OASGN</span>) ingest automatically with cryptographic idempotency—never upload another CSV.
+        </p>
+      </article>
+
+      <article class="v3-card p-8">
+        <div class="v3-mono text-xs text-emerald-800 font-semibold mb-3">02 // EXACT LOT &amp; ROLL LINEAGE</div>
+        <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2.5">Wheel &amp; Multi-Roll Continuity</h3>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Follow Cash-Secured Puts through defensive rolls, share assignments, and Covered Call collateral locks—with cross-account concentration alerts when two brokers hold the same ticker.
+        </p>
+      </article>
+
+      <article class="v3-card p-8">
+        <div class="v3-mono text-xs text-emerald-800 font-semibold mb-3">03 // INSTANT TAX &amp; P&amp;L CLARITY</div>
+        <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2.5">Dual Cashflow &amp; CPA Tax Lenses</h3>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Toggle effortlessly between monthly net premium cashflow and statutory realized <span class="v3-mono text-xs">TaxLot</span> P&amp;L without maintaining separate spreadsheets.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- MAYA Delight: Interactive Cashflow Lens vs. Statutory Tax Lens Comparison -->
+  <section id="tax-lens" class="py-20 bg-white border-y border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-xl">
+          <div class="v3-eyebrow mb-2">Interactive Accounting Lens</div>
+          <h2 class="v3-display text-3xl font-semibold text-stone-900">One Assigned Put. Two Truthful Views.</h2>
+          <p class="mt-2 text-sm text-stone-600">See how <strong>options.vision</strong> reconciles the exact same <span class="v3-mono text-xs">NVDA $130P</span> assignment under both trader cashflow and IRS Pub 550 tax rules.</p>
+        </div>
+        <div class="v3-segmented" role="tablist" aria-label="Accounting Lens Switcher">
+          <button type="button" role="tab" aria-selected="true" id="lens-cash-btn" onclick="switchStoreLens('cashflow')" class="v3-segment-btn is-active">Premium Cashflow Lens</button>
+          <button type="button" role="tab" aria-selected="false" id="lens-tax-btn" onclick="switchStoreLens('taxable')" class="v3-segment-btn">Statutory IRS Tax Lens</button>
+        </div>
+      </div>
+
+      <div class="v3-card bg-[#FBF8F3] p-6 sm:p-8 tabular-nums">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-white border border-stone-200">
+            <div class="v3-mono text-xs text-stone-500 uppercase">Recognized This Month</div>
+            <div id="lens-val-1" class="mt-2 v3-mono text-3xl font-semibold text-emerald-800">+$340.00</div>
+            <p id="lens-sub-1" class="mt-2 text-xs text-stone-600">Net STO put credit counted immediately toward monthly premium income.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-stone-200">
+            <div class="v3-mono text-xs text-stone-500 uppercase">100 NVDA Equity Lot Basis</div>
+            <div id="lens-val-2" class="mt-2 v3-mono text-3xl font-semibold text-stone-900">$13,000.00</div>
+            <p id="lens-sub-2" class="mt-2 text-xs text-stone-600">Gross strike outlay displayed separately from harvested option cashflow.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-stone-200">
+            <div class="v3-mono text-xs text-stone-500 uppercase">quic-ledger Invariant</div>
+            <div id="lens-val-3" class="mt-2 v3-mono text-2xl font-semibold text-emerald-800">SUM(dr) == SUM(cr)</div>
+            <p id="lens-sub-3" class="mt-2 text-xs text-stone-600">Derived from the same immutable journal entries—zero duplicate entry.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk Reversal: 3 High-Trust FAQs -->
+  <section id="faq" class="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <div class="v3-eyebrow mb-2">Security &amp; Ledger Integrity</div>
+      <h2 class="v3-display text-3xl font-semibold text-stone-900">Questions Active Traders Ask First</h2>
+    </div>
+    <div class="space-y-4">
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">Can options.vision ever place trades, modify orders, or transfer money in my brokerage?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">No. We ingest read-only trade, position, and settlement events only. Neither our OAuth scopes nor our application code contain order-execution or fund-transfer endpoints.</p>
+      </div>
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">Why isn't there a CSV upload button or inline row-edit/delete button?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">Manual CSV edits introduce duplicate fills, missing fee decimals, and broken FIFO tax lots. Every row in <strong>options.vision</strong> is backed by a SHA-256 hashed <span class="v3-mono text-xs">RawBrokerageEvent</span> and an append-only <span class="v3-mono text-xs">quic-ledger</span> receipt you can verify to 6 decimal places.</p>
+      </div>
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">What if I trade the same underlying ticker in both Schwab and Robinhood?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">Our cross-account concentration and IRS § 1091 engine automatically flags overlapping active campaigns and 30-day equity/option wash-sale windows across all linked accounts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Zero-Friction Action -->
+  <section class="pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-emerald-900 text-white p-8 sm:p-12 text-center shadow-lg">
+      <span class="px-3.5 py-1 rounded-full bg-emerald-800 text-emerald-100 text-xs v3-mono uppercase tracking-wider">Interactive Workspace Ready</span>
+      <h2 class="mt-4 v3-display text-3xl sm:text-4xl font-semibold">Inspect the Full 5-View Options Ledger Live.</h2>
+      <p class="mt-3 text-emerald-100 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        Test the Cashflow Calendar, Wheel Collateral Tracker, Multi-Leg Roll-Chain DAG, Ticker &amp; DTE Drilldown, and Immutable Audit Drawer—in V3 Warm Light or V3 Warm Dark.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="./app.html" class="px-8 py-4 rounded-full bg-amber-300 hover:bg-amber-200 text-stone-950 font-bold text-sm transition min-h-[48px] inline-flex items-center">
+          Launch options.vision Interactive App →
+        </a>
+        <a href="../../../docs/OPTIONS_TRACKER_AUDIT.md" class="px-4 py-3 text-emerald-100 hover:text-white underline decoration-emerald-400/60 text-sm font-medium transition">
+          Read options_tracker → options.vision Audit
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-emerald-200/90">
+        Read-only trade events · We can never place orders or move funds · Powered by quic-ledger
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div class="flex items-center gap-2.5">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-800 font-bold underline">Quic Systems LLC</a>. Blueprint: <a href="../../../docs/psych-prd/options-vision.md" class="underline hover:text-stone-800">options.vision psych-prd</a>.</span>
+      </div>
+      <div class="flex items-center gap-4 v3-mono">
+        <a href="../../spending.money/v3-warm-minimalist/index.html" class="hover:text-stone-900">← spending.money</a>
+        <a href="./app.html" class="text-emerald-800 font-semibold hover:underline">Next: options.vision App Suite →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchStoreLens(mode) {
+      const isTax = mode === 'taxable';
+      document.getElementById('lens-cash-btn').classList.toggle('is-active', !isTax);
+      document.getElementById('lens-cash-btn').setAttribute('aria-selected', !isTax ? 'true' : 'false');
+      document.getElementById('lens-tax-btn').classList.toggle('is-active', isTax);
+      document.getElementById('lens-tax-btn').setAttribute('aria-selected', isTax ? 'true' : 'false');
+
+      document.getElementById('lens-val-1').textContent = isTax ? '$0.00 Realized' : '+$340.00';
+      document.getElementById('lens-sub-1').textContent = isTax
+        ? 'Under IRS Pub 550, put assignment is not an immediate taxable close—gain defers into share basis.'
+        : 'Net STO put credit counted immediately toward monthly premium income.';
+      document.getElementById('lens-val-2').textContent = isTax ? '$12,660.00' : '$13,000.00';
+      document.getElementById('lens-sub-2').textContent = isTax
+        ? 'FIFO equity TaxLot opens at $126.60/sh ($130.00 strike minus $3.40 net put credit).'
+        : 'Gross strike outlay displayed separately from harvested option cashflow.';
+    }
+  </script>
+  <script src="../../shared/v3-warm-switcher.js" data-v3-root="../../.." data-v3-current="options.vision-store"></script>
+</body>
+</html>

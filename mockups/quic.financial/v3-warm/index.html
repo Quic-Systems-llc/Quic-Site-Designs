@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic.financial — V3 Warm Ecosystem Portal | Exact-Cent Software Across 4 Financial Pillars</title>
+  <meta name="description" content="Quic Financial unites local-first household budgeting (spending.money), automated options & tax-lot accounting (options.vision), dual-SDK double-entry infrastructure (quic-ledger), and bounded quantitative execution (quic.trading)." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../../shared/v3-warm-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="v3-warm-body bg-[#FBF8F3] text-stone-900 antialiased">
+
+  <!-- Unified V3 Warm Ecosystem Ribbon -->
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../../../index.html" class="flex items-center gap-2">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+          <span class="v3-mono text-xs text-amber-800 font-semibold">QUIC.FINANCIAL // ECOSYSTEM PORTAL</span>
+        </a>
+      </div>
+      <nav aria-label="Ecosystem Navigation" class="flex items-center gap-1.5 overflow-x-auto text-xs v3-mono">
+        <a href="../../../index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">Design Hub</a>
+        <a href="./index.html" aria-current="page" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">quic.financial</a>
+        <a href="../../spending.money/v3-warm-minimalist/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">spending.money</a>
+        <a href="../../options.vision/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">options.vision</a>
+        <a href="../../quic-ledger/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">quic-ledger</a>
+        <a href="../../quic.trading/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">quic.trading</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+    <a href="./index.html" class="flex items-center gap-3">
+      <img src="../../../assets/shared/logos/quic-logo.svg" alt="quic.financial" class="w-8 h-8" />
+      <div>
+        <span class="v3-display font-bold text-2xl text-stone-900">quic.financial</span>
+        <span class="hidden sm:inline-block ml-2 v3-mono text-[11px] text-stone-500">Quic Systems LLC</span>
+      </div>
+    </a>
+    <nav aria-label="Portal Sections" class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+      <a href="#invariants" class="hover:text-stone-900 transition">Invariants</a>
+      <a href="#pillars" class="hover:text-stone-900 transition">4 Pillars</a>
+      <a href="#capital-lineage" class="hover:text-stone-900 transition">Capital Proof</a>
+      <a href="#faq" class="hover:text-stone-900 transition">Governance</a>
+    </nav>
+    <a href="#pillars" class="px-5 py-2.5 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-sm">
+      Explore 4 Pillars
+    </a>
+  </header>
+
+  <!-- Hero Section (<3s Empathy Validation + Single Dominant CTA) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="v3-badge-craft mb-6">
+          <span>Quic Financial Division · Four Pillars on One Immutable Kernel</span>
+        </div>
+        <h1 class="v3-display text-4xl sm:text-6xl font-semibold text-stone-900 leading-[1.08] tracking-tight">
+          Financial software that balances to the exact cent—from household envelopes to multi-leg options.
+        </h1>
+        <p class="mt-6 text-lg text-stone-600 leading-relaxed max-w-2xl">
+          Most fintech tools hide floating-point drift behind flashy dashboards, rent back your own budget every month, and crumble when an option spread rolls across tax years. <strong>quic.financial</strong> builds calm, audit-grade software grounded in immutable double-entry accounting.
+        </p>
+
+        <!-- Single Primary CTA + Quiet Secondary Link -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#pillars" class="v3-btn-primary shadow-sm">
+            <span>Explore the 4 Ecosystem Pillars</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#capital-lineage" class="v3-btn-quiet">
+            <span>Inspect 17,800¢ cross-ecosystem proof</span>
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-stone-500 leading-relaxed">
+          Independent Quic Systems LLC engineering · Zero ad-tech data resale · Every balance derived from <span class="v3-mono">SUM(debits) == SUM(credits)</span>
+        </p>
+      </div>
+
+      <!-- Right Balanced Kernel Proof Card -->
+      <div class="lg:col-span-5">
+        <div class="v3-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+            <div>
+              <div class="v3-mono text-[11px] uppercase tracking-wider text-stone-400">Unified Accounting Invariant</div>
+              <div class="v3-display text-xl font-semibold text-stone-900 mt-0.5">One Kernel, Four Disciplines</div>
+            </div>
+            <span class="v3-badge-sage">0.000000 Drift</span>
+          </div>
+
+          <!-- 4 Pillar Mini-Ledger Rows (Strictly 4 Items) -->
+          <div class="space-y-2.5 tabular-nums text-xs">
+            <a href="../../spending.money/v3-warm-minimalist/index.html" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 hover:border-emerald-700/50 transition">
+              <div>
+                <div class="font-semibold text-stone-900 text-sm">spending.money</div>
+                <div class="text-stone-500">Local Go/SQLite household envelopes</div>
+              </div>
+              <span class="v3-mono font-semibold text-emerald-800">ATB $0.00 ✓</span>
+            </a>
+
+            <a href="../../options.vision/v3-warm/index.html" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 hover:border-emerald-700/50 transition">
+              <div>
+                <div class="font-semibold text-stone-900 text-sm">options.vision</div>
+                <div class="text-stone-500">Read-only API roll chains &amp; FIFO lots</div>
+              </div>
+              <span class="v3-mono font-semibold text-emerald-800">0 CSVs · SHA-256</span>
+            </a>
+
+            <a href="../../quic-ledger/v3-warm/index.html" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 hover:border-emerald-700/50 transition">
+              <div>
+                <div class="font-semibold text-stone-900 text-sm">quic-ledger</div>
+                <div class="text-stone-500">Dual-SDK Go + Ruby double-entry core</div>
+              </div>
+              <span class="v3-mono font-semibold text-stone-800">10/10 Vectors</span>
+            </a>
+
+            <a href="../../quic.trading/v3-warm/index.html" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 hover:border-emerald-700/50 transition">
+              <div>
+                <div class="font-semibold text-stone-900 text-sm">quic.trading</div>
+                <div class="text-stone-500">Bounded quant desk &amp; OCO risk brackets</div>
+              </div>
+              <span class="v3-mono font-semibold text-amber-800">&lt;= 70.0% Cap</span>
+            </a>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500 v3-mono">
+            <span>Float arithmetic: FORBIDDEN</span>
+            <span class="text-emerald-800 font-semibold">int64 / decimal(15,6)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof / Authority: 3 Architectural Invariants (Chunked at 3) -->
+  <section id="invariants" class="py-20 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <div class="v3-eyebrow mb-2">Mathematical Credibility</div>
+        <h2 class="v3-display text-3xl sm:text-4xl font-semibold text-stone-900">Three Non-Negotiable Engineering Standards</h2>
+        <p class="mt-3 text-stone-600">Every Quic Financial product enforces the same accounting rules before a single pixel renders on screen.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-3xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-emerald-800 font-semibold mb-2">INVARIANT 01</div>
+          <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2">Append-Only Double-Entry</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Balances are never mutated in place. Every envelope move, option roll, dividend, and commission posts balanced debits and credits (<span class="v3-mono text-xs">SUM(dr) == SUM(cr)</span>).
+          </p>
+        </div>
+        <div class="p-7 rounded-3xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-emerald-800 font-semibold mb-2">INVARIANT 02</div>
+          <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2">Zero Floating-Point Math</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            IEEE-754 floats are banned across our codebase. Desktop ledgers compute in <span class="v3-mono text-xs">int64 _cents</span>; derivatives ledgers compute in <span class="v3-mono text-xs">decimal(15,6)</span>.
+          </p>
+        </div>
+        <div class="p-7 rounded-3xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-emerald-800 font-semibold mb-2">INVARIANT 03</div>
+          <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2">Sovereign &amp; Read-Only Trust</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Consumer budgets live in local SQLite files you own; brokerage trackers connect strictly via read-only event feeds that can never place orders or move funds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Offer: The 4 Quic Financial Pillars (Strictly Chunked into 4 Cards Max) -->
+  <section id="pillars" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+      <div class="max-w-2xl">
+        <div class="v3-eyebrow mb-2">The Quic Financial Suite</div>
+        <h2 class="v3-display text-3xl sm:text-4xl font-semibold text-stone-900">Four Focused Pillars. Zero Feature Bloat.</h2>
+        <p class="mt-3 text-stone-600">Each property solves one financial problem completely while sharing the same V3 Warm editorial clarity and double-entry core.</p>
+      </div>
+      <span class="v3-badge-sage self-start md:self-auto">4 / 4 Pillars Active in V3 Warm</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Pillar 1: spending.money -->
+      <article class="v3-card p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="v3-mono text-xs font-semibold text-emerald-800 uppercase">01 · Consumer Cashflow</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100/90 border border-amber-300/70 text-amber-900 v3-mono text-xs font-semibold">$79 One-Time</span>
+          </div>
+          <h3 class="v3-display text-2xl sm:text-3xl font-semibold text-stone-900">spending.money</h3>
+          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+            Calm zero-based household envelope budgeting that lives natively on your Mac, Windows, or Linux computer. Automatic credit card payment reserves, partner sync via iCloud/LAN, and zero recurring SaaS fees.
+          </p>
+          <div class="mt-5 p-4 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 v3-mono text-xs text-stone-700 flex items-center justify-between tabular-nums">
+            <span>Runtime: Go + Wails + SQLite</span>
+            <span class="text-emerald-800 font-semibold">Ed25519 Offline Key</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between">
+          <span class="text-xs text-stone-500">34-day free trial · No cloud account</span>
+          <a href="../../spending.money/v3-warm-minimalist/index.html" class="text-sm font-semibold text-emerald-800 hover:text-emerald-700">
+            Open spending.money →
+          </a>
+        </div>
+      </article>
+
+      <!-- Pillar 2: options.vision -->
+      <article class="v3-card p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="v3-mono text-xs font-semibold text-emerald-800 uppercase">02 · Derivatives &amp; Tax Ledger</span>
+            <span class="v3-badge-sage">Read-Only API Sync</span>
+          </div>
+          <h3 class="v3-display text-2xl sm:text-3xl font-semibold text-stone-900">options.vision</h3>
+          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+            Accounting-first multi-leg options and Wheel portfolio ledger for Charles Schwab and Robinhood. Automated SHA-256 event ingestion, multi-roll campaign cost-basis lineage, and statutory FIFO / IRC § 1256 / IRS § 1091 tax lots.
+          </p>
+          <div class="mt-5 p-4 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 v3-mono text-xs text-stone-700 flex items-center justify-between tabular-nums">
+            <span>0 Manual CSV Uploads</span>
+            <span class="text-emerald-800 font-semibold">$0.000000 Parity</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
+          <a href="../../options.vision/v3-warm/app.html" class="text-xs font-semibold text-stone-600 hover:text-stone-900 underline">
+            Launch 5-View App Suite
+          </a>
+          <a href="../../options.vision/v3-warm/index.html" class="text-sm font-semibold text-emerald-800 hover:text-emerald-700">
+            Open options.vision →
+          </a>
+        </div>
+      </article>
+
+      <!-- Pillar 3: quic-ledger -->
+      <article class="v3-card p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="v3-mono text-xs font-semibold text-emerald-800 uppercase">03 · Accounting Infrastructure</span>
+            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-300 text-stone-700 v3-mono text-xs font-semibold">Go + Ruby SDKs</span>
+          </div>
+          <h3 class="v3-display text-2xl sm:text-3xl font-semibold text-stone-900">quic-ledger</h3>
+          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+            Our shared deterministic double-entry accounting engine. Enforces immutable journal postings, zero-float fixed-precision arithmetic, FIFO lot matching, and byte-identical Go and Ruby execution verified by Golden JSON Test Vectors.
+          </p>
+          <div class="mt-5 p-4 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 v3-mono text-xs text-stone-700 flex items-center justify-between tabular-nums">
+            <span>SUM(debits) == SUM(credits)</span>
+            <span class="text-emerald-800 font-semibold">10 / 10 Golden Vectors</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between">
+          <span class="text-xs text-stone-500">Interactive Golden Vector harness</span>
+          <a href="../../quic-ledger/v3-warm/index.html" class="text-sm font-semibold text-emerald-800 hover:text-emerald-700">
+            Open quic-ledger →
+          </a>
+        </div>
+      </article>
+
+      <!-- Pillar 4: quic.trading -->
+      <article class="v3-card p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="v3-mono text-xs font-semibold text-emerald-800 uppercase">04 · Proprietary Quant Desk</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100/90 border border-amber-300/70 text-amber-900 v3-mono text-xs font-semibold">Bounded Risk</span>
+          </div>
+          <h3 class="v3-display text-2xl sm:text-3xl font-semibold text-stone-900">quic.trading</h3>
+          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+            Quantitative derivatives research and bounded multi-pod execution desk. Hard portfolio deployment caps, automatic two-tier OCO profit/stop exit brackets, FOMC &amp; IRS § 1091 blackout gates, and Decimal execution receipts.
+          </p>
+          <div class="mt-5 p-4 rounded-2xl bg-[#FBF8F3] border border-stone-200/80 v3-mono text-xs text-stone-700 flex items-center justify-between tabular-nums">
+            <span>NAV $10,840.07 · Deployed 41.47%</span>
+            <span class="text-emerald-800 font-semibold">+$10.55/d Net Θ</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between">
+          <span class="text-xs text-stone-500">Includes V3 Warm Dark desk toggle</span>
+          <a href="../../quic.trading/v3-warm/index.html" class="text-sm font-semibold text-emerald-800 hover:text-emerald-700">
+            Open quic.trading →
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MAYA Delight: Interactive Cross-Ecosystem Capital Flow Proof (3 Stages) -->
+  <section id="capital-lineage" class="py-20 bg-white border-y border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <div class="v3-eyebrow mb-2">Interactive Capital Lineage</div>
+          <h2 class="v3-display text-3xl sm:text-4xl font-semibold text-stone-900">Trace <span class="tabular-nums">+$178.00</span> Across All Four Pillars</h2>
+          <p class="mt-2 text-stone-600 text-sm sm:text-base">Select each stage below to inspect how a single realized credit-spread harvest posts identically from desk execution to household envelopes with <span class="v3-mono text-xs">$0.000000</span> rounding drift.</p>
+        </div>
+        <div class="v3-segmented" role="tablist" aria-label="Capital Lineage Stages">
+          <button type="button" role="tab" aria-selected="true" id="stage-btn-1" onclick="selectStage(1)" class="v3-segment-btn is-active">01 · Desk &amp; Vision</button>
+          <button type="button" role="tab" aria-selected="false" id="stage-btn-2" onclick="selectStage(2)" class="v3-segment-btn">02 · quic-ledger Kernel</button>
+          <button type="button" role="tab" aria-selected="false" id="stage-btn-3" onclick="selectStage(3)" class="v3-segment-btn">03 · Household Envelope</button>
+        </div>
+      </div>
+
+      <div class="v3-card p-6 sm:p-8 bg-[#FBF8F3]">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-stone-200">
+          <div>
+            <span id="stage-kicker" class="v3-mono text-xs font-semibold text-emerald-800 uppercase">STAGE 01 · QUIC.TRADING → OPTIONS.VISION</span>
+            <h3 id="stage-title" class="v3-display text-2xl font-semibold text-stone-900 mt-1">Two-Tier OCO Harvest Ingested via Read-Only API</h3>
+          </div>
+          <span id="stage-digest" class="v3-badge-sage tabular-nums">SHA-256: 9f4c…e81b · +$178.000000</span>
+        </div>
+
+        <p id="stage-desc" class="mt-4 text-sm text-stone-600 leading-relaxed max-w-3xl">
+          An automated OCO limit closes 3 SPY Bear Call Spreads at 54.2% max profit on Account ••••6070. <strong class="text-stone-900">options.vision</strong> ingests the read-only Schwab execution event, hashes the raw JSON payload, and links the closing leg to RollChain <span class="v3-mono text-xs">#RC-204</span> without any manual CSV import.
+        </p>
+
+        <div class="mt-6 overflow-x-auto rounded-2xl bg-white border border-stone-200">
+          <table class="v3-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Ledger Account</th>
+                <th>Pillar Runtime</th>
+                <th class="text-right">Debit</th>
+                <th class="text-right">Credit</th>
+                <th class="text-right">Integer Cents</th>
+              </tr>
+            </thead>
+            <tbody id="stage-rows">
+              <tr>
+                <td class="font-medium">Assets:Brokerage:Schwab_6070:Cash</td>
+                <td class="v3-mono text-xs text-stone-500">options.vision (Rails 8)</td>
+                <td class="text-right v3-mono font-semibold text-emerald-800">$178.000000</td>
+                <td class="text-right v3-mono text-stone-400">$0.000000</td>
+                <td class="text-right v3-mono">+17,800¢</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Income:Realized:Short_Option_Harvest</td>
+                <td class="v3-mono text-xs text-stone-500">quic-ledger (Ruby BigDecimal)</td>
+                <td class="text-right v3-mono text-stone-400">$0.000000</td>
+                <td class="text-right v3-mono font-semibold text-stone-900">$178.000000</td>
+                <td class="text-right v3-mono">-17,800¢</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk Reversal: 3 Institutional Governance FAQs -->
+  <section id="faq" class="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <div class="v3-eyebrow mb-2">Institutional Governance</div>
+      <h2 class="v3-display text-3xl font-semibold text-stone-900">Questions on Security, Custody &amp; Ownership</h2>
+    </div>
+    <div class="space-y-4">
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">Does Quic Financial ever custody funds or request trade-execution keys on customer accounts?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">Never. <strong>spending.money</strong> runs offline on your personal computer, and <strong>options.vision</strong> connects strictly through read-only brokerage event scopes that can never place orders or move funds. <strong>quic.trading</strong> operates exclusively on Quic Systems LLC proprietary capital.</p>
+      </div>
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">How do Go desktop apps and Ruby cloud ledgers guarantee identical numbers?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">Both runtimes implement the <a href="../../quic-ledger/v3-warm/index.html" class="text-emerald-800 font-semibold underline">quic-ledger</a> specification and must pass the same Golden JSON State Vector suite in CI with zero cent or 6-decimal variance.</p>
+      </div>
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">Why unify every property under the V3 Warm editorial design language?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">Financial clarity requires calm nervous-system regulation, not blinking casino dark mode. Warm paper contrast, 3–4 item cognitive chunking, and strict tabular numerals let you verify high-stakes numbers without eye fatigue.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Zero-Friction Action -->
+  <section class="pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-emerald-900 text-white p-8 sm:p-12 text-center shadow-lg">
+      <span class="px-3.5 py-1 rounded-full bg-emerald-800 text-emerald-100 text-xs v3-mono uppercase tracking-wider">Start With Your Primary Workflow</span>
+      <h2 class="mt-4 v3-display text-3xl sm:text-4xl font-semibold">Experience Calm, Exact-Cent Financial Software.</h2>
+      <p class="mt-3 text-emerald-100 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        Begin with local-first household budgeting in <strong>spending.money</strong> or explore automated multi-leg options accounting in <strong>options.vision</strong>.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="../../options.vision/v3-warm/index.html" class="px-8 py-4 rounded-full bg-amber-300 hover:bg-amber-200 text-stone-950 font-bold text-sm transition min-h-[48px] inline-flex items-center">
+          Explore options.vision Storefront &amp; App →
+        </a>
+        <a href="../../spending.money/v3-warm-minimalist/index.html" class="px-4 py-3 text-emerald-100 hover:text-white underline decoration-emerald-400/60 text-sm font-medium transition">
+          Or open spending.money ($79 local-first desktop)
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-emerald-200/90">
+        Zero dark-pattern subscriptions · Read-only brokerage safety · Verifiable double-entry receipts
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div class="flex items-center gap-2.5">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-800 font-bold underline">Quic Systems LLC</a>. Blueprint: <a href="../../../docs/psych-prd/quic-financial.md" class="underline hover:text-stone-800">quic.financial psych-prd</a>.</span>
+      </div>
+      <div class="flex items-center gap-4 v3-mono">
+        <a href="../../../index.html" class="hover:text-stone-900">← V3 Warm Design Hub</a>
+        <a href="../../spending.money/v3-warm-minimalist/index.html" class="text-emerald-800 font-semibold hover:underline">Next: spending.money →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const stageData = {
+      1: {
+        kicker: 'STAGE 01 · QUIC.TRADING → OPTIONS.VISION',
+        title: 'Two-Tier OCO Harvest Ingested via Read-Only API',
+        digest: 'SHA-256: 9f4c…e81b · +$178.000000',
+        desc: 'An automated OCO limit closes 3 SPY Bear Call Spreads at 54.2% max profit on Account ••••6070. options.vision ingests the read-only Schwab execution event, hashes the raw JSON payload, and links the closing leg to RollChain #RC-204 without any manual CSV import.',
+        rows: [
+          ['Assets:Brokerage:Schwab_6070:Cash', 'options.vision (Rails 8)', '$178.000000', '$0.000000', '+17,800¢'],
+          ['Income:Realized:Short_Option_Harvest', 'quic-ledger (Ruby BigDecimal)', '$0.000000', '$178.000000', '-17,800¢']
+        ]
+      },
+      2: {
+        kicker: 'STAGE 02 · QUIC-LEDGER DUAL-SDK STATE MACHINE',
+        title: 'Golden Vector Verification Across Ruby & Go Kernels',
+        digest: 'VECTOR #04 PASS · SUM(dr) == SUM(cr)',
+        desc: 'quic-ledger validates zero-float precision, deducts exact regulatory exchange fees, seals the closed FIFO option TaxLot under IRC § 1256 (60% long-term / 40% short-term), and verifies identical integer-cent state transitions across Ruby and Go.',
+        rows: [
+          ['Equity:Distribution:ACH_Sweep_Out', 'quic-ledger (Ruby SDK)', '$178.000000', '$0.000000', '+17,800¢'],
+          ['Assets:Checking:Household_Operating', 'quic-ledger (Go SDK)', '$0.000000', '$178.000000', '-17,800¢']
+        ]
+      },
+      3: {
+        kicker: 'STAGE 03 · SPENDING.MONEY LOCAL SQLITE ENVELOPES',
+        title: 'Zero-Based Household Allocation to $0.00 Available',
+        digest: 'SQLite WAL < 1.4ms · ATB: $0.00 ✓',
+        desc: 'Once settled in household checking, spending.money assigns all 17,800 integer cents across family envelopes on your local desktop SQLite file—preserving mathematical continuity from market harvest to weekend groceries.',
+        rows: [
+          ['Envelopes:Household:Farmers_Market_Groceries', 'spending.money (Go + Wails)', '$128.00', '$0.00', '+12,800¢'],
+          ['Envelopes:Household:Date_Nights_Dining', 'spending.money (Go + Wails)', '$50.00', '$0.00', '+5,000¢'],
+          ['Budget:Available_To_Budget_Pool', 'spending.money (Go + Wails)', '$0.00', '$178.00', '-17,800¢']
+        ]
+      }
+    };
+
+    function selectStage(id) {
+      const s = stageData[id];
+      if (!s) return;
+      [1, 2, 3].forEach(function (n) {
+        const btn = document.getElementById('stage-btn-' + n);
+        const active = n === id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.getElementById('stage-kicker').textContent = s.kicker;
+      document.getElementById('stage-title').textContent = s.title;
+      document.getElementById('stage-digest').textContent = s.digest;
+      document.getElementById('stage-desc').textContent = s.desc;
+      document.getElementById('stage-rows').innerHTML = s.rows.map(function (r) {
+        return (
+          '<tr>' +
+            '<td class="font-medium">' + r[0] + '</td>' +
+            '<td class="v3-mono text-xs text-stone-500">' + r[1] + '</td>' +
+            '<td class="text-right v3-mono font-semibold text-emerald-800">' + r[2] + '</td>' +
+            '<td class="text-right v3-mono text-stone-700">' + r[3] + '</td>' +
+            '<td class="text-right v3-mono font-semibold">' + r[4] + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+  </script>
+  <script src="../../shared/v3-warm-switcher.js" data-v3-root="../../.." data-v3-current="quic.financial"></script>
+</body>
+</html>

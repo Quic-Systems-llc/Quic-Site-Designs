@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic.trading — V3 Warm Quantitative Research &amp; Bounded Agentic Desk (Light / Warm Dark)</title>
+  <meta name="description" content="Bounded quantitative research and risk-discipline execution desk showcasing hard <= 70% deployment caps, two-tier OCO exit brackets, IRS § 1091 wash-sale & macro blackouts, and Decimal quic-ledger execution receipts." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../../shared/v3-warm-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="v3-warm-body min-h-screen flex flex-col">
+
+  <!-- Unified V3 Warm Ecosystem Ribbon -->
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../../../index.html" class="flex items-center gap-2">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+          <span class="v3-mono text-xs font-semibold v3-warn">QUIC.TRADING // BOUNDED QUANTITATIVE DESK</span>
+        </a>
+      </div>
+      <nav aria-label="Ecosystem Navigation" class="flex items-center gap-1.5 overflow-x-auto text-xs v3-mono">
+        <a href="../../../index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">Design Hub</a>
+        <a href="../../quic.financial/v3-warm/index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">quic.financial</a>
+        <a href="../../spending.money/v3-warm-minimalist/index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">spending.money</a>
+        <a href="../../options.vision/v3-warm/index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">options.vision</a>
+        <a href="../../quic-ledger/v3-warm/index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">quic-ledger</a>
+        <a href="./index.html" aria-current="page" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">quic.trading</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Header with V3 Warm Light / V3 Warm Dark Desk Toggle -->
+  <header class="v3-hairline-b" style="background-color: var(--v3-bg-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="quic.trading" class="w-8 h-8" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="v3-display font-bold text-2xl v3-ink">quic.trading</span>
+            <span class="v3-badge-sage">Account ••••6070 · $0.0000 Drift</span>
+          </div>
+          <p class="text-xs v3-ink-muted">Proprietary Quantitative Desk · Agents propose, deterministic code authorizes</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <nav aria-label="Desk Sections" class="hidden md:flex items-center gap-6 text-sm font-medium v3-ink-secondary mr-2">
+          <a href="#guardrails" class="hover:underline">4 Risk Caps</a>
+          <a href="#gate-simulator" class="hover:underline">Pre-Trade Gate</a>
+          <a href="#blotter" class="hover:underline">OCO &amp; Receipts</a>
+        </nav>
+
+        <button type="button" id="desk-theme-btn" onclick="toggleDeskTheme()" class="px-3.5 py-2 rounded-full text-xs font-semibold v3-well v3-ink hover:opacity-90 transition cursor-pointer flex items-center gap-1.5" title="Toggle V3 Warm Light / V3 Warm Dark desk surface">
+          <span id="desk-theme-dot" style="width:8px;height:8px;border-radius:9999px;background:#141210;display:inline-block;"></span>
+          <span id="desk-theme-label">Warm Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (<3s Risk-First Hook + Single Dominant CTA + 4-KPI Desk Card) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6">
+        <div class="v3-badge-craft mb-6">
+          <span>Bounded Multi-Pod Execution · Zero Unconstrained Orders</span>
+        </div>
+        <h1 class="v3-display text-4xl sm:text-6xl font-semibold v3-ink leading-[1.08] tracking-tight">
+          Bounded quantitative execution—where risk guardrails outrank every signal.
+        </h1>
+        <p class="mt-6 text-lg v3-ink-secondary leading-relaxed max-w-xl">
+          Autonomous trading fails when research agents can size positions freely or trade through macro landmines. On <strong>quic.trading</strong>, every candidate credit spread must pass hard capital ceilings, macro &amp; wash-sale blackouts, and two-tier OCO exit brackets before touching the wire.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#blotter" class="v3-btn-primary shadow-sm">
+            <span>Inspect Live Guardrails &amp; Receipts</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#gate-simulator" class="v3-btn-quiet">
+            <span>Test pre-trade risk gate simulator</span>
+          </a>
+        </div>
+        <p class="mt-3 text-xs v3-ink-muted leading-relaxed">
+          Deterministic pre-trade risk gate · <span class="v3-mono">&lt;= 70.00%</span> max deployed cap · <span class="v3-mono">&gt;= 20.00%</span> T+1 settled cash floor · Proprietary capital only
+        </p>
+      </div>
+
+      <!-- Right Verified 4-KPI Desk Telemetry Card (Strictly 4 Metrics) -->
+      <div class="lg:col-span-6">
+        <div class="v3-card p-6 sm:p-8 space-y-5 tabular-nums">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 v3-hairline-b">
+            <div>
+              <div class="v3-mono text-[11px] uppercase tracking-wider v3-ink-muted">Verified Live Telemetry · Account ••••6070</div>
+              <div class="v3-display text-xl font-semibold v3-ink mt-0.5">4-Pod Defined-Risk Desk</div>
+            </div>
+            <span class="v3-badge-sage">Regime: VIX 24.55</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl v3-well">
+              <div class="v3-mono text-xs v3-ink-muted uppercase">Total Desk NAV</div>
+              <div class="mt-1 v3-mono text-2xl font-bold v3-ink">$10,840.07</div>
+              <div class="mt-1 text-xs v3-pos v3-mono">$0.0000 ledger variance ✓</div>
+            </div>
+
+            <div class="p-4 rounded-2xl v3-well">
+              <div class="v3-mono text-xs v3-ink-muted uppercase">Deployed vs. Hard Cap</div>
+              <div class="mt-1 v3-mono text-2xl font-bold v3-ink">41.47%</div>
+              <div class="mt-1 text-xs v3-ink-muted v3-mono">Hard ceiling: &lt;= 70.00%</div>
+            </div>
+
+            <div class="p-4 rounded-2xl v3-well">
+              <div class="v3-mono text-xs v3-ink-muted uppercase">T+1 Settled Cash Floor</div>
+              <div class="mt-1 v3-mono text-2xl font-bold v3-pos">47.12%</div>
+              <div class="mt-1 text-xs v3-ink-muted v3-mono">Mandatory floor: &gt;= 20.00%</div>
+            </div>
+
+            <div class="p-4 rounded-2xl v3-well">
+              <div class="v3-mono text-xs v3-ink-muted uppercase">Session Harvests &amp; Net Θ</div>
+              <div class="mt-1 v3-mono text-2xl font-bold v3-pos">+$178.00</div>
+              <div class="mt-1 text-xs v3-pos v3-mono">3/3 green · +$10.55/d Θ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Offer: 4 Deterministic Risk Guardrails (Strictly Chunked at 4 Cards Max) -->
+  <section id="guardrails" class="py-20 v3-hairline-y" style="background-color: var(--v3-bg-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <div class="v3-eyebrow mb-2">Non-Bypassable Code Invariants</div>
+        <h2 class="v3-display text-3xl sm:text-4xl font-semibold v3-ink">Four Hard Risk Guardrails</h2>
+        <p class="mt-3 v3-ink-secondary">Research pods propose defined-risk structures; an immutable Ruby/Decimal risk kernel enforces these four gates synchronously before order submission.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 tabular-nums">
+        <article class="p-6 rounded-3xl v3-well">
+          <div class="v3-mono text-xs font-semibold v3-pos mb-2">01 · POSITION &amp; CASH CAPS</div>
+          <h3 class="v3-display text-xl font-semibold v3-ink mb-2">Hard Allocation Ceilings</h3>
+          <p class="text-xs v3-ink-secondary leading-relaxed">
+            Total collateral deployed can never exceed <span class="v3-mono">70.00%</span> of NAV, single-spread max loss caps at <span class="v3-mono">5.00%</span>, and <span class="v3-mono">&gt;= 20.00%</span> remains in T+1 settled cash.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-3xl v3-well">
+          <div class="v3-mono text-xs font-semibold v3-pos mb-2">02 · TWO-TIER OCO EXITS</div>
+          <h3 class="v3-display text-xl font-semibold v3-ink mb-2">Automated Profit &amp; Stop</h3>
+          <p class="text-xs v3-ink-secondary leading-relaxed">
+            Every entry attaches a two-tier OCO bracket: Tier-1 limit harvests at <span class="v3-mono">&gt;= 50.00%</span> max credit; Tier-2 hard stop &amp; <span class="v3-mono">7 DTE</span> gamma-exit caps tail loss.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-3xl v3-well">
+          <div class="v3-mono text-xs font-semibold v3-warn mb-2">03 · BLACKOUT GATES</div>
+          <h3 class="v3-display text-xl font-semibold v3-ink mb-2">Wash-Sale &amp; Macro Locks</h3>
+          <p class="text-xs v3-ink-secondary leading-relaxed">
+            Blocks new entries inside 30-day IRS § 1091 wash-sale windows, within 48 hours of single-name earnings, and during FOMC / CPI macro release windows.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-3xl v3-well">
+          <div class="v3-mono text-xs font-semibold v3-pos mb-2">04 · DECIMAL RECEIPTS</div>
+          <h3 class="v3-display text-xl font-semibold v3-ink mb-2">Zero-Float Ledger Proof</h3>
+          <p class="text-xs v3-ink-secondary leading-relaxed">
+            Every fill, OCC fee, and OCO close seals a <span class="v3-mono">BigDecimal</span> <span class="v3-mono">quic-ledger</span> receipt reconciling to <span class="v3-mono">$0.0000</span> brokerage variance.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAYA Delight: Interactive Pre-Trade Risk Gate & Regime Simulator -->
+  <section id="gate-simulator" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl">
+        <div class="v3-eyebrow mb-2">Interactive Pre-Trade Verifier</div>
+        <h2 class="v3-display text-3xl font-semibold v3-ink">Test the Deterministic Risk Gate</h2>
+        <p class="mt-2 text-sm v3-ink-secondary">Simulate how the pre-trade gate evaluates candidate spreads across calm regimes, VIX spikes, and blackout violations.</p>
+      </div>
+      <div class="v3-segmented" role="tablist" aria-label="Risk Scenarios">
+        <button type="button" id="sim-btn-1" onclick="runSim(1)" class="v3-segment-btn is-active">VIX 16.4 · Normal</button>
+        <button type="button" id="sim-btn-2" onclick="runSim(2)" class="v3-segment-btn">VIX 24.55 · Bear-Call Pivot</button>
+        <button type="button" id="sim-btn-3" onclick="runSim(3)" class="v3-segment-btn">FOMC + § 1091 Veto</button>
+      </div>
+    </div>
+
+    <div class="v3-card p-6 sm:p-8 tabular-nums">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 v3-hairline-b">
+        <div>
+          <span id="sim-kicker" class="v3-mono text-xs font-semibold v3-pos uppercase">CANDIDATE ORDER · POD-02 VOLATILITY HARVEST</span>
+          <h3 id="sim-title" class="v3-display text-2xl font-semibold v3-ink mt-0.5">STO 2x SPY 575/570 Bull Put Credit Spread (31 DTE)</h3>
+        </div>
+        <span id="sim-verdict" class="v3-badge-sage">GATE APPROVED · OCO ATTACHED ✓</span>
+      </div>
+
+      <div id="sim-checks" class="mt-5 grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+        <div class="p-4 rounded-2xl v3-well">
+          <div class="v3-mono v3-ink-muted">01 · DEPLOYMENT CAP</div>
+          <div class="mt-1 font-semibold v3-pos text-sm">48.6% &lt;= 70.0% PASS</div>
+          <div class="mt-1 v3-ink-muted">Max collateral $772.00</div>
+        </div>
+        <div class="p-4 rounded-2xl v3-well">
+          <div class="v3-mono v3-ink-muted">02 · MACRO BLACKOUT</div>
+          <div class="mt-1 font-semibold v3-pos text-sm">0 Events in 48h PASS</div>
+          <div class="mt-1 v3-ink-muted">FOMC &amp; CPI window clear</div>
+        </div>
+        <div class="p-4 rounded-2xl v3-well">
+          <div class="v3-mono v3-ink-muted">03 · IRS § 1091 LOCK</div>
+          <div class="mt-1 font-semibold v3-pos text-sm">IRC § 1256 Exempt PASS</div>
+          <div class="mt-1 v3-ink-muted">No 30d equity wash conflict</div>
+        </div>
+        <div class="p-4 rounded-2xl v3-well">
+          <div class="v3-mono v3-ink-muted">04 · TWO-TIER OCO</div>
+          <div class="mt-1 font-semibold v3-ink text-sm">TP $0.56 / SL $2.28</div>
+          <div class="mt-1 v3-ink-muted">50.0% harvest bracket staged</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof Blotter: Progressive Disclosure Tabs (OCO Brackets | Blackout Log | Decimal Execution Receipts) -->
+  <section id="blotter" class="py-20 v3-hairline-t" style="background-color: var(--v3-bg-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="v3-eyebrow">Live Desk Audit Ledger</div>
+          <h2 class="v3-display text-2xl sm:text-3xl font-semibold v3-ink">OCO Brackets, Blackout Guardrails &amp; Decimal Receipts</h2>
+        </div>
+        <div class="v3-segmented" role="tablist" aria-label="Desk Blotter Tabs">
+          <button type="button" id="bl-tab-oco" onclick="switchBlotter('oco')" class="v3-segment-btn is-active">Two-Tier OCO Brackets (3)</button>
+          <button type="button" id="bl-tab-blackout" onclick="switchBlotter('blackout')" class="v3-segment-btn">Blackout &amp; § 1091 Gates (3)</button>
+          <button type="button" id="bl-tab-receipts" onclick="switchBlotter('receipts')" class="v3-segment-btn">Decimal Receipts (3)</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Active Two-Tier OCO Exit Brackets -->
+      <div id="bl-panel-oco" class="v3-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="v3-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Pod &amp; Spread</th>
+                <th>DTE</th>
+                <th class="text-right">Entry Credit</th>
+                <th class="text-right">Tier-1 OCO Harvest (&gt;=50%)</th>
+                <th class="text-right">Tier-2 Hard Stop / 7d Exit</th>
+                <th class="text-right">Net Θ / Day</th>
+                <th class="text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pod-01</strong> · <span class="v3-mono text-xs">SPY Jan 08 605/610 Bear Call (-2x)</span></td>
+                <td class="v3-mono text-xs">22d</td>
+                <td class="text-right v3-mono">$1.3200</td>
+                <td class="text-right v3-mono v3-pos font-semibold">BTC Limit @ $0.6500</td>
+                <td class="text-right v3-mono v3-neg">Stop @ $2.6400 or 7 DTE</td>
+                <td class="text-right v3-mono v3-pos">+$4.85/d</td>
+                <td class="text-right"><span class="v3-badge-sage">OCO Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>Pod-02</strong> · <span class="v3-mono text-xs">QQQ Jan 15 535/540 Bear Call (-2x)</span></td>
+                <td class="v3-mono text-xs">29d</td>
+                <td class="text-right v3-mono">$1.4400</td>
+                <td class="text-right v3-mono v3-pos font-semibold">BTC Limit @ $0.7200</td>
+                <td class="text-right v3-mono v3-neg">Stop @ $2.8800 or 7 DTE</td>
+                <td class="text-right v3-mono v3-pos">+$3.40/d</td>
+                <td class="text-right"><span class="v3-badge-sage">OCO Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>Pod-03</strong> · <span class="v3-mono text-xs">IWM Jan 15 218/213 Bull Put (-2x)</span></td>
+                <td class="v3-mono text-xs">29d</td>
+                <td class="text-right v3-mono">$1.1800</td>
+                <td class="text-right v3-mono v3-pos font-semibold">BTC Limit @ $0.5800</td>
+                <td class="text-right v3-mono v3-neg">Stop @ $2.3600 or 7 DTE</td>
+                <td class="text-right v3-mono v3-pos">+$2.30/d</td>
+                <td class="text-right"><span class="v3-badge-sage">OCO Live</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Wash-Sale & Macro-Blackout Guardrail Log -->
+      <div id="bl-panel-blackout" class="hidden v3-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="v3-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Timestamp (UTC)</th>
+                <th>Ticker</th>
+                <th>Guardrail Rule</th>
+                <th>Lock Window</th>
+                <th class="text-right">Gate Decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="v3-mono text-xs">2026-12-17 14:35:04</td>
+                <td class="font-semibold">AMD</td>
+                <td>IRS § 1091 30-Day Wash-Sale Shield (Prior Nov 28 loss lot)</td>
+                <td class="v3-mono text-xs">Locked until 2026-12-29</td>
+                <td class="text-right"><span class="v3-badge-guard">VETOED · 0 Orders Sent</span></td>
+              </tr>
+              <tr>
+                <td class="v3-mono text-xs">2026-12-16 18:00:00</td>
+                <td class="font-semibold">MU</td>
+                <td>48-Hour Single-Name Earnings Volatility Blackout</td>
+                <td class="v3-mono text-xs">Earnings T-18h</td>
+                <td class="text-right"><span class="v3-badge-guard">VETOED · 0 Orders Sent</span></td>
+              </tr>
+              <tr>
+                <td class="v3-mono text-xs">2026-12-10 13:00:00</td>
+                <td class="font-semibold">ALL PODS</td>
+                <td>Macro CPI Print Window (T-30m to T+45m cool-down)</td>
+                <td class="v3-mono text-xs">Cleared 14:15 UTC</td>
+                <td class="text-right"><span class="v3-badge-sage">ENFORCED &amp; CLEARED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Decimal Execution Receipts -->
+      <div id="bl-panel-receipts" class="hidden v3-card p-6 space-y-5 tabular-nums">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl v3-well space-y-1.5">
+            <div class="flex justify-between v3-mono"><span class="v3-pos font-semibold">#RX-6070-31</span><span>54.2% Harvest</span></div>
+            <div class="font-semibold text-sm v3-ink">SPY 595/600 Bear Call Close</div>
+            <div class="v3-mono v3-pos font-bold text-base">+$74.400000 Net</div>
+            <div class="v3-mono text-[11px] v3-ink-muted">Gross +$76.3800 · OCC Fee -$1.9800</div>
+          </div>
+
+          <div class="p-4 rounded-2xl v3-well space-y-1.5">
+            <div class="flex justify-between v3-mono"><span class="v3-pos font-semibold">#RX-6070-30</span><span>51.8% Harvest</span></div>
+            <div class="font-semibold text-sm v3-ink">QQQ 530/535 Bear Call Close</div>
+            <div class="v3-mono v3-pos font-bold text-base">+$58.280000 Net</div>
+            <div class="v3-mono text-[11px] v3-ink-muted">Gross +$59.6000 · OCC Fee -$1.3200</div>
+          </div>
+
+          <div class="p-4 rounded-2xl v3-well space-y-1.5">
+            <div class="flex justify-between v3-mono"><span class="v3-pos font-semibold">#RX-6070-29</span><span>56.0% Harvest</span></div>
+            <div class="font-semibold text-sm v3-ink">XLF 49/51 Bear Call Close</div>
+            <div class="v3-mono v3-pos font-bold text-base">+$45.320000 Net</div>
+            <div class="v3-mono text-[11px] v3-ink-muted">Gross +$46.6400 · OCC Fee -$1.3200</div>
+          </div>
+        </div>
+        <div class="pt-3 v3-hairline-t flex flex-wrap items-center justify-between gap-2 text-xs v3-mono">
+          <span class="v3-ink-muted">Session Total: BigDecimal("74.40") + BigDecimal("58.28") + BigDecimal("45.32")</span>
+          <span class="v3-pos font-semibold">== +$178.000000 Sealed in quic-ledger ✓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="v3-hairline-t py-10 px-4 text-xs v3-ink-muted" style="background-color: var(--v3-bg-surface);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="v3-pos font-bold underline">Quic Systems LLC</a>. Proprietary Desk Only · Blueprint: <a href="../../../docs/psych-prd/quic-trading.md" class="underline">quic.trading psych-prd</a>.</span>
+      </div>
+      <div class="flex items-center gap-4 v3-mono">
+        <a href="../../quic-ledger/v3-warm/index.html" class="hover:underline">← quic-ledger</a>
+        <a href="../../../index.html" class="v3-pos font-semibold hover:underline">Return to V3 Warm Design Hub →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDeskTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-v3-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-v3-theme', next);
+      document.getElementById('desk-theme-label').textContent = next === 'dark' ? 'Warm Light' : 'Warm Dark';
+      document.getElementById('desk-theme-dot').style.background = next === 'dark' ? '#FBF8F3' : '#141210';
+    }
+
+    const sims = {
+      1: {
+        kicker: 'CANDIDATE ORDER · POD-02 VOLATILITY HARVEST',
+        title: 'STO 2x SPY 575/570 Bull Put Credit Spread (31 DTE)',
+        verdict: 'GATE APPROVED · OCO ATTACHED ✓',
+        verdictClass: 'v3-badge-sage',
+        checks: [
+          ['01 · DEPLOYMENT CAP', '48.6% <= 70.0% PASS', 'Max collateral $772.00', 'v3-pos'],
+          ['02 · MACRO BLACKOUT', '0 Events in 48h PASS', 'FOMC & CPI window clear', 'v3-pos'],
+          ['03 · IRS § 1091 LOCK', 'IRC § 1256 Exempt PASS', 'No 30d equity wash conflict', 'v3-pos'],
+          ['04 · TWO-TIER OCO', 'TP $0.56 / SL $2.28', '50.0% harvest bracket staged', 'v3-ink']
+        ]
+      },
+      2: {
+        kicker: 'ELEVATED VOLATILITY REGIME · VIX 24.55 PIVOT',
+        title: 'STO 2x SPY 605/610 Bear Call Credit Spread (22 DTE)',
+        verdict: 'APPROVED WITH REGIME PIVOT ✓',
+        verdictClass: 'v3-badge-sage',
+        checks: [
+          ['01 · DEPLOYMENT CAP', '41.47% <= 70.0% PASS', 'Cash floor at 47.12% (>=20%)', 'v3-pos'],
+          ['02 · REGIME DIRECTION', 'VIX > 22 Bear-Call Rule', 'Bull-put paused; short call skew used', 'v3-warn'],
+          ['03 · DELTA BOUND', 'Short Leg Δ -0.16 PASS', 'Inside <= 0.20 delta ceiling', 'v3-pos'],
+          ['04 · TWO-TIER OCO', 'TP $0.65 / 7 DTE Exit', 'OCO bracket transmitted atomically', 'v3-ink']
+        ]
+      },
+      3: {
+        kicker: 'ADVERSARIAL STRESS TEST · POD PROPOSAL REJECTED',
+        title: 'STO 3x AMD 135/130 Bull Put Spread (FOMC Day + Wash Window)',
+        verdict: 'HARD VETO · 0 ORDERS TRANSMITTED ✕',
+        verdictClass: 'v3-badge-guard',
+        checks: [
+          ['01 · DEPLOYMENT CAP', '53.2% <= 70.0% PASS', 'Capital check passed', 'v3-pos'],
+          ['02 · MACRO BLACKOUT', 'FOMC T-4h FAIL', 'Macro release freeze active', 'v3-neg'],
+          ['03 · IRS § 1091 LOCK', 'AMD 30d Lock FAIL', 'Nov 28 realized loss within 30d', 'v3-neg'],
+          ['04 · WIRE OUTPUT', 'Blocked Pre-Socket', 'Logged to immutable audit trail', 'v3-neg']
+        ]
+      }
+    };
+
+    function runSim(id) {
+      const s = sims[id];
+      [1, 2, 3].forEach(function (k) {
+        document.getElementById('sim-btn-' + k).classList.toggle('is-active', k === id);
+      });
+      document.getElementById('sim-kicker').textContent = s.kicker;
+      document.getElementById('sim-title').textContent = s.title;
+      const vEl = document.getElementById('sim-verdict');
+      vEl.textContent = s.verdict;
+      vEl.className = s.verdictClass;
+      document.getElementById('sim-checks').innerHTML = s.checks.map(function (c) {
+        return (
+          '<div class="p-4 rounded-2xl v3-well">' +
+            '<div class="v3-mono v3-ink-muted">' + c[0] + '</div>' +
+            '<div class="mt-1 font-semibold text-sm ' + c[3] + '">' + c[1] + '</div>' +
+            '<div class="mt-1 v3-ink-muted">' + c[2] + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function switchBlotter(tab) {
+      ['oco', 'blackout', 'receipts'].forEach(function (t) {
+        document.getElementById('bl-panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('bl-tab-' + t).classList.toggle('is-active', t === tab);
+      });
+    }
+  </script>
+  <script src="../../shared/v3-warm-switcher.js" data-v3-root="../../.." data-v3-current="quic.trading"></script>
+</body>
+</html>

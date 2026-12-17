@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quic-ledger — V3 Warm Dual-SDK Double-Entry Engine | Go + Ruby Golden Vector Parity</title>
+  <meta name="description" content="Immutable double-entry accounting kernel enforcing SUM(debits) == SUM(credits), zero-float fixed-precision arithmetic, FIFO lot lineage, and byte-identical Go + Ruby execution via Golden JSON Test Vectors." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../../shared/v3-warm-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="v3-warm-body bg-[#FBF8F3] text-stone-900 antialiased">
+
+  <!-- Unified V3 Warm Ecosystem Ribbon -->
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../../../index.html" class="flex items-center gap-2">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+          <span class="v3-mono text-xs text-amber-800 font-semibold">QUIC-LEDGER // DUAL-SDK DOUBLE-ENTRY ENGINE</span>
+        </a>
+      </div>
+      <nav aria-label="Ecosystem Navigation" class="flex items-center gap-1.5 overflow-x-auto text-xs v3-mono">
+        <a href="../../../index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">Design Hub</a>
+        <a href="../../quic.financial/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">quic.financial</a>
+        <a href="../../spending.money/v3-warm-minimalist/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">spending.money</a>
+        <a href="../../options.vision/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">options.vision</a>
+        <a href="./index.html" aria-current="page" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">quic-ledger</a>
+        <a href="../../quic.trading/v3-warm/index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300 transition">quic.trading</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+    <a href="./index.html" class="flex items-center gap-3">
+      <img src="../../../assets/shared/logos/quic-logo.svg" alt="quic-ledger" class="w-8 h-8" />
+      <div>
+        <span class="v3-display font-bold text-2xl text-stone-900">quic-ledger</span>
+        <span class="hidden sm:inline-block ml-2 v3-mono text-xs text-stone-500">Go 1.23+ &amp; Ruby 3.3+</span>
+      </div>
+    </a>
+    <nav aria-label="Engine Sections" class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+      <a href="#invariants" class="hover:text-stone-900 transition">Invariants</a>
+      <a href="#architecture" class="hover:text-stone-900 transition">3 Core Pillars</a>
+      <a href="#golden-vectors" class="hover:text-stone-900 transition">Golden Vectors</a>
+      <a href="#faq" class="hover:text-stone-900 transition">Architecture FAQ</a>
+    </nav>
+    <a href="#golden-vectors" class="px-5 py-2.5 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-sm">
+      Verify Vectors
+    </a>
+  </header>
+
+  <!-- Hero Section (<3s Engineering Empathy Hook + Single Dominant CTA) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="v3-badge-craft mb-6">
+          <span>Shared Accounting Kernel · Zero IEEE-754 Floats</span>
+        </div>
+        <h1 class="v3-display text-4xl sm:text-6xl font-semibold text-stone-900 leading-[1.08] tracking-tight">
+          One immutable double-entry state machine. Identical execution in Go and Ruby.
+        </h1>
+        <p class="mt-6 text-lg text-stone-600 leading-relaxed max-w-2xl">
+          Financial systems rot when balances live in mutable database columns or diverge between desktop and cloud services. <strong>quic-ledger</strong> enforces append-only balanced journal postings, zero-float fixed-precision arithmetic, and deterministic FIFO lot matching across <span class="v3-mono text-sm text-stone-800">spending.money</span>, <span class="v3-mono text-sm text-stone-800">options.vision</span>, and <span class="v3-mono text-sm text-stone-800">quic.trading</span>.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#golden-vectors" class="v3-btn-primary shadow-sm">
+            <span>Run Golden JSON Vector Verifier</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="../../quic.financial/v3-warm/index.html" class="v3-btn-quiet">
+            <span>See all 4 consumer &amp; desk runtimes</span>
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-stone-500 leading-relaxed">
+          10/10 shared Golden JSON Test Vectors · Byte-identical <span class="v3-mono">int64 _cents</span> (Go) &amp; <span class="v3-mono">BigDecimal</span> (Ruby) post-states enforced in CI
+        </p>
+      </div>
+
+      <!-- Right Balanced Invariant Proof Card -->
+      <div class="lg:col-span-5">
+        <div class="v3-card p-6 sm:p-8 space-y-5 tabular-nums">
+          <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+            <div>
+              <div class="v3-mono text-[11px] uppercase tracking-wider text-stone-400">Atomic Transaction Commit Gate</div>
+              <div class="v3-display text-xl font-semibold text-stone-900 mt-0.5">Kernel Invariant Proof</div>
+            </div>
+            <span class="v3-badge-sage">SUM(dr) == SUM(cr)</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FBF8F3] border border-stone-200 v3-mono text-xs space-y-2">
+            <div class="flex justify-between text-stone-500">
+              <span>tx_id: "ql_0193d4f8_9040"</span>
+              <span class="text-emerald-800 font-semibold">SEALED</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-stone-200/80">
+              <span>DR Assets:Schwab:Cash</span>
+              <span class="font-semibold text-emerald-800">+17,800 _cents</span>
+            </div>
+            <div class="flex justify-between">
+              <span>DR Expenses:Exchange_Fees</span>
+              <span class="font-semibold text-stone-800">+198 _cents</span>
+            </div>
+            <div class="flex justify-between">
+              <span>CR Gain:Short_Option_FIFO</span>
+              <span class="font-semibold text-stone-900">-17,998 _cents</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-stone-200/80 text-emerald-800 font-semibold">
+              <span>Net Unbalanced Residual:</span>
+              <span>0 _cents ($0.000000) ✓</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs v3-mono">
+            <div class="p-3 rounded-xl bg-[#FBF8F3] border border-stone-200">
+              <div class="text-stone-400">Go SDK</div>
+              <div class="font-semibold text-stone-900 mt-0.5">SQLite WAL · int64</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FBF8F3] border border-stone-200">
+              <div class="text-stone-400">Ruby SDK</div>
+              <div class="font-semibold text-stone-900 mt-0.5">PostgreSQL · decimal(15,6)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof / Authority: 4 Kernel Invariants (Strictly 4 Cards) -->
+  <section id="invariants" class="py-16 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 tabular-nums">
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Balance Law</div>
+          <div class="mt-1 v3-mono text-xl font-semibold text-emerald-800">SUM(dr) == SUM(cr)</div>
+          <p class="mt-1.5 text-xs text-stone-600">Unbalanced journal batches reject atomically before commit.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Numeric Discipline</div>
+          <div class="mt-1 v3-display text-3xl font-semibold text-stone-900">0 Floats</div>
+          <p class="mt-1.5 text-xs text-stone-600">Compile and lint gates ban <span class="v3-mono">float64</span> and Ruby <span class="v3-mono">.to_f</span>.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Cross-SDK Parity</div>
+          <div class="mt-1 v3-display text-3xl font-semibold text-stone-900">10 / 10 Vectors</div>
+          <p class="mt-1.5 text-xs text-stone-600">Go and Ruby test runners consume identical Golden JSON fixtures.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#FBF8F3] border border-stone-200">
+          <div class="v3-mono text-xs text-stone-500 uppercase">Mutation Policy</div>
+          <div class="mt-1 v3-display text-3xl font-semibold text-stone-900">Append-Only</div>
+          <p class="mt-1.5 text-xs text-stone-600">Corrections post explicit contra-entries; history never rewrites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Offer: 3 Architectural Pillars (Chunked at 3) -->
+  <section id="architecture" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="v3-eyebrow mb-2">Three Architectural Pillars</div>
+      <h2 class="v3-display text-3xl sm:text-4xl font-semibold text-stone-900">Designed for Decades of Auditability</h2>
+      <p class="mt-3 text-stone-600">Clean domain primitives shared across personal desktop SQLite files and multi-account PostgreSQL clusters.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <article class="v3-card p-8">
+        <div class="v3-mono text-xs text-emerald-800 font-semibold mb-3">01 // APPEND-ONLY JOURNAL</div>
+        <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2.5">Immutable Double-Entry Invariants</h3>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Account balances are pure projections over sealed <span class="v3-mono text-xs">LedgerTransaction</span> postings. Database triggers and model guards forbid <span class="v3-mono text-xs">UPDATE</span> or <span class="v3-mono text-xs">DELETE</span> on committed rows.
+        </p>
+      </article>
+
+      <article class="v3-card p-8">
+        <div class="v3-mono text-xs text-emerald-800 font-semibold mb-3">02 // EXACT ARITHMETIC</div>
+        <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2.5">Zero-Float Fixed Precision</h3>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Every currency posting, per-contract OCC fee (<span class="v3-mono text-xs">$0.660000</span>), and fractional allocation uses deterministic integer subunits or <span class="v3-mono text-xs">decimal(15,6)</span> with explicit banker's remainder rules.
+        </p>
+      </article>
+
+      <article class="v3-card p-8">
+        <div class="v3-mono text-xs text-emerald-800 font-semibold mb-3">03 // TAX-LOT STATE MACHINE</div>
+        <h3 class="v3-display text-xl font-semibold text-stone-900 mb-2.5">FIFO &amp; Option Assignment Lineage</h3>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Handles partial FIFO closes, multi-leg option rolls, IRS Pub 550 put assignment cost-basis folding, IRC § 1256 60/40 index contracts, and 30-day § 1091 wash-sale windows.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- MAYA Delight: Interactive Golden JSON Test Vector Verifier -->
+  <section id="golden-vectors" class="py-20 bg-white border-y border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <div class="v3-eyebrow mb-2">Interactive Cross-SDK Harness</div>
+          <h2 class="v3-display text-3xl sm:text-4xl font-semibold text-stone-900">Golden JSON Test Vector Verifier</h2>
+          <p class="mt-2 text-sm sm:text-base text-stone-600">Select a canonical vector to verify how the Go SDK and Ruby SDK produce byte-identical post-states from the same input specification.</p>
+        </div>
+        <div class="v3-segmented" role="tablist" aria-label="Golden Vectors">
+          <button type="button" id="gv-btn-1" onclick="selectVector(1)" class="v3-segment-btn is-active">Vector #01 · Envelope Move</button>
+          <button type="button" id="gv-btn-4" onclick="selectVector(4)" class="v3-segment-btn">Vector #04 · Option Harvest</button>
+          <button type="button" id="gv-btn-8" onclick="selectVector(8)" class="v3-segment-btn">Vector #08 · Put Assignment</button>
+        </div>
+      </div>
+
+      <div class="v3-card bg-[#FBF8F3] p-6 sm:p-8 space-y-6 tabular-nums">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
+          <div>
+            <span id="gv-kicker" class="v3-mono text-xs font-semibold text-emerald-800 uppercase">GOLDEN VECTOR #01 · ZERO-BASED ENVELOPE TRANSFER</span>
+            <h3 id="gv-title" class="v3-display text-2xl font-semibold text-stone-900 mt-0.5">Move 2,500 Integer Cents: Dining → Groceries</h3>
+          </div>
+          <span id="gv-status" class="v3-badge-sage">Go == Ruby · 0¢ Drift PASS ✓</span>
+        </div>
+
+        <!-- 3-Column Comparison: Golden JSON Input | Go SDK Output | Ruby SDK Output -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs v3-mono">
+          <div class="p-5 rounded-2xl bg-white border border-stone-200 space-y-2">
+            <div class="text-amber-800 font-semibold uppercase">01 · Golden JSON Input</div>
+            <pre id="gv-json" class="text-[11px] text-stone-700 whitespace-pre-wrap leading-relaxed">{
+  "vector": "01_envelope_rebalance",
+  "idempotency_sha256": "4b91e0...",
+  "currency": "USD",
+  "amount_cents": 2500,
+  "debit": "env:dining",
+  "credit": "env:groceries"
+}</pre>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-stone-200 space-y-2">
+            <div class="text-emerald-800 font-semibold uppercase">02 · Go SDK (spending.money)</div>
+            <pre id="gv-go" class="text-[11px] text-stone-800 whitespace-pre-wrap leading-relaxed">JournalBatch{
+  Balanced: true,
+  DebitsCents:  2500,
+  CreditsCents: 2500,
+  PostState: {
+    "env:dining":    16000,
+    "env:groceries": 56500,
+  },
+}</pre>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-stone-200 space-y-2">
+            <div class="text-emerald-800 font-semibold uppercase">03 · Ruby SDK (options.vision)</div>
+            <pre id="gv-ruby" class="text-[11px] text-stone-800 whitespace-pre-wrap leading-relaxed">QuicLedger::CommitResult(
+  balanced: true,
+  debits:  BigDecimal("25.000000"),
+  credits: BigDecimal("25.000000"),
+  post_state_cents: {
+    "env:dining"    => 16_000,
+    "env:groceries" => 56_500
+  }
+)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk Reversal: 3 Technical FAQs -->
+  <section id="faq" class="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <div class="v3-eyebrow mb-2">Engineering Rigor</div>
+      <h2 class="v3-display text-3xl font-semibold text-stone-900">Technical Architecture Questions</h2>
+    </div>
+    <div class="space-y-4">
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">How does quic-ledger handle upstream brokerage restatements or busted fills without UPDATE/DELETE?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">When a custodian issues a trade bust or fee adjustment event, <span class="v3-mono text-xs">quic-ledger</span> posts a linked contra-entry referencing the original <span class="v3-mono text-xs">LedgerTransaction</span> UUID and appends the corrected entry—preserving a complete forensic audit trail.</p>
+      </div>
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">Why maintain both Go and Ruby implementations instead of a network microservice?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed"><strong>spending.money</strong> runs 100% offline as a native Go + Wails desktop binary with zero network dependencies, while <strong>options.vision</strong> and <strong>quic.trading</strong> run on Rails 8 + PostgreSQL. Shared Golden JSON Test Vectors give both runtimes in-process speed with mathematical parity.</p>
+      </div>
+      <div class="v3-card p-6">
+        <h3 class="font-semibold text-stone-900">How are concurrent writes serialized to prevent double-closing a FIFO TaxLot?</h3>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">In PostgreSQL, account-scoped advisory/row locks guard lot consumption inside atomic transactions; in local desktop SQLite, <span class="v3-mono text-xs">BEGIN IMMEDIATE</span> WAL transactions serialize postings in under 2 milliseconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Action -->
+  <section class="pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-emerald-900 text-white p-8 sm:p-12 text-center shadow-lg">
+      <span class="px-3.5 py-1 rounded-full bg-emerald-800 text-emerald-100 text-xs v3-mono uppercase tracking-wider">See the Kernel in Production</span>
+      <h2 class="mt-4 v3-display text-3xl sm:text-4xl font-semibold">Inspect quic-ledger Inside Our Bounded Quant Desk.</h2>
+      <p class="mt-3 text-emerald-100 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        Every fill, OCO harvest, and fee deduction on <strong>quic.trading</strong> and <strong>options.vision</strong> seals an immutable <span class="v3-mono text-xs">quic-ledger</span> receipt.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="../../quic.trading/v3-warm/index.html" class="px-8 py-4 rounded-full bg-amber-300 hover:bg-amber-200 text-stone-950 font-bold text-sm transition min-h-[48px] inline-flex items-center">
+          Open quic.trading Bounded Desk →
+        </a>
+        <a href="../../options.vision/v3-warm/app.html" class="px-4 py-3 text-emerald-100 hover:text-white underline decoration-emerald-400/60 text-sm font-medium transition">
+          Or inspect receipts in options.vision App
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-emerald-200/90">
+        Zero floats · Immutable double-entry · Verified across 10/10 Golden JSON Test Vectors
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div class="flex items-center gap-2.5">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-800 font-bold underline">Quic Systems LLC</a>. Blueprint: <a href="../../../docs/psych-prd/quic-ledger.md" class="underline hover:text-stone-800">quic-ledger psych-prd</a>.</span>
+      </div>
+      <div class="flex items-center gap-4 v3-mono">
+        <a href="../../options.vision/v3-warm/app.html" class="hover:text-stone-900">← options.vision App</a>
+        <a href="../../quic.trading/v3-warm/index.html" class="text-emerald-800 font-semibold hover:underline">Next: quic.trading →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const vectors = {
+      1: {
+        kicker: 'GOLDEN VECTOR #01 · ZERO-BASED ENVELOPE TRANSFER',
+        title: 'Move 2,500 Integer Cents: Dining → Groceries',
+        json: '{\n  "vector": "01_envelope_rebalance",\n  "idempotency_sha256": "4b91e0...",\n  "currency": "USD",\n  "amount_cents": 2500,\n  "debit": "env:dining",\n  "credit": "env:groceries"\n}',
+        go: 'JournalBatch{\n  Balanced: true,\n  DebitsCents:  2500,\n  CreditsCents: 2500,\n  PostState: {\n    "env:dining":    16000,\n    "env:groceries": 56500,\n  },\n}',
+        ruby: 'QuicLedger::CommitResult(\n  balanced: true,\n  debits:  BigDecimal("25.000000"),\n  credits: BigDecimal("25.000000"),\n  post_state_cents: {\n    "env:dining"    => 16_000,\n    "env:groceries" => 56_500\n  }\n)'
+      },
+      4: {
+        kicker: 'GOLDEN VECTOR #04 · MULTI-LEG CREDIT SPREAD HARVEST',
+        title: 'Close 3x SPY 595/600 Bear Call @ 54.2% Max Profit',
+        json: '{\n  "vector": "04_vertical_harvest",\n  "open_credit_cents": 33000,\n  "close_debit_cents": 15002,\n  "occ_fees_cents": 198,\n  "tax_regime": "IRC_1256_60_40"\n}',
+        go: 'JournalBatch{\n  Balanced: true,\n  NetRealizedCents: 17800,\n  LT60Cents: 10680,\n  ST40Cents: 7120,\n  DriftCents: 0,\n}',
+        ruby: 'QuicLedger::CommitResult(\n  balanced: true,\n  net_realized: BigDecimal("178.000000"),\n  irc_1256_lt:  BigDecimal("106.800000"),\n  irc_1256_st:  BigDecimal("71.200000"),\n  drift:        BigDecimal("0.000000")\n)'
+      },
+      8: {
+        kicker: 'GOLDEN VECTOR #08 · IRS PUB 550 PUT ASSIGNMENT FOLD',
+        title: 'Assign 100 NVDA @ $130.00 Strike Less $340.00 Put Credit',
+        json: '{\n  "vector": "08_csp_put_assignment",\n  "symbol": "NVDA",\n  "shares": 100,\n  "strike_cents": 13000,\n  "deferred_put_credit_cents": 34000\n}',
+        go: 'FIFOTaxLot{\n  LotID: "TL-8790",\n  QtyShares: 100,\n  BasisCents: 1266000,\n  UnitBasisCents: 12660,\n  RealizedOnAssignCents: 0,\n}',
+        ruby: 'QuicLedger::TaxLot(\n  lot_id: "TL-8790",\n  quantity: BigDecimal("100"),\n  cost_basis: BigDecimal("12660.000000"),\n  unit_basis: BigDecimal("126.600000"),\n  realized_pnl: BigDecimal("0.000000")\n)'
+      }
+    };
+
+    function selectVector(id) {
+      const v = vectors[id];
+      [1, 4, 8].forEach(function (k) {
+        document.getElementById('gv-btn-' + k).classList.toggle('is-active', k === id);
+      });
+      document.getElementById('gv-kicker').textContent = v.kicker;
+      document.getElementById('gv-title').textContent = v.title;
+      document.getElementById('gv-json').textContent = v.json;
+      document.getElementById('gv-go').textContent = v.go;
+      document.getElementById('gv-ruby').textContent = v.ruby;
+    }
+  </script>
+  <script src="../../shared/v3-warm-switcher.js" data-v3-root="../../.." data-v3-current="quic-ledger"></script>
+</body>
+</html>

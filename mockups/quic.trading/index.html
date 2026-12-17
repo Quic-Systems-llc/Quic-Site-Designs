@@ -1,212 +1,75 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>quic.trading — 3 Interactive Proprietary Trading Desk Concepts Gallery | Quic Systems LLC</title>
-  <meta name="description" content="Three interactive HTML5 + Tailwind CSS design concepts for quic.trading showcasing autonomous 4-Pod multi-agent execution, >= 50% credit-spread profit harvests, and cent-exact double-entry risk telemetry." />
+  <title>quic.trading — V3 Warm Bounded Desk Hub | Quic-Site-Designs</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/shared/logos/quic-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../shared/v3-warm-tokens.css" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
 </head>
-<body class="bg-[#060911] text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen flex flex-col">
-
-  <!-- Mandatory Global Concept Switcher Bar -->
-  <div class="sticky top-0 z-50 quic-concept-bar bg-[#060911]/90 border-b border-slate-800/90 px-4 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <a href="../../index.html" class="flex items-center gap-2 group">
-          <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems 3-Arrow Circular Q Logo" class="w-6 h-6 transition-transform group-hover:rotate-12" />
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400 font-semibold">quic.trading Gallery</span>
-        </a>
-        <span class="text-slate-700 hidden sm:inline">|</span>
-        <span class="text-[11px] font-mono text-emerald-400 hidden sm:inline">Account ••••6070 • $0.0000 Ledger Variance</span>
-      </div>
-      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
-        <a href="../../index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
-        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold">Gallery</a>
-        <a href="./v1-institutional-telemetry/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V1 Telemetry</a>
-        <a href="./v2-alpha-transparency-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-emerald-300 border border-slate-800">V2 Alpha Ledger</a>
-        <a href="./v3-interactive-regime-simulator/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-indigo-300 border border-slate-800">V3 VIX Simulator</a>
+<body class="v3-warm-body bg-[#FBF8F3] text-stone-900 antialiased min-h-screen flex flex-col">
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs v3-mono">
+      <a href="../../index.html" class="flex items-center gap-2 text-amber-800 font-semibold">
+        <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+        <span>QUIC.TRADING // PROPERTY HUB</span>
+      </a>
+      <nav aria-label="Property Switcher" class="flex items-center gap-1.5">
+        <a href="../../index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300">Design Hub</a>
+        <a href="./v3-warm/index.html" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">V3 Warm Desk</a>
       </nav>
     </div>
   </div>
 
-  <!-- Hero Banner -->
-  <header class="relative overflow-hidden border-b border-slate-800/80 bg-terminal-grid">
-    <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[760px] h-[320px] bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-indigo-500/15 blur-3xl pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative">
-      <div class="max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-300 mb-5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>QUIC PROPRIETARY TRADING DESK • LIVE VERIFIED TELEMETRY (ACCOUNT ••••6070)</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-          3 Interactive Visions for <span class="font-mono text-cyan-400">quic.trading</span>.<br />
-          <span class="font-serif italic font-normal text-emerald-400">Disciplined Alpha, Zero Floating-Point Drift.</span>
-        </h1>
-        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
-          Every mockup renders authentic fixed-precision trade desk telemetry from our 4-Pod autonomous execution engine: <strong class="text-white font-mono">$10,840.07</strong> Total NAV, <strong class="text-emerald-400 font-mono">+$178.00</strong> single-session realized credit-spread harvests (<span class="font-mono">3 / 3</span> closed green at <span class="font-mono">&gt;= 50.00%</span> max profit), <strong class="text-cyan-300 font-mono">+$10.55/day</strong> net positive theta, and <strong class="text-white font-mono">$0.0000</strong> double-entry reconciliation variance.
-        </p>
-      </div>
-
-      <!-- Verified Desk KPI Strip -->
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-8 border-t border-slate-800/80 font-mono tabular-nums">
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
-          <div class="text-[10px] text-slate-400 uppercase">Total Desk NAV</div>
-          <div class="mt-1 text-lg font-bold text-white">$10,840.07</div>
-          <div class="text-[11px] text-emerald-400">$0.0000 variance</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-emerald-500/30">
-          <div class="text-[10px] text-slate-400 uppercase">Session Harvests</div>
-          <div class="mt-1 text-lg font-bold text-emerald-400">+$178.00</div>
-          <div class="text-[11px] text-emerald-300">3/3 green • 0 losses</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
-          <div class="text-[10px] text-slate-400 uppercase">Aggregate Net Θ</div>
-          <div class="mt-1 text-lg font-bold text-cyan-400">+$10.55/d</div>
-          <div class="text-[11px] text-slate-400">6 Level-3 spreads</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
-          <div class="text-[10px] text-slate-400 uppercase">Deployed / Cap</div>
-          <div class="mt-1 text-lg font-bold text-white">41.47%</div>
-          <div class="text-[11px] text-cyan-300">&lt;= 70.00% ceiling</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
-          <div class="text-[10px] text-slate-400 uppercase">T+1+ Settled Cash</div>
-          <div class="mt-1 text-lg font-bold text-white">47.12%</div>
-          <div class="text-[11px] text-emerald-400">&gt;= 20.00% floor</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
-          <div class="text-[10px] text-slate-400 uppercase">Macro Regime</div>
-          <div class="mt-1 text-lg font-bold text-amber-300">VIX 24.55</div>
-          <div class="text-[11px] text-amber-400">Bear-Call Pivot</div>
-        </div>
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+    <div class="v3-card p-8 sm:p-10">
+      <div class="v3-badge-craft mb-4">Canonical Flagship View · V3 Warm Light + Warm Dark Toggle</div>
+      <h1 class="v3-display text-3xl sm:text-5xl font-semibold text-stone-900 leading-tight">quic.trading — Quantitative Research &amp; Bounded Desk</h1>
+      <p class="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
+        Sober risk-discipline overview showcasing hard <span class="v3-mono text-sm">&lt;= 70.00%</span> deployment caps, two-tier OCO exit brackets, IRS § 1091 wash-sale &amp; FOMC/CPI blackout guardrails, and verified Decimal execution receipts.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="./v3-warm/index.html" class="v3-btn-primary">
+          <span>Open V3 Warm Desk Overview</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="../../docs/psych-prd/quic-trading.md" class="v3-btn-quiet">Read psych-prd Blueprint</a>
       </div>
     </div>
-  </header>
 
-  <!-- 3 Concept Cards + Side-by-Side Comparison -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-
-    <section class="space-y-6">
-      <!-- V1 -->
-      <article class="p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-cyan-500/30 hover:border-cyan-400/70 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">V1 • INSTITUTIONAL TELEMETRY TERMINAL</span>
-            <span class="text-slate-400">Obsidian / Cyan / Emerald • High-Density Execution Desk</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Live Execution Blotter, Sub-360ms Fill Telemetry &amp; Carry-Book Cushion Meters</h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Built for quant operators and institutional LPs. Features interactive blotter filtering across our <span class="font-mono text-emerald-400">3</span> verified <span class="font-mono">&gt;= 50%</span> profit harvests (<span class="font-mono">SPY +54.14%</span>, <span class="font-mono">QQQ +52.04%</span>, <span class="font-mono">IWM +50.00%</span>), <span class="font-mono text-cyan-300">3</span> sub-360ms credit-spread openings, <span class="font-mono">13 / 14</span> active carry-book slots with live hard-stop / S1-S2 ratchet progress bars, and the 30-day IRS § 1091 wash-sale blocklist.
-          </p>
-        </div>
-        <a href="./v1-institutional-telemetry/index.html" class="px-6 py-3.5 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300 transition shrink-0 self-start lg:self-center shadow-lg shadow-cyan-500/15">
-          Launch V1 Terminal →
+    <details class="v3-card-compact p-6 bg-white">
+      <summary class="cursor-pointer text-sm font-semibold text-stone-700 flex items-center justify-between">
+        <span>Historical Desk Explorations (v1–v3 Archive)</span>
+        <span class="v3-mono text-xs text-stone-400">3 Archived Concepts</span>
+      </summary>
+      <div class="mt-4 pt-4 border-t border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <a href="./v1-institutional-telemetry/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V1</div>
+          <div class="font-semibold text-stone-900 mt-1">Institutional Telemetry</div>
         </a>
-      </article>
-
-      <!-- V2 -->
-      <article class="p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-400/60 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-2.5 py-0.5 rounded bg-[#FAF9F5] text-slate-950 font-bold">V2 • ALPHA TRANSPARENCY LEDGER</span>
-            <span class="text-slate-400">Editorial Alabaster &amp; Slate • Public Track Record &amp; Double-Entry Proof</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Verifiable Track Record, Interactive Profit/Theta Chart &amp; Balanced Journal Drawers</h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Editorial public alpha report contrasting verifiable fixed-precision execution against retail signal hype. Toggle interactive realized harvest &amp; theta decay curves, trace the 4-Pod weekday schedule (<span class="font-mono">07:30 CT</span> Pre-Market Signal Synthesis through <span class="font-mono">14:20 CT</span> Gao-Han-Li-Zhou Intraday Momentum), and click any fill to inspect its balanced <span class="font-mono text-emerald-400">SUM(dr) == SUM(cr)</span> journal entry.
-          </p>
-        </div>
-        <a href="./v2-alpha-transparency-ledger/index.html" class="px-6 py-3.5 rounded-xl bg-[#FAF9F5] text-slate-950 font-bold text-sm hover:bg-emerald-300 transition shrink-0 self-start lg:self-center">
-          Launch V2 Alpha Ledger →
+        <a href="./v2-alpha-transparency-ledger/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V2</div>
+          <div class="font-semibold text-stone-900 mt-1">Alpha Transparency Ledger</div>
         </a>
-      </article>
-
-      <!-- V3 -->
-      <article class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/50 border border-indigo-500/40 hover:border-indigo-400 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">V3 • INTERACTIVE VIX REGIME SIMULATOR</span>
-            <span class="text-slate-400">Product-Led Risk Workbench • Live Circuit-Breaker Slider</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Interactive Macro Volatility Slider (<span class="font-mono">VIX 12.0 ↔ 32.0</span>) &amp; Pre-Trade Gate Inspector</h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Drag the live <span class="font-mono text-indigo-300">VIX</span> regime slider across Calm Bull (<span class="font-mono">12.0</span>), Two-Way Active (<span class="font-mono">21.5</span>), today's live Dynamic Bear-Call Pivot (<span class="font-mono">24.55</span>), and Capital Preservation (<span class="font-mono">30.0+</span>) to watch autonomous circuit breakers gate bullish equities, enforce <span class="font-mono">Beta &lt;= 0.85</span> defensive quotas, and validate live option combo-width &amp; liquidity checks.
-          </p>
-        </div>
-        <a href="./v3-interactive-regime-simulator/index.html" class="px-6 py-3.5 rounded-xl bg-indigo-500 text-white font-bold text-sm hover:bg-indigo-400 transition shrink-0 self-start lg:self-center shadow-lg shadow-indigo-500/20">
-          Launch V3 VIX Simulator →
+        <a href="./v3-interactive-regime-simulator/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V3-VIX</div>
+          <div class="font-semibold text-stone-900 mt-1">VIX Regime Simulator</div>
         </a>
-      </article>
-    </section>
-
-    <!-- Concept Comparison Matrix -->
-    <section class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
-      <h3 class="text-lg font-bold text-white mb-4 font-mono uppercase tracking-wider text-xs text-cyan-400">Concept Architecture Comparison</h3>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-slate-800 text-xs font-mono uppercase text-slate-400">
-              <th class="py-3 pr-4">Concept</th>
-              <th class="py-3 px-4">Visual Tone</th>
-              <th class="py-3 px-4">Primary Interactive Proof</th>
-              <th class="py-3 pl-4">Best Suited For</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70 text-slate-300">
-            <tr>
-              <td class="py-3.5 pr-4 font-mono font-bold text-cyan-300">V1 Institutional Telemetry</td>
-              <td class="py-3.5 px-4">Obsidian `#05080F` + Cyan/Emerald</td>
-              <td class="py-3.5 px-4">Filterable execution blotter, carry-book bracket gauges &amp; wash-sale monitor</td>
-              <td class="py-3.5 pl-4">Live desk transparency portal &amp; operator HUD</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 pr-4 font-mono font-bold text-emerald-300">V2 Alpha Transparency Ledger</td>
-              <td class="py-3.5 px-4">Warm Alabaster `#FAF9F5` + Ink</td>
-              <td class="py-3.5 px-4">Cumulative harvest/theta switcher + click-to-audit double-entry journal modal</td>
-              <td class="py-3.5 pl-4">Investor letters, audited track record &amp; research</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 pr-4 font-mono font-bold text-indigo-300">V3 Regime Simulator</td>
-              <td class="py-3.5 px-4">Midnight Indigo `#070B16` + Amber/Cyan</td>
-              <td class="py-3.5 px-4">Real-time `VIX 12.0–32.0` regime slider + interactive pre-trade gate inspector</td>
-              <td class="py-3.5 pl-4">Product-led homepage hero demonstrating risk discipline</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
-    </section>
-
+    </details>
   </main>
 
-  <!-- Mandatory Copyright Footer -->
-  <footer class="border-t border-slate-800 bg-[#04060B] py-8 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center gap-3">
-        <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
-        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved. Masked telemetry: Account ••••6070.</span>
-      </div>
-      <a href="../../index.html" class="font-mono text-slate-400 hover:text-white">← Back to Quic Systems Design Portal</a>
+  <footer class="border-t border-stone-200 bg-white py-8 px-4 text-xs text-stone-500">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-800 font-bold underline">Quic Systems LLC</a>.</span>
+      <a href="../../index.html" class="v3-mono text-emerald-800 font-semibold hover:underline">← Back to V3 Warm Design Hub</a>
     </div>
   </footer>
-
+  <script src="../shared/v3-warm-switcher.js" data-v3-root="../.." data-v3-current="quic.trading"></script>
 </body>
 </html>

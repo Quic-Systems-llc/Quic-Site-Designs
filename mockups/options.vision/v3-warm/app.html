@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>options.vision — Interactive 5-View Options &amp; Tax-Lot Workspace (V3 Warm Light / Dark)</title>
+  <meta name="description" content="Interactive options_tracker-grounded V3 Warm application suite: Portfolio & Cashflow Calendar, Open Positions & Wheel Collateral, Multi-Leg Roll-Chain Lineage, Ticker & DTE Drilldown, and Read-Only Brokerage Sync + Immutable quic-ledger Audit Drawer." />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/shared/logos/quic-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../../shared/v3-warm-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="v3-warm-body min-h-screen flex flex-col">
+
+  <!-- Top Ecosystem Ribbon -->
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../../../index.html" class="flex items-center gap-2">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+          <span class="v3-mono text-xs font-semibold v3-warn">OPTIONS.VISION APP // 5-VIEW TRACKER WORKSPACE</span>
+        </a>
+      </div>
+      <nav aria-label="Ecosystem Navigation" class="flex items-center gap-1.5 overflow-x-auto text-xs v3-mono">
+        <a href="../../../index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">Design Hub</a>
+        <a href="./index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">Storefront</a>
+        <a href="./app.html" aria-current="page" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">App Suite</a>
+        <a href="../../quic-ledger/v3-warm/index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">quic-ledger</a>
+        <a href="../../quic.trading/v3-warm/index.html" class="px-2.5 py-1 rounded-full v3-well v3-ink-secondary hover:opacity-80">quic.trading</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Application Workspace Header (Account Filter + Cashflow/Tax Toggle + V3 Warm Dark Toggle) -->
+  <header class="v3-hairline-b" style="background-color: var(--v3-bg-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="../../../assets/shared/logos/quic-logo.svg" alt="options.vision" class="w-8 h-8" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="v3-display font-bold text-xl v3-ink">options.vision</span>
+              <span class="v3-badge-sage">Read-Only Sync ● $0.000000 Drift</span>
+            </div>
+            <p class="text-xs v3-ink-muted">0 CSV uploads · Append-only <span class="v3-mono">quic-ledger</span> double-entry journal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Controls: Custodian Context, Accounting Lens, Warm Light / Warm Dark Companion -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <label class="sr-only" for="custodian-select">Custodian Account Filter</label>
+        <select id="custodian-select" onchange="updateAccountContext(this.value)" class="px-3.5 py-2 rounded-full text-xs font-semibold v3-well v3-ink cursor-pointer">
+          <option value="all">All Custodians (2 Read-Only Feeds)</option>
+          <option value="schwab">Charles Schwab ••••6070 (Margin / Level 3)</option>
+          <option value="robinhood">Robinhood ••••4182 (Wheel / Individual)</option>
+        </select>
+
+        <div class="v3-segmented" role="group" aria-label="Accounting Basis">
+          <button type="button" id="app-lens-cash" onclick="setAppLens('cashflow')" class="v3-segment-btn is-active text-xs">Cashflow</button>
+          <button type="button" id="app-lens-tax" onclick="setAppLens('taxable')" class="v3-segment-btn text-xs">Taxable P&amp;L</button>
+        </div>
+
+        <button type="button" id="theme-toggle-btn" onclick="toggleWarmTheme()" class="px-3.5 py-2 rounded-full text-xs font-semibold v3-well v3-ink hover:opacity-90 transition cursor-pointer flex items-center gap-1.5" title="Toggle V3 Warm Light / V3 Warm Dark analytical surface">
+          <span id="theme-dot" style="width:8px;height:8px;border-radius:9999px;background:#141210;display:inline-block;"></span>
+          <span id="theme-label">Warm Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary 5-Workflow Navigation Tabs (Mapped 1:1 from options_tracker Audit) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex items-center gap-2 overflow-x-auto">
+      <button type="button" onclick="switchView('dashboard')" id="tab-dashboard" class="v3-segment-btn is-active">1 · Portfolio &amp; Cashflow</button>
+      <button type="button" onclick="switchView('positions')" id="tab-positions" class="v3-segment-btn">2 · Positions &amp; Wheel</button>
+      <button type="button" onclick="switchView('rolls')" id="tab-rolls" class="v3-segment-btn">3 · Roll-Chain Lineage</button>
+      <button type="button" onclick="switchView('tickers')" id="tab-tickers" class="v3-segment-btn">4 · Ticker &amp; Expirations</button>
+      <button type="button" onclick="switchView('sync')" id="tab-sync" class="v3-segment-btn">5 · Read-Only Sync &amp; Ledger</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Persistent 4-KPI Summary Strip (Strictly Capped at 4 Metrics Max — Replaces 5+8 Card Clutter) -->
+    <section aria-label="Portfolio Executive KPIs">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span id="context-caption" class="v3-mono text-xs v3-ink-muted uppercase tracking-wider">Consolidated Read-Only Snapshot · Cashflow Basis</span>
+        <div class="v3-segmented" role="group" aria-label="KPI Horizon">
+          <button type="button" onclick="setHorizon('mtd')" id="hz-mtd" class="v3-segment-btn is-active" style="padding:0.25rem 0.75rem;font-size:11px;">This Month</button>
+          <button type="button" onclick="setHorizon('ytd')" id="hz-ytd" class="v3-segment-btn" style="padding:0.25rem 0.75rem;font-size:11px;">YTD</button>
+          <button type="button" onclick="setHorizon('all')" id="hz-all" class="v3-segment-btn" style="padding:0.25rem 0.75rem;font-size:11px;">All-Time</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+        <div class="v3-card-compact p-5">
+          <div class="v3-mono text-xs v3-ink-muted uppercase">Net Portfolio Liquidity</div>
+          <div id="kpi-nav" class="mt-1.5 v3-mono text-2xl font-semibold v3-ink">$84,620.40</div>
+          <div class="mt-1 text-xs v3-pos v3-mono">+$612.80 (+0.73%) Today</div>
+        </div>
+        <div class="v3-card-compact p-5">
+          <div id="kpi-pnl-label" class="v3-mono text-xs v3-ink-muted uppercase">Period Premium Cashflow</div>
+          <div id="kpi-pnl" class="mt-1.5 v3-mono text-2xl font-semibold v3-pos">+$2,485.00</div>
+          <div id="kpi-pnl-sub" class="mt-1 text-xs v3-ink-muted">14 STO/BTC fills + $68.40 DIV</div>
+        </div>
+        <div class="v3-card-compact p-5">
+          <div class="v3-mono text-xs v3-ink-muted uppercase">Closed Campaign Win Rate</div>
+          <div id="kpi-winrate" class="mt-1.5 v3-mono text-2xl font-semibold v3-ink">88.0% (22W / 3L)</div>
+          <div class="mt-1 text-xs v3-ink-muted">Avg harvest at 53.4% max credit</div>
+        </div>
+        <div class="v3-card-compact p-5">
+          <div class="v3-mono text-xs v3-ink-muted uppercase">Settled Cash &amp; Net ACH</div>
+          <div id="kpi-cash" class="mt-1.5 v3-mono text-2xl font-semibold v3-ink">$29,410.15</div>
+          <div class="mt-1 text-xs v3-pos v3-mono">Net ACH: +$15,000.00 YTD</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 1: EXECUTIVE PORTFOLIO & CASHFLOW DASHBOARD (dashboard#index + trades/_calendar + day_detail)
+         =================================================================== -->
+    <section id="view-dashboard" class="space-y-8">
+      <!-- 3-Up Charts Strip (Strictly 3 Cards) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Chart 1: YTD Cumulative Curve -->
+        <div class="v3-card p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <div class="v3-mono text-xs v3-ink-muted uppercase">YTD Cumulative Trajectory</div>
+              <div class="v3-display text-lg font-semibold v3-ink">+$18,940.50 Net Harvest</div>
+            </div>
+            <span class="v3-badge-sage">+28.8% YTD</span>
+          </div>
+          <svg viewBox="0 0 320 110" class="w-full h-28" role="img" aria-label="YTD Cumulative P&L Line Chart">
+            <line x1="0" y1="95" x2="320" y2="95" stroke="currentColor" stroke-opacity="0.12" />
+            <line x1="0" y1="55" x2="320" y2="55" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+            <path d="M 8 90 L 52 82 L 96 74 L 140 78 L 184 56 L 228 41 L 272 26 L 312 14" fill="none" stroke="#065F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="312" cy="14" r="4" fill="#065F46" />
+          </svg>
+          <div class="mt-2 flex justify-between text-[11px] v3-mono v3-ink-muted">
+            <span>Jan</span><span>Apr</span><span>Aug</span><span>Dec 2026</span>
+          </div>
+        </div>
+
+        <!-- Chart 2: Win/Loss Campaign Discipline -->
+        <div class="v3-card p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <div class="v3-mono text-xs v3-ink-muted uppercase">Closed Strategy Outcomes</div>
+              <div class="v3-display text-lg font-semibold v3-ink">25 Completed Campaigns</div>
+            </div>
+            <span class="v3-mono text-xs v3-pos font-semibold">PF 3.42x</span>
+          </div>
+          <div class="space-y-3 tabular-nums text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span class="v3-ink font-medium">Winning Harvests (22)</span><span class="v3-mono v3-pos font-semibold">+$21,420.50</span></div>
+              <div class="w-full h-2.5 rounded-full v3-well overflow-hidden"><div class="h-full bg-emerald-700 rounded-full" style="width:88%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="v3-ink font-medium">Defined-Risk Stops (3)</span><span class="v3-mono v3-neg font-semibold">-$2,480.00</span></div>
+              <div class="w-full h-2.5 rounded-full v3-well overflow-hidden"><div class="h-full bg-rose-800 rounded-full" style="width:12%;"></div></div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 v3-hairline-t text-xs v3-ink-muted">
+            Zero undefined naked short call exposure across linked accounts.
+          </div>
+        </div>
+
+        <!-- Chart 3: Top Symbol Attribution (Chunked at 4 Symbols) -->
+        <div class="v3-card p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <div class="v3-mono text-xs v3-ink-muted uppercase">Top Underlying P&amp;L + Div</div>
+              <div class="v3-display text-lg font-semibold v3-ink">December Attribution</div>
+            </div>
+            <button type="button" onclick="switchView('tickers')" class="text-xs font-semibold v3-pos hover:underline cursor-pointer">Drilldown →</button>
+          </div>
+          <div class="space-y-2.5 tabular-nums text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-xl v3-well">
+              <span class="font-semibold v3-ink">NVDA <span class="v3-ink-muted font-normal">· Wheel + CSP</span></span>
+              <span class="v3-mono font-semibold v3-pos">+$1,140.00</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl v3-well">
+              <span class="font-semibold v3-ink">SPY <span class="v3-ink-muted font-normal">· § 1256 / Verticals</span></span>
+              <span class="v3-mono font-semibold v3-pos">+$685.00</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl v3-well">
+              <span class="font-semibold v3-ink">MSFT <span class="v3-ink-muted font-normal">· Put Spread + DIV</span></span>
+              <span class="v3-mono font-semibold v3-pos">+$410.00</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl v3-well">
+              <span class="font-semibold v3-ink">AAPL <span class="v3-ink-muted font-normal">· Covered Call</span></span>
+              <span class="v3-mono font-semibold v3-pos">+$250.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Trading Calendar + Inline Day Detail Inspector (upgrades trades/_calendar + trades#day_detail) -->
+      <div class="v3-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 v3-hairline-b">
+          <div>
+            <div class="v3-eyebrow">Monthly Session Calendar &amp; Day Inspector</div>
+            <h2 class="v3-display text-2xl font-semibold v3-ink mt-0.5">December 2026 Activity Ledger</h2>
+          </div>
+          <span class="text-xs v3-ink-muted">Click any highlighted trading day to inspect categorized <span class="v3-mono">STO / BTC / OASGN / ACH</span> postings</span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Compact Active Sessions Grid -->
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
+            <button type="button" onclick="selectDay('2026-12-04')" id="day-2026-12-04" class="p-3.5 rounded-2xl v3-well text-left hover:opacity-90 transition cursor-pointer">
+              <div class="v3-mono text-xs v3-ink-muted">Fri · Dec 04</div>
+              <div class="mt-1 v3-mono text-base font-semibold v3-pos">+$640.00</div>
+              <div class="mt-0.5 text-[11px] v3-ink-muted">2 STO · 1 OEXP</div>
+            </button>
+            <button type="button" onclick="selectDay('2026-12-09')" id="day-2026-12-09" class="p-3.5 rounded-2xl v3-well text-left hover:opacity-90 transition cursor-pointer">
+              <div class="v3-mono text-xs v3-ink-muted">Wed · Dec 09</div>
+              <div class="mt-1 v3-mono text-base font-semibold v3-pos">+$425.00</div>
+              <div class="mt-0.5 text-[11px] v3-ink-muted">1 Roll (BTC+STO)</div>
+            </button>
+            <button type="button" onclick="selectDay('2026-12-12')" id="day-2026-12-12" class="p-3.5 rounded-2xl v3-well text-left hover:opacity-90 transition cursor-pointer">
+              <div class="v3-mono text-xs v3-ink-muted">Sat · Dec 12</div>
+              <div class="mt-1 v3-mono text-base font-semibold v3-warn">OASGN · 100sh</div>
+              <div class="mt-0.5 text-[11px] v3-ink-muted">NVDA $130P Fold</div>
+            </button>
+            <button type="button" onclick="selectDay('2026-12-17')" id="day-2026-12-17" class="p-3.5 rounded-2xl v3-well text-left ring-2 ring-emerald-700 transition cursor-pointer">
+              <div class="v3-mono text-xs v3-pos font-semibold">Thu · Dec 17 ●</div>
+              <div class="mt-1 v3-mono text-base font-semibold v3-pos">+$398.00</div>
+              <div class="mt-0.5 text-[11px] v3-ink-muted">SPY Harvest + CC</div>
+            </button>
+          </div>
+
+          <!-- Selected Day Detail Card (trades#day_detail upgrade) -->
+          <div class="lg:col-span-5 p-5 rounded-2xl v3-well space-y-3 tabular-nums">
+            <div class="flex items-center justify-between pb-2 v3-hairline-b">
+              <span id="day-detail-title" class="font-semibold text-sm v3-ink">Session Breakdown · 2026-12-17</span>
+              <span id="day-detail-net" class="v3-badge-sage">Net: +$398.00</span>
+            </div>
+            <div id="day-detail-list" class="space-y-2 text-xs">
+              <div class="flex justify-between items-center">
+                <span><strong class="v3-mono">BTC/STC</strong> · SPY 595/600 Bear Call (54% harvest)</span>
+                <span class="v3-mono font-semibold v3-pos">+$178.00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span><strong class="v3-mono">STO</strong> · NVDA Jan 16 $138 Covered Call</span>
+                <span class="v3-mono font-semibold v3-pos">+$220.00</span>
+              </div>
+              <div class="flex justify-between items-center v3-ink-muted">
+                <span><strong class="v3-mono">ACH</strong> · Settled Transfers</span>
+                <span class="v3-mono">$0.00</span>
+              </div>
+            </div>
+            <div class="pt-2 flex justify-end">
+              <button type="button" onclick="openAuditDrawer('EV-9041')" class="text-xs font-semibold v3-pos hover:underline cursor-pointer">
+                Inspect Day SHA-256 Ledger Receipt →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: OPEN POSITIONS, WHEEL COLLATERAL & CONCENTRATION (hidden by default)
+         =================================================================== -->
+    <section id="view-positions" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="v3-eyebrow">Live TaxLot &amp; Collateral State</div>
+          <h2 class="v3-display text-2xl font-semibold v3-ink">Open Option Legs, Wheel Collateral &amp; Concentration</h2>
+        </div>
+        <div class="v3-segmented" role="tablist" aria-label="Position Sub-Views">
+          <button type="button" id="pos-sub-options" onclick="switchPosSub('options')" class="v3-segment-btn is-active">Open Option Legs (4)</button>
+          <button type="button" id="pos-sub-wheel" onclick="switchPosSub('wheel')" class="v3-segment-btn">Wheel Locked Shares (3)</button>
+          <button type="button" id="pos-sub-overlaps" onclick="switchPosSub('overlaps')" class="v3-segment-btn">Concentration Overlaps (1)</button>
+        </div>
+      </div>
+
+      <!-- Sub-View 2A: Open Option Legs Table -->
+      <div id="pos-panel-options" class="v3-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="v3-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Custodian</th>
+                <th>DTE</th>
+                <th class="text-right">Qty</th>
+                <th class="text-right">Greeks (Δ / Θ)</th>
+                <th class="text-right">Net Credit</th>
+                <th class="text-right">Mark</th>
+                <th class="text-right">Breakeven</th>
+                <th class="text-right">Open P&amp;L</th>
+                <th class="text-right">Ledger Proof</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="v3-ink">NVDA</strong> <span class="v3-mono text-xs">Jan 16 '27 $138C</span></td>
+                <td class="text-xs v3-ink-muted">Schwab ••••6070</td>
+                <td><span class="v3-mono text-xs">30d</span></td>
+                <td class="text-right v3-mono">-1</td>
+                <td class="text-right v3-mono text-xs">-0.27 / +$6.40</td>
+                <td class="text-right v3-mono">$2.20</td>
+                <td class="text-right v3-mono">$1.45</td>
+                <td class="text-right v3-mono">$123.60</td>
+                <td class="text-right v3-mono font-semibold v3-pos">+$75.00 (+34.1%)</td>
+                <td class="text-right"><button type="button" onclick="openAuditDrawer('EV-9041')" class="text-xs font-semibold v3-pos underline cursor-pointer">Receipt</button></td>
+              </tr>
+              <tr>
+                <td><strong class="v3-ink">NVDA</strong> <span class="v3-mono text-xs">Dec 24 '26 $126P</span></td>
+                <td class="text-xs v3-ink-muted">Robinhood ••••4182</td>
+                <td><span class="v3-badge-guard">7d Watch</span></td>
+                <td class="text-right v3-mono">-1</td>
+                <td class="text-right v3-mono text-xs">+0.22 / +$8.10</td>
+                <td class="text-right v3-mono">$1.95</td>
+                <td class="text-right v3-mono">$0.88</td>
+                <td class="text-right v3-mono">$124.05</td>
+                <td class="text-right v3-mono font-semibold v3-pos">+$107.00 (+54.9%)</td>
+                <td class="text-right"><button type="button" onclick="openAuditDrawer('EV-9038')" class="text-xs font-semibold v3-pos underline cursor-pointer">Receipt</button></td>
+              </tr>
+              <tr>
+                <td><strong class="v3-ink">SPY</strong> <span class="v3-mono text-xs">Jan 08 '27 605/610 Bear Call</span></td>
+                <td class="text-xs v3-ink-muted">Schwab ••••6070</td>
+                <td><span class="v3-mono text-xs">22d</span></td>
+                <td class="text-right v3-mono">-2</td>
+                <td class="text-right v3-mono text-xs">-0.16 / +$4.85</td>
+                <td class="text-right v3-mono">$1.32</td>
+                <td class="text-right v3-mono">$0.94</td>
+                <td class="text-right v3-mono">$606.32</td>
+                <td class="text-right v3-mono font-semibold v3-pos">+$76.00 (+28.8%)</td>
+                <td class="text-right"><button type="button" onclick="openAuditDrawer('EV-9034')" class="text-xs font-semibold v3-pos underline cursor-pointer">Receipt</button></td>
+              </tr>
+              <tr>
+                <td><strong class="v3-ink">AAPL</strong> <span class="v3-mono text-xs">Jan 16 '27 $245C</span></td>
+                <td class="text-xs v3-ink-muted">Robinhood ••••4182</td>
+                <td><span class="v3-mono text-xs">30d</span></td>
+                <td class="text-right v3-mono">-1</td>
+                <td class="text-right v3-mono text-xs">-0.24 / +$3.20</td>
+                <td class="text-right v3-mono">$2.50</td>
+                <td class="text-right v3-mono">$2.65</td>
+                <td class="text-right v3-mono">$231.40</td>
+                <td class="text-right v3-mono font-semibold v3-neg">-$15.00 (-6.0%)</td>
+                <td class="text-right"><button type="button" onclick="openAuditDrawer('EV-9029')" class="text-xs font-semibold v3-pos underline cursor-pointer">Receipt</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-View 2B: Wheel & Covered Call Equity Collateral (PositionService#locked_shares_for) -->
+      <div id="pos-panel-wheel" class="hidden v3-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="v3-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Underlying</th>
+                <th>Custodian</th>
+                <th class="text-right">Open FIFO Shares</th>
+                <th class="text-right">Covered Call Locked</th>
+                <th class="text-right">Uncovered Capacity</th>
+                <th class="text-right">Pub 550 Lot Basis</th>
+                <th class="text-right">Market Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">NVDA</td>
+                <td class="text-xs v3-ink-muted">Schwab ••••6070</td>
+                <td class="text-right v3-mono">100 shs</td>
+                <td class="text-right v3-mono v3-pos font-semibold">100 Locked (1x $138C)</td>
+                <td class="text-right v3-mono">0 shs</td>
+                <td class="text-right v3-mono">$12,660.00 ($126.60/sh)</td>
+                <td class="text-right v3-mono font-semibold">$13,420.00</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">AAPL</td>
+                <td class="text-xs v3-ink-muted">Robinhood ••••4182</td>
+                <td class="text-right v3-mono">100 shs</td>
+                <td class="text-right v3-mono v3-pos font-semibold">100 Locked (1x $245C)</td>
+                <td class="text-right v3-mono">0 shs</td>
+                <td class="text-right v3-mono">$23,390.00 ($233.90/sh)</td>
+                <td class="text-right v3-mono font-semibold">$24,180.00</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">MSFT</td>
+                <td class="text-xs v3-ink-muted">Schwab ••••6070</td>
+                <td class="text-right v3-mono">100 shs</td>
+                <td class="text-right v3-mono v3-ink-muted">0 Locked</td>
+                <td class="text-right v3-mono v3-warn font-semibold">100 Eligible for 1 CC</td>
+                <td class="text-right v3-mono">$41,850.00 ($418.50/sh)</td>
+                <td class="text-right v3-mono font-semibold">$43,110.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-View 2C: Multi-Account Concentration Risk (portfolio#overlaps) -->
+      <div id="pos-panel-overlaps" class="hidden v3-card p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 v3-hairline-b">
+          <div>
+            <span class="v3-mono text-xs font-semibold v3-warn uppercase">CROSS-CUSTODIAN OVERLAP DETECTED · NVDA</span>
+            <h3 class="v3-display text-xl font-semibold v3-ink mt-1">2 Concurrent Bullish NVDA Strategies Across 2 Brokerages</h3>
+          </div>
+          <span class="v3-mono text-xs v3-warn font-semibold">Combined Notional: $26,020.00 (30.7% NAV)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs tabular-nums">
+          <div class="p-4 rounded-2xl v3-well">
+            <div class="font-semibold v3-ink">Charles Schwab ••••6070 — Wheel Covered Call (#RC-204)</div>
+            <div class="mt-1 v3-ink-muted">100 NVDA shares + Short Jan 16 $138C · Net Delta: <strong class="v3-mono v3-ink">+73.0 Δ</strong></div>
+          </div>
+          <div class="p-4 rounded-2xl v3-well">
+            <div class="font-semibold v3-ink">Robinhood ••••4182 — Cash-Secured Put (#RC-211)</div>
+            <div class="mt-1 v3-ink-muted">Short 1x Dec 24 $126P ($12,600 cash collateral) · Net Delta: <strong class="v3-mono v3-ink">+22.0 Δ</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: MULTI-LEG ROLL-CHAIN LINEAGE (strategies#index/show + RollChainService)
+         =================================================================== -->
+    <section id="view-rolls" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="v3-eyebrow">Deterministic Order-Graph Attribution</div>
+          <h2 class="v3-display text-2xl font-semibold v3-ink">Multi-Leg Roll-Chain Lineage (Zero Manual Merge Hacks)</h2>
+        </div>
+        <div class="v3-segmented" role="tablist" aria-label="Select Roll Campaign">
+          <button type="button" id="rc-btn-204" onclick="selectRollChain('204')" class="v3-segment-btn is-active">#RC-204 · NVDA Wheel</button>
+          <button type="button" id="rc-btn-209" onclick="selectRollChain('209')" class="v3-segment-btn">#RC-209 · SPY Vertical</button>
+          <button type="button" id="rc-btn-214" onclick="selectRollChain('214')" class="v3-segment-btn">#RC-214 · MSFT Put Roll</button>
+        </div>
+      </div>
+
+      <div class="v3-card p-6 sm:p-8 space-y-6 tabular-nums">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 v3-hairline-b">
+          <div>
+            <span id="rc-meta" class="v3-mono text-xs font-semibold v3-pos uppercase">INTENT: INCOME · SCHWAB ••••6070 · ACTIVE</span>
+            <h3 id="rc-title" class="v3-display text-2xl font-semibold v3-ink mt-1">NVDA 4-Node Cash-Secured Put → Assigned Covered Call</h3>
+          </div>
+          <div class="text-right">
+            <div class="v3-mono text-xs v3-ink-muted">Cumulative Net Credits</div>
+            <div id="rc-credit" class="v3-mono text-xl font-bold v3-pos">+$980.00 ($9.80/sh)</div>
+          </div>
+        </div>
+
+        <div id="rc-nodes" class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+          <!-- Populated dynamically & initialized below -->
+          <div class="p-4 rounded-2xl v3-well space-y-1.5">
+            <div class="v3-mono text-[11px] v3-ink-muted">NODE 01 · OCT 19</div>
+            <div class="font-semibold v3-ink text-sm">STO 1x NVDA $132P</div>
+            <div class="v3-mono v3-pos font-semibold">+$260.00 Credit</div>
+            <div class="v3-ink-muted">Initial CSP entry</div>
+          </div>
+          <div class="p-4 rounded-2xl v3-well space-y-1.5">
+            <div class="v3-mono text-[11px] v3-ink-muted">NODE 02 · NOV 14</div>
+            <div class="font-semibold v3-ink text-sm">Roll → Dec 12 $130P</div>
+            <div class="v3-mono v3-pos font-semibold">+$160.00 Net Roll</div>
+            <div class="v3-ink-muted">BTC -$180 / STO +$340</div>
+          </div>
+          <div class="p-4 rounded-2xl v3-well space-y-1.5">
+            <div class="v3-mono text-[11px] v3-warn font-semibold">NODE 03 · DEC 12</div>
+            <div class="font-semibold v3-ink text-sm">OASGN 100 shs @ $130</div>
+            <div class="v3-mono v3-ink font-semibold">Lot Basis: $126.60/sh</div>
+            <div class="v3-ink-muted">IRS Pub 550 basis fold</div>
+          </div>
+          <div class="p-4 rounded-2xl v3-well space-y-1.5 ring-1 ring-emerald-700/50">
+            <div class="v3-mono text-[11px] v3-pos font-semibold">NODE 04 · DEC 17 ●</div>
+            <div class="font-semibold v3-ink text-sm">STO Jan 16 $138C</div>
+            <div class="v3-mono v3-pos font-semibold">+$220.00 Credit</div>
+            <div class="v3-ink-muted">True campaign BE: $123.60</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: TICKER & EXPIRATION DRILLDOWN (symbols#show + DTE Ladder)
+         =================================================================== -->
+    <section id="view-tickers" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="v3-eyebrow">Symbol Performance &amp; Automated DTE Sweep</div>
+          <h2 class="v3-display text-2xl font-semibold v3-ink">Ticker Drilldown &amp; Expiration Ladder</h2>
+        </div>
+        <div class="v3-segmented" role="tablist" aria-label="Select Ticker">
+          <button type="button" id="sym-NVDA" onclick="selectTicker('NVDA')" class="v3-segment-btn is-active">NVDA</button>
+          <button type="button" id="sym-SPY" onclick="selectTicker('SPY')" class="v3-segment-btn">SPY (§ 1256)</button>
+          <button type="button" id="sym-MSFT" onclick="selectTicker('MSFT')" class="v3-segment-btn">MSFT</button>
+          <button type="button" id="sym-AAPL" onclick="selectTicker('AAPL')" class="v3-segment-btn">AAPL</button>
+        </div>
+      </div>
+
+      <!-- 4-KPI Ticker Strip (Strictly 4 Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+        <div class="v3-card-compact p-5">
+          <div class="v3-mono text-xs v3-ink-muted uppercase">Open Shares &amp; Collateral</div>
+          <div id="tk-shares" class="mt-1 v3-mono text-2xl font-semibold v3-ink">100 shs (100 Locked)</div>
+          <div id="tk-quote" class="mt-1 text-xs v3-ink-muted">Spot Mark: $134.20</div>
+        </div>
+        <div class="v3-card-compact p-5">
+          <div class="v3-mono text-xs v3-ink-muted uppercase">Wheel-Adjusted Basis</div>
+          <div id="tk-basis" class="mt-1 v3-mono text-2xl font-semibold v3-ink">$123.60 / sh</div>
+          <div class="mt-1 text-xs v3-pos">Pub 550 lot: $126.60/sh</div>
+        </div>
+        <div class="v3-card-compact p-5">
+          <div class="v3-mono text-xs v3-ink-muted uppercase">YTD Option Premiums</div>
+          <div id="tk-prem" class="mt-1 v3-mono text-2xl font-semibold v3-pos">+$4,820.00</div>
+          <div class="mt-1 text-xs v3-ink-muted">19 balanced ledger fills</div>
+        </div>
+        <div class="v3-card-compact p-5">
+          <div class="v3-mono text-xs v3-ink-muted uppercase">IRS § 1091 Wash Window</div>
+          <div id="tk-wash" class="mt-1 v3-mono text-xl font-semibold v3-pos">Clear · 0 Disallowed</div>
+          <div class="mt-1 text-xs v3-ink-muted">30d cross-account check ✓</div>
+        </div>
+      </div>
+
+      <!-- 4-Bucket Automated Expiration Ladder (Zero Manual "Expire All" Button) -->
+      <div class="v3-card p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 v3-hairline-b">
+          <h3 class="v3-display text-lg font-semibold v3-ink">Automated DTE Expiration Horizon</h3>
+          <span class="v3-mono text-xs v3-ink-muted">Expirations reconcile automatically via OCC / brokerage settlement events</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums text-xs">
+          <div class="p-4 rounded-2xl v3-well">
+            <div class="v3-mono font-semibold v3-warn">0–7 DTE · GAMMA WATCH</div>
+            <div class="mt-2 v3-mono text-lg font-bold v3-ink">1 Contract</div>
+            <div class="mt-1 v3-ink-muted">NVDA Dec 24 $126P (+54.9%)</div>
+          </div>
+          <div class="p-4 rounded-2xl v3-well">
+            <div class="v3-mono font-semibold v3-pos">8–21 DTE · HARVEST ZONE</div>
+            <div class="mt-2 v3-mono text-lg font-bold v3-ink">0 Contracts</div>
+            <div class="mt-1 v3-ink-muted">SPY spread harvested Dec 17</div>
+          </div>
+          <div class="p-4 rounded-2xl v3-well">
+            <div class="v3-mono font-semibold v3-ink">22–45 DTE · CORE THETA</div>
+            <div class="mt-2 v3-mono text-lg font-bold v3-ink">4 Contracts</div>
+            <div class="mt-1 v3-ink-muted">NVDA $138C · SPY 605/610 · AAPL $245C</div>
+          </div>
+          <div class="p-4 rounded-2xl v3-well">
+            <div class="v3-mono font-semibold v3-ink-muted">46+ DTE · DIAGONALS</div>
+            <div class="mt-2 v3-mono text-lg font-bold v3-ink">0 Contracts</div>
+            <div class="mt-1 v3-ink-muted">No long-dated legs open</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: READ-ONLY BROKERAGE FEED & IMMUTABLE LEDGER (Replaces CSV Import + Mutable Hacks)
+         =================================================================== -->
+    <section id="view-sync" class="hidden space-y-6">
+      <div class="v3-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 v3-hairline-b">
+          <div class="max-w-2xl">
+            <div class="v3-eyebrow mb-1">100% Automated Brokerage Ingestion</div>
+            <h2 class="v3-display text-2xl font-semibold v3-ink">Read-Only Brokerage Feed &amp; Sync Health</h2>
+            <p class="mt-1.5 text-sm v3-ink-secondary">
+              Every fill, roll, dividend, and OCC settlement arrives directly from authenticated read-only brokerage feeds and hashes into <span class="v3-mono text-xs">raw_brokerage_events</span>.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button type="button" onclick="triggerReadOnlyPing()" id="sync-cta-btn" class="v3-btn-primary">
+              <span>Connect Read-Only Brokerage Feed</span>
+            </button>
+            <p class="mt-2 text-[11px] v3-ink-muted">
+              Read-only trade events · We can never place orders or move funds
+            </p>
+          </div>
+        </div>
+
+        <!-- 2 Linked Custodian Feed Health Cards -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 tabular-nums text-xs">
+          <div class="p-5 rounded-2xl v3-well space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm v3-ink">Charles Schwab · Account ••••6070</span>
+              <span class="v3-badge-sage">OAuth 2.0 Read-Only ● Healthy</span>
+            </div>
+            <div class="v3-ink-muted">Last event cursor: <span id="schwab-sync-ts" class="v3-mono">2026-12-17 19:58:12 UTC</span> · 1,428 SHA-256 events</div>
+            <div class="v3-mono v3-pos">Statement &amp; Position Parity: $0.000000 variance ✓</div>
+          </div>
+
+          <div class="p-5 rounded-2xl v3-well space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm v3-ink">Robinhood · Account ••••4182</span>
+              <span class="v3-badge-sage">Device-Approved Read-Only ● Healthy</span>
+            </div>
+            <div class="v3-ink-muted">Last event cursor: <span id="rh-sync-ts" class="v3-mono">2026-12-17 19:57:44 UTC</span> · 612 SHA-256 events</div>
+            <div class="v3-mono v3-pos">Statement &amp; Position Parity: $0.000000 variance ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Immutable Double-Entry Trade Journal (Zero Inline Edit/Delete Buttons) -->
+      <div class="v3-card overflow-hidden">
+        <div class="p-5 v3-hairline-b flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="v3-display text-lg font-semibold v3-ink">Immutable Double-Entry Event Journal</h3>
+            <p class="text-xs v3-ink-muted">Append-only <span class="v3-mono">quic-ledger</span> postings · Click any row to inspect balanced debits, credits &amp; FIFO TaxLot IDs</p>
+          </div>
+          <span class="v3-mono text-xs v3-pos font-semibold">ImmutableRecord Enforced</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="v3-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Custodian</th>
+                <th>Code</th>
+                <th>Instrument</th>
+                <th>RollChain</th>
+                <th class="text-right">Net Amount</th>
+                <th class="text-right">Audit Trail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="openAuditDrawer('EV-9041')" class="cursor-pointer">
+                <td class="v3-mono text-xs">2026-12-17 15:41</td>
+                <td class="text-xs v3-ink-muted">Schwab ••••6070</td>
+                <td><span class="v3-badge-sage">STO</span></td>
+                <td class="font-medium">NVDA Jan 16 '27 $138.00 Call</td>
+                <td class="v3-mono text-xs">#RC-204</td>
+                <td class="text-right v3-mono font-semibold v3-pos">+$219.340000</td>
+                <td class="text-right"><button type="button" class="text-xs font-semibold v3-pos underline">SHA-256 Receipt →</button></td>
+              </tr>
+              <tr onclick="openAuditDrawer('EV-9040')" class="cursor-pointer">
+                <td class="v3-mono text-xs">2026-12-17 14:12</td>
+                <td class="text-xs v3-ink-muted">Schwab ••••6070</td>
+                <td><span class="v3-badge-sage">BTC/STC</span></td>
+                <td class="font-medium">SPY Dec 31 '26 595/600 Bear Call</td>
+                <td class="v3-mono text-xs">#RC-209</td>
+                <td class="text-right v3-mono font-semibold v3-pos">+$178.000000</td>
+                <td class="text-right"><button type="button" class="text-xs font-semibold v3-pos underline">SHA-256 Receipt →</button></td>
+              </tr>
+              <tr onclick="openAuditDrawer('EV-9038')" class="cursor-pointer">
+                <td class="v3-mono text-xs">2026-12-12 05:10</td>
+                <td class="text-xs v3-ink-muted">Schwab ••••6070</td>
+                <td><span class="v3-mono text-xs font-semibold v3-warn">OASGN</span></td>
+                <td class="font-medium">NVDA 100 shs Put Assignment @ $130.00</td>
+                <td class="v3-mono text-xs">#RC-204</td>
+                <td class="text-right v3-mono font-semibold">-$12,660.000000</td>
+                <td class="text-right"><button type="button" class="text-xs font-semibold v3-pos underline">SHA-256 Receipt →</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Immutable quic-ledger Double-Entry Audit Drawer -->
+  <div id="audit-drawer-backdrop" onclick="closeAuditDrawer()" class="fixed inset-0 bg-stone-950/50 backdrop-blur-xs z-50 hidden"></div>
+  <aside id="audit-drawer" aria-label="Immutable Ledger Receipt" class="fixed top-0 right-0 h-full w-full max-w-lg z-50 p-6 sm:p-8 overflow-y-auto hidden v3-hairline-b" style="background-color: var(--v3-bg-surface); border-left: 1px solid var(--v3-border-strong); box-shadow: var(--v3-shadow-float);">
+    <div class="flex items-center justify-between pb-4 v3-hairline-b">
+      <div>
+        <div class="v3-mono text-xs v3-pos font-semibold">IMMUTABLE QUIC-LEDGER RECEIPT</div>
+        <h3 id="drawer-title" class="v3-display text-xl font-semibold v3-ink mt-0.5">Event #EV-9041 · NVDA $138C STO</h3>
+      </div>
+      <button type="button" onclick="closeAuditDrawer()" class="px-3 py-1.5 rounded-full v3-well text-xs font-semibold v3-ink cursor-pointer">Close ✕</button>
+    </div>
+
+    <div class="mt-5 space-y-5 text-xs tabular-nums">
+      <div class="p-4 rounded-2xl v3-well space-y-1.5">
+        <div class="v3-mono text-[11px] v3-ink-muted uppercase">Upstream RawBrokerageEvent Digest</div>
+        <div id="drawer-hash" class="v3-mono text-xs break-all v3-ink">sha256:7d94a8c1b4f0220e91a5d4b18e30f99c4c81e12d77b6a04f</div>
+        <div class="v3-ink-muted">Ingested via Read-Only Schwab Stream · Rows cannot be edited or deleted.</div>
+      </div>
+
+      <div>
+        <div class="v3-mono text-[11px] v3-ink-muted uppercase mb-2">Balanced Double-Entry Postings (decimal 15,6)</div>
+        <div class="rounded-2xl overflow-hidden" style="border: 1px solid var(--v3-border-hairline);">
+          <table class="v3-table">
+            <thead>
+              <tr><th>Account</th><th class="text-right">Debit</th><th class="text-right">Credit</th></tr>
+            </thead>
+            <tbody id="drawer-postings">
+              <tr>
+                <td>Assets:Schwab_6070:Settled_Cash</td>
+                <td class="text-right v3-mono v3-pos font-semibold">$219.340000</td>
+                <td class="text-right v3-mono v3-ink-muted">$0.000000</td>
+              </tr>
+              <tr>
+                <td>Expenses:Fees:OCC_And_Commission</td>
+                <td class="text-right v3-mono">$0.660000</td>
+                <td class="text-right v3-mono v3-ink-muted">$0.000000</td>
+              </tr>
+              <tr>
+                <td>Liabilities:Short_Options:NVDA_270116C138</td>
+                <td class="text-right v3-mono v3-ink-muted">$0.000000</td>
+                <td class="text-right v3-mono font-semibold">$220.000000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-2 flex justify-between v3-mono text-xs v3-pos font-semibold">
+          <span>Invariant Check: SUM(debits) == SUM(credits)</span>
+          <span>$220.000000 == $220.000000 ✓</span>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl v3-well space-y-1">
+        <div class="v3-mono text-[11px] v3-ink-muted uppercase">FIFO TaxLot &amp; Collateral Linkage</div>
+        <div id="drawer-lot" class="v3-ink font-medium">Lot #TL-8821 (Open Short Call) · Locks 100 shs of Equity Lot #TL-8790 (NVDA @ $126.60 Pub 550 basis)</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="v3-hairline-t py-8 px-4 text-xs v3-ink-muted" style="background-color: var(--v3-bg-surface);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="../../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
+        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="v3-pos font-bold underline">Quic Systems LLC</a>. Mapped 1:1 from <a href="../../../docs/OPTIONS_TRACKER_AUDIT.md" class="underline">OPTIONS_TRACKER_AUDIT.md</a>.</span>
+      </div>
+      <div class="flex items-center gap-4 v3-mono">
+        <a href="./index.html" class="hover:underline">← Storefront</a>
+        <a href="../../quic-ledger/v3-warm/index.html" class="v3-pos font-semibold hover:underline">Next: quic-ledger →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentView = 'dashboard';
+    let currentLens = 'cashflow';
+    let currentAccount = 'all';
+    let currentHorizon = 'mtd';
+
+    const views = ['dashboard', 'positions', 'rolls', 'tickers', 'sync'];
+
+    function switchView(view) {
+      if (!views.includes(view)) return;
+      currentView = view;
+      views.forEach(function (v) {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        document.getElementById('tab-' + v).classList.toggle('is-active', v === view);
+      });
+    }
+
+    function toggleWarmTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-v3-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-v3-theme', next);
+      document.getElementById('theme-label').textContent = next === 'dark' ? 'Warm Light' : 'Warm Dark';
+      document.getElementById('theme-dot').style.background = next === 'dark' ? '#FBF8F3' : '#141210';
+    }
+
+    const kpiMatrix = {
+      all: { nav: '$84,620.40', cash: '$29,410.15', cashflow: { mtd: '+$2,485.00', ytd: '+$18,940.50', all: '+$34,120.80' }, taxable: { mtd: '+$1,920.40', ytd: '+$16,410.20', all: '+$31,580.10' } },
+      schwab: { nav: '$58,210.07', cash: '$19,840.07', cashflow: { mtd: '+$1,740.00', ytd: '+$13,280.00', all: '+$24,110.00' }, taxable: { mtd: '+$1,380.00', ytd: '+$11,640.00', all: '+$22,450.00' } },
+      robinhood: { nav: '$26,410.33', cash: '$9,570.08', cashflow: { mtd: '+$745.00', ytd: '+$5,660.50', all: '+$10,010.80' }, taxable: { mtd: '+$540.40', ytd: '+$4,770.20', all: '+$9,130.10' } }
+    };
+
+    function refreshKpis() {
+      const acct = kpiMatrix[currentAccount];
+      document.getElementById('kpi-nav').textContent = acct.nav;
+      document.getElementById('kpi-cash').textContent = acct.cash;
+      document.getElementById('kpi-pnl').textContent = acct[currentLens][currentHorizon];
+      document.getElementById('kpi-pnl-label').textContent =
+        currentLens === 'cashflow' ? 'Period Premium Cashflow' : 'Statutory Realized Taxable P&L';
+      const acctName = currentAccount === 'all' ? 'Consolidated Read-Only Snapshot' : (currentAccount === 'schwab' ? 'Schwab ••••6070' : 'Robinhood ••••4182');
+      document.getElementById('context-caption').textContent =
+        acctName + ' · ' + (currentLens === 'cashflow' ? 'Cashflow Basis' : 'IRS Statutory TaxLot Basis');
+    }
+
+    function updateAccountContext(val) { currentAccount = val; refreshKpis(); }
+    function setAppLens(lens) {
+      currentLens = lens;
+      document.getElementById('app-lens-cash').classList.toggle('is-active', lens === 'cashflow');
+      document.getElementById('app-lens-tax').classList.toggle('is-active', lens === 'taxable');
+      refreshKpis();
+    }
+    function setHorizon(hz) {
+      currentHorizon = hz;
+      ['mtd', 'ytd', 'all'].forEach(function (h) {
+        document.getElementById('hz-' + h).classList.toggle('is-active', h === hz);
+      });
+      refreshKpis();
+    }
+
+    const dayData = {
+      '2026-12-04': { net: 'Net: +$640.00', items: [['STO · NVDA Dec 12 $130P', '+$340.00'], ['STO · MSFT Dec 18 $415P', '+$300.00'], ['OEXP · AAPL Dec 04 $240C Expired Worthless', '$0.00']] },
+      '2026-12-09': { net: 'Net: +$425.00', items: [['BTC · SPY Dec 11 590C Defensive Close', '-$195.00'], ['STO · SPY Dec 31 595/600 Bear Call Roll', '+$620.00']] },
+      '2026-12-12': { net: 'Pub 550 Basis Fold', items: [['OASGN · Assigned 100 NVDA @ $130.00', '-$13,000.00'], ['BASIS · $340.00 Put Credit Folded → $126.60/sh', '+$340.00']] },
+      '2026-12-17': { net: 'Net: +$398.00', items: [['BTC/STC · SPY 595/600 Bear Call (54% harvest)', '+$178.00'], ['STO · NVDA Jan 16 $138 Covered Call', '+$220.00'], ['ACH · Settled Transfers', '$0.00']] }
+    };
+
+    function selectDay(d) {
+      const info = dayData[d];
+      if (!info) return;
+      Object.keys(dayData).forEach(function (k) {
+        document.getElementById('day-' + k).classList.toggle('ring-2', k === d);
+        document.getElementById('day-' + k).classList.toggle('ring-emerald-700', k === d);
+      });
+      document.getElementById('day-detail-title').textContent = 'Session Breakdown · ' + d;
+      document.getElementById('day-detail-net').textContent = info.net;
+      document.getElementById('day-detail-list').innerHTML = info.items.map(function (it) {
+        return '<div class="flex justify-between items-center"><span>' + it[0] + '</span><span class="v3-mono font-semibold v3-pos">' + it[1] + '</span></div>';
+      }).join('');
+    }
+
+    function switchPosSub(sub) {
+      ['options', 'wheel', 'overlaps'].forEach(function (s) {
+        document.getElementById('pos-panel-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('pos-sub-' + s).classList.toggle('is-active', s === sub);
+      });
+    }
+
+    const rollChains = {
+      '204': {
+        meta: 'INTENT: INCOME · SCHWAB ••••6070 · ACTIVE',
+        title: 'NVDA 4-Node Cash-Secured Put → Assigned Covered Call',
+        credit: '+$980.00 ($9.80/sh)',
+        nodes: [
+          ['NODE 01 · OCT 19', 'STO 1x NVDA $132P', '+$260.00 Credit', 'Initial CSP entry'],
+          ['NODE 02 · NOV 14', 'Roll → Dec 12 $130P', '+$160.00 Net Roll', 'BTC -$180 / STO +$340'],
+          ['NODE 03 · DEC 12', 'OASGN 100 shs @ $130', 'Lot Basis: $126.60/sh', 'IRS Pub 550 basis fold'],
+          ['NODE 04 · DEC 17 ●', 'STO Jan 16 $138C', '+$220.00 Credit', 'True campaign BE: $123.60']
+        ]
+      },
+      '209': {
+        meta: 'INTENT: HEDGE · SCHWAB ••••6070 · CLOSED GREEN (54.2%)',
+        title: 'SPY 595/600 Bear Call Credit Spread Harvest',
+        credit: '+$178.00 Realized',
+        nodes: [
+          ['NODE 01 · DEC 02', 'STO 3x SPY 590/595C', '+$310.00 Credit', 'Initial VIX 24.5 entry'],
+          ['NODE 02 · DEC 09', 'Roll Up → 595/600C', '+$48.00 Net Credit', 'Delta defense roll'],
+          ['NODE 03 · DEC 17 ●', 'BTC/STC @ 54.2% Max', '+$178.00 Net Realized', 'OCO profit bracket hit'],
+          ['LEDGER SEALED', 'TaxLot Closed', '0¢ Variance ✓', 'Posted to quic-ledger']
+        ]
+      },
+      '214': {
+        meta: 'INTENT: CONVICTION · SCHWAB ••••6070 · CLOSED GREEN',
+        title: 'MSFT Bull Put Spread 2-Cycle Theta Harvest',
+        credit: '+$410.00 Realized',
+        nodes: [
+          ['NODE 01 · NOV 06', 'STO 2x MSFT 405/400P', '+$290.00 Credit', 'Post-earnings entry'],
+          ['NODE 02 · NOV 27', 'Roll → Dec 18 415/410P', '+$195.00 Net Roll', 'Rolled at 65% decay'],
+          ['NODE 03 · DEC 15 ●', 'BTC @ $0.37 Debit', '+$410.00 Net Realized', 'Closed early before FOMC'],
+          ['WASH CHECK', 'IRS § 1091 Clear', '0 Disallowed ✓', 'FIFO lots reconciled']
+        ]
+      }
+    };
+
+    function selectRollChain(id) {
+      const rc = rollChains[id];
+      ['204', '209', '214'].forEach(function (k) {
+        document.getElementById('rc-btn-' + k).classList.toggle('is-active', k === id);
+      });
+      document.getElementById('rc-meta').textContent = rc.meta;
+      document.getElementById('rc-title').textContent = rc.title;
+      document.getElementById('rc-credit').textContent = rc.credit;
+      document.getElementById('rc-nodes').innerHTML = rc.nodes.map(function (n) {
+        return (
+          '<div class="p-4 rounded-2xl v3-well space-y-1.5">' +
+            '<div class="v3-mono text-[11px] v3-ink-muted">' + n[0] + '</div>' +
+            '<div class="font-semibold v3-ink text-sm">' + n[1] + '</div>' +
+            '<div class="v3-mono v3-pos font-semibold">' + n[2] + '</div>' +
+            '<div class="v3-ink-muted">' + n[3] + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    const tickerMap = {
+      NVDA: { shares: '100 shs (100 Locked)', quote: 'Spot Mark: $134.20', basis: '$123.60 / sh', prem: '+$4,820.00', wash: 'Clear · 0 Disallowed' },
+      SPY: { shares: '0 shs (Index Verticals)', quote: 'Spot Mark: $598.40', basis: '60/40 § 1256 Rules', prem: '+$6,190.50', wash: '§ 1256 Mark-to-Market' },
+      MSFT: { shares: '100 shs (0 Locked)', quote: 'Spot Mark: $431.10', basis: '$414.40 / sh', prem: '+$2,640.00', wash: 'Clear · 0 Disallowed' },
+      AAPL: { shares: '100 shs (100 Locked)', quote: 'Spot Mark: $241.80', basis: '$231.40 / sh', prem: '+$1,985.00', wash: 'Clear · 0 Disallowed' }
+    };
+
+    function selectTicker(sym) {
+      const t = tickerMap[sym];
+      ['NVDA', 'SPY', 'MSFT', 'AAPL'].forEach(function (s) {
+        document.getElementById('sym-' + s).classList.toggle('is-active', s === sym);
+      });
+      document.getElementById('tk-shares').textContent = t.shares;
+      document.getElementById('tk-quote').textContent = t.quote;
+      document.getElementById('tk-basis').textContent = t.basis;
+      document.getElementById('tk-prem').textContent = t.prem;
+      document.getElementById('tk-wash').textContent = t.wash;
+    }
+
+    const receipts = {
+      'EV-9041': {
+        title: 'Event #EV-9041 · NVDA $138C STO',
+        hash: 'sha256:7d94a8c1b4f0220e91a5d4b18e30f99c4c81e12d77b6a04f',
+        lot: 'Lot #TL-8821 (Open Short Call) · Locks 100 shs of Equity Lot #TL-8790 (NVDA @ $126.60 Pub 550 basis)'
+      },
+      'EV-9040': {
+        title: 'Event #EV-9040 · SPY 595/600 Bear Call Harvest',
+        hash: 'sha256:9f4c22e0a81741d305c9b88e1f02d6a4c71009ab5e2f1e81b',
+        lot: 'Closed Lots #TL-8804 & #TL-8805 (FIFO Realized Gain +$178.000000 · 0.000000 variance)'
+      },
+      'EV-9038': {
+        title: 'Event #EV-9038 · NVDA $130P Put Assignment (OASGN)',
+        hash: 'sha256:3a11e9f04b72c812a50d9e34f6712c88b01e5a93d44c2109',
+        lot: 'Opened Equity Lot #TL-8790: 100 NVDA @ $126.600000/sh ($13,000.00 strike - $340.00 deferred put credit per IRS Pub 550)'
+      },
+      'EV-9034': {
+        title: 'Event #EV-9034 · SPY 605/610 Bear Call Entry',
+        hash: 'sha256:5c82b1d90e347a12f089c45d12e7a3b9012f4c88d7e65a11',
+        lot: 'Opened Short Spread Lots #TL-8812 / #TL-8813 · Defined max risk $736.00'
+      },
+      'EV-9029': {
+        title: 'Event #EV-9029 · AAPL Jan 16 $245C Covered Call',
+        hash: 'sha256:8e19d4c77a023f56b910e32d45c8a11f90e2b34c67d89a02',
+        lot: 'Lot #TL-8801 · Locks 100 shs of AAPL Equity Lot #TL-8610'
+      }
+    };
+
+    function openAuditDrawer(id) {
+      const r = receipts[id] || receipts['EV-9041'];
+      document.getElementById('drawer-title').textContent = r.title;
+      document.getElementById('drawer-hash').textContent = r.hash;
+      document.getElementById('drawer-lot').textContent = r.lot;
+      document.getElementById('audit-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('audit-drawer').classList.remove('hidden');
+    }
+
+    function closeAuditDrawer() {
+      document.getElementById('audit-drawer-backdrop').classList.add('hidden');
+      document.getElementById('audit-drawer').classList.add('hidden');
+    }
+
+    function triggerReadOnlyPing() {
+      const btn = document.getElementById('sync-cta-btn');
+      btn.innerHTML = '<span>Read-Only Stream Verified · 0 New Fills ✓</span>';
+      document.getElementById('schwab-sync-ts').textContent = '2026-12-17 20:14:02 UTC';
+      document.getElementById('rh-sync-ts').textContent = '2026-12-17 20:14:02 UTC';
+    }
+
+    if (window.location.hash === '#sync') switchView('sync');
+    if (window.location.hash === '#rolls') switchView('rolls');
+  </script>
+  <script src="../../shared/v3-warm-switcher.js" data-v3-root="../../.." data-v3-current="options.vision-app"></script>
+</body>
+</html>

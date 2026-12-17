@@ -1,253 +1,90 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>options.vision — 3 Interactive Multi-Leg Derivatives &amp; Tax-Lot Accounting Concepts | Quic Systems LLC</title>
-  <meta name="description" content="Three interactive HTML5 + Tailwind CSS design concepts for options.vision showcasing two-tier SHA-256 brokerage ingestion, multi-leg RollChain DAG attribution, decimal(15,6) double-entry ledger proofs, and FIFO / IRC § 1256 / IRS § 1091 tax-lot accounting." />
+  <title>options.vision — V3 Warm Storefront &amp; App Suite Hub | Quic-Site-Designs</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/shared/logos/quic-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../shared/v3-warm-tokens.css" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
 </head>
-<body class="bg-[#060911] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
-
-  <!-- Mandatory Global Concept Switcher Bar -->
-  <div class="sticky top-0 z-50 quic-concept-bar bg-[#060911]/90 border-b border-slate-800/90 px-4 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <a href="../../index.html" class="flex items-center gap-2 group">
-          <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems 3-Arrow Circular Q Logo" class="w-6 h-6 transition-transform group-hover:rotate-12" />
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400 font-semibold">options.vision Gallery</span>
-        </a>
-        <span class="text-slate-700 hidden sm:inline">|</span>
-        <span class="text-[11px] font-mono text-emerald-400 hidden sm:inline">Rails 8.1 + PostgreSQL • Account ••••6070 ($0.000000 Drift)</span>
-      </div>
-      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
-        <a href="../../index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
-        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold">Gallery</a>
-        <a href="./v1-roll-chain-terminal/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V1 Roll Terminal</a>
-        <a href="./v2-swiss-audit-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-emerald-300 border border-slate-800">V2 Swiss Tax Audit</a>
-        <a href="./v3-interactive-roll-simulator/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-indigo-300 border border-slate-800">V3 Lifecycle Simulator</a>
+<body class="v3-warm-body bg-[#FBF8F3] text-stone-900 antialiased min-h-screen flex flex-col">
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs v3-mono">
+      <a href="../../index.html" class="flex items-center gap-2 text-amber-800 font-semibold">
+        <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+        <span>OPTIONS.VISION // PROPERTY HUB</span>
+      </a>
+      <nav aria-label="Property Switcher" class="flex items-center gap-1.5">
+        <a href="../../index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300">Design Hub</a>
+        <a href="./v3-warm/index.html" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">Storefront</a>
+        <a href="./v3-warm/app.html" class="px-3 py-1 rounded-full bg-stone-900 text-amber-200 font-semibold">5-View App</a>
       </nav>
     </div>
   </div>
 
-  <!-- Hero Banner -->
-  <header class="relative overflow-hidden border-b border-slate-800/80 bg-terminal-grid">
-    <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[780px] h-[340px] bg-gradient-to-r from-cyan-500/15 via-indigo-500/15 to-emerald-500/15 blur-3xl pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative">
-      <div class="max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-300 mb-5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>MULTI-LEG DERIVATIVES &amp; TAX-LOT ENGINE • QUICFINANCIALCORE::DOUBLEENTRY</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-          3 Interactive Visions for <span class="font-mono text-cyan-400">options.vision</span>.<br />
-          <span class="font-serif italic font-normal text-emerald-400">Roll-Chain Campaigns, CPA-Grade Tax Lots.</span>
-        </h1>
-        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
-          Retail option trackers (<span class="font-mono text-slate-200">TraderSync</span>, <span class="font-mono text-slate-200">Wingman</span>, <span class="font-mono text-slate-200">OptionStrat</span>, <span class="font-mono text-slate-200">TradeZella</span>, spreadsheets) collapse on multi-month rolls, partial leg defenses, and early assignments. Built on <strong class="text-white font-mono">Rails 8.1 + PostgreSQL + quic-ledger</strong>, <strong class="text-cyan-300 font-mono">options.vision</strong> hashes every upstream API event with <span class="font-mono">SHA-256</span>, posts exact <span class="font-mono text-emerald-400">decimal(15,6)</span> balanced <span class="font-mono">LedgerEntry</span> rows, and reconciles <span class="font-mono">RollChain</span> campaign economics alongside statutory <span class="font-mono">FIFO</span>, <span class="font-mono">IRC § 1256</span>, <span class="font-mono">IRS Pub 550</span>, and <span class="font-mono">IRS § 1091</span> tax lots.
-        </p>
-      </div>
-
-      <!-- 6-Metric Verified KPI Strip -->
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-8 border-t border-slate-800/80 font-mono tabular-nums">
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-cyan-500/30">
-          <div class="text-[10px] text-slate-400 uppercase">SHA-256 Events</div>
-          <div class="mt-1 text-lg font-bold text-cyan-300">100% Hashed</div>
-          <div class="text-[11px] text-slate-400">raw_brokerage_events</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-emerald-500/30">
-          <div class="text-[10px] text-slate-400 uppercase">Snapshot Parity</div>
-          <div class="mt-1 text-lg font-bold text-emerald-400">$0.000000 Drift</div>
-          <div class="text-[11px] text-emerald-300">Account ••••6070 ✓</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
-          <div class="text-[10px] text-slate-400 uppercase">Ingestion Pipeline</div>
-          <div class="mt-1 text-lg font-bold text-white">0 Manual CSVs</div>
-          <div class="text-[11px] text-cyan-300">Two-tier replay</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
-          <div class="text-[10px] text-slate-400 uppercase">Ledger Invariant</div>
-          <div class="mt-1 text-lg font-bold text-white">SUM(dr)==SUM(cr)</div>
-          <div class="text-[11px] text-emerald-400">ImmutableRecord</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
-          <div class="text-[10px] text-slate-400 uppercase">IRS § 1091 Shield</div>
-          <div class="mt-1 text-lg font-bold text-amber-300">0 Wash Violations</div>
-          <div class="text-[11px] text-slate-400">30d equity + option lock</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-indigo-500/30">
-          <div class="text-[10px] text-slate-400 uppercase">Numeric Column</div>
-          <div class="mt-1 text-lg font-bold text-indigo-300">decimal(15,6)</div>
-          <div class="text-[11px] text-slate-400">Float forbidden</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- 3 Concept Cards + Comparison Matrix -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-
-    <section class="space-y-6">
-      <!-- V1 -->
-      <article class="p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-cyan-500/30 hover:border-cyan-400/70 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">V1 • INSTITUTIONAL ROLL-CHAIN &amp; TAX-LOT TERMINAL</span>
-            <span class="text-slate-400">Obsidian #05080F + Cyan / Indigo / Emerald • Campaign DAG Explorer</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Visual Roll-Chain DAG Explorer, Assignment Basis Transfer &amp; Snapshot Reconciliation Blotter</h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Built for active multi-leg derivatives desks and portfolio managers. Switch live across <span class="font-mono text-emerald-400">#RC-204 SPY Bear Call (+54.14%)</span>, <span class="font-mono text-emerald-300">#RC-205 QQQ Vertical (+52.04%)</span>, <span class="font-mono text-cyan-300">#RC-189 Wheel + IRS Pub 550 Assignment Basis Transfer</span>, and <span class="font-mono text-indigo-300">#RC-212 SPX IRC § 1256 60/40 Index Spread</span>, then filter open <span class="font-mono">PositionLot</span>, closed <span class="font-mono">TaxLot</span>, and 30-day <span class="font-mono">IRS § 1091</span> quarantine rows reconciled to <span class="font-mono text-emerald-400">$0.000000</span> variance.
-          </p>
-        </div>
-        <a href="./v1-roll-chain-terminal/index.html" class="px-6 py-3.5 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300 transition shrink-0 self-start lg:self-center shadow-lg shadow-cyan-500/15">
-          Launch V1 Roll Terminal →
-        </a>
-      </article>
-
-      <!-- V2 -->
-      <article class="p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-400/60 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-2.5 py-0.5 rounded bg-[#FAF9F5] text-slate-950 font-bold">V2 • SWISS TWO-TIER INGESTION &amp; CPA AUDIT LEDGER</span>
-            <span class="text-slate-400">Warm Alabaster #FAF9F5 + 1px Hairlines • Audit &amp; Competitor Matrix</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">3-Stage Ingestion-to-Ledger Proof Inspector &amp; 6-Platform Competitor Teardown</h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Editorial CPA &amp; family-office audit view. Click any verified <span class="font-mono">Account ••••6070</span> execution to trace Stage 1 (<span class="font-mono text-cyan-300">RawBrokerageEvent</span> JSONB + <span class="font-mono">SHA-256 payload_hash</span>), Stage 2 (<span class="font-mono">BrokerageOrder</span> exact fee identity <span class="font-mono">net_amount == processed_premium - fees</span>), and Stage 3 (balanced <span class="font-mono text-emerald-400">LedgerEntry</span> postings + <span class="font-mono">FIFO</span> vs. <span class="font-mono">§ 1256 60/40</span> <span class="font-mono">TaxLot</span> split), alongside a complete matrix vs. <span class="font-mono">TraderSync</span>, <span class="font-mono">Wingman</span>, <span class="font-mono">OptionStrat</span>, <span class="font-mono">TradeZella</span>, and spreadsheets.
-          </p>
-        </div>
-        <a href="./v2-swiss-audit-ledger/index.html" class="px-6 py-3.5 rounded-xl bg-[#FAF9F5] text-slate-950 font-bold text-sm hover:bg-emerald-300 transition shrink-0 self-start lg:self-center">
-          Launch V2 Swiss Tax Audit →
-        </a>
-      </article>
-
-      <!-- V3 -->
-      <article class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/50 border border-indigo-500/40 hover:border-indigo-400 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">V3 • INTERACTIVE ROLL, ASSIGNMENT &amp; WASH-SALE SIMULATOR</span>
-            <span class="text-slate-400">Midnight Indigo #070B16 • Product-Led Lifecycle Workbench</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Step-by-Step Option Lifecycle Workbench: STO → Roll Out &amp; Down → Harvest, Assignment &amp; § 1091 Guard</h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Experience the <span class="font-mono text-indigo-300">options.vision</span> PostgreSQL state machine live in the hero section. Execute Step 1 (<span class="font-mono">STO</span> short put + collateral lock), Step 2 (<span class="font-mono">BTC + STO</span> defensive roll linked via <span class="font-mono">RollLink</span> with live adjusted break-even math), Step 3 (branch between <span class="font-mono text-emerald-400">&gt;= 50% BTC Profit Harvest</span> or <span class="font-mono text-cyan-300">IRS Pub 550 Put Assignment</span> into 100 shares), and fire the <span class="font-mono text-rose-300">IRS § 1091 Wash-Sale Guard</span> test trigger.
-          </p>
-        </div>
-        <a href="./v3-interactive-roll-simulator/index.html" class="px-6 py-3.5 rounded-xl bg-indigo-500 text-white font-bold text-sm hover:bg-indigo-400 transition shrink-0 self-start lg:self-center shadow-lg shadow-indigo-500/20">
-          Launch V3 Simulator →
-        </a>
-      </article>
-    </section>
-
-    <!-- Production PostgreSQL Schema Strip -->
-    <section class="rounded-2xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <article class="v3-card p-8 flex flex-col justify-between">
         <div>
-          <div class="text-xs font-mono uppercase tracking-widest text-emerald-400">Authentic Rails 8.1 + PostgreSQL Domain Model</div>
-          <h3 class="text-xl font-bold text-white mt-1">Six Core Tables Powering Every Interactive Mockup</h3>
+          <div class="v3-badge-craft mb-4">01 · Public Product Storefront</div>
+          <h1 class="v3-display text-3xl font-semibold text-stone-900">options.vision Storefront</h1>
+          <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+            V3 Warm Light conversion narrative for Schwab &amp; Robinhood options traders. Zero CSV uploads, read-only brokerage microcopy, and interactive Cashflow vs. Statutory Tax lens preview.
+          </p>
         </div>
-        <span class="font-mono text-xs px-3 py-1 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300">QuicFinancialCore::ImmutableRecord</span>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
-          <div class="text-cyan-300 font-bold">raw_brokerage_events</div>
-          <div class="text-[11px] text-slate-400">external_id, event_type, event_version, payload_hash (SHA-256), broker_timestamp, superseded_by_id</div>
+        <div class="mt-6 pt-4 border-t border-stone-100">
+          <a href="./v3-warm/index.html" class="v3-btn-primary w-full">Open V3 Warm Storefront →</a>
         </div>
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
-          <div class="text-cyan-300 font-bold">brokerage_orders / legs / executions</div>
-          <div class="text-[11px] text-slate-400">occ_symbol (21-char), processed_premium, regulatory_fees, contract_fees, net_amount, settlement_date</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
-          <div class="text-emerald-400 font-bold">ledger_entries</div>
-          <div class="text-[11px] text-slate-400">account_type, direction (debit|credit), amount decimal(15,6), reference_order_id • SUM(dr)==SUM(cr)</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
-          <div class="text-indigo-300 font-bold">position_lots &amp; tax_lots</div>
-          <div class="text-[11px] text-slate-400">initial_quantity, remaining_quantity, cost_basis_per_unit, opening/closing_execution_id, realized_pnl</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
-          <div class="text-indigo-300 font-bold">roll_chains &amp; roll_links</div>
-          <div class="text-[11px] text-slate-400">status (open|closed), closed_tax_lot_id → opened_position_lot_id, linked_quantity, source_brokerage_order_id</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
-          <div class="text-emerald-400 font-bold">broker_position_snapshots</div>
-          <div class="text-[11px] text-slate-400">broker_quantity vs. SUM(position_lots.remaining_quantity) → continuous $0.000000 drift assertion</div>
-        </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- Concept Architecture Comparison Matrix -->
-    <section class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
-      <h3 class="text-lg font-bold text-white mb-4 font-mono uppercase tracking-wider text-xs text-cyan-400">Concept Architecture Comparison Matrix</h3>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-slate-800 text-xs font-mono uppercase text-slate-400">
-              <th class="py-3 pr-4">Concept</th>
-              <th class="py-3 px-4">Visual Tone</th>
-              <th class="py-3 px-4">Primary Interactive Proof</th>
-              <th class="py-3 pl-4">Best Suited For</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70 text-slate-300">
-            <tr>
-              <td class="py-3.5 pr-4 font-mono font-bold text-cyan-300">V1 Roll-Chain Terminal</td>
-              <td class="py-3.5 px-4">Obsidian `#05080F` + Cyan/Indigo/Emerald</td>
-              <td class="py-3.5 px-4">4-campaign RollChain DAG node switcher + filterable PositionLot / TaxLot / § 1091 blotter</td>
-              <td class="py-3.5 pl-4">Active multi-leg options traders, prop desks &amp; portfolio managers</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 pr-4 font-mono font-bold text-emerald-300">V2 Swiss Tax Audit Ledger</td>
-              <td class="py-3.5 px-4">Warm Alabaster `#FAF9F5` + 1px Hairlines</td>
-              <td class="py-3.5 px-4">3-stage SHA-256 → Fee Check → Double-Entry &amp; § 1256 inspector + 6-competitor teardown</td>
-              <td class="py-3.5 pl-4">Tax CPAs, family offices, institutional audit &amp; competitor migration</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 pr-4 font-mono font-bold text-indigo-300">V3 Lifecycle Simulator</td>
-              <td class="py-3.5 px-4">Midnight Indigo `#070B16` + Cyan/Emerald</td>
-              <td class="py-3.5 px-4">Interactive STO → RollLink → Harvest vs. IRS Pub 550 Assignment + § 1091 Wash-Sale Guard</td>
-              <td class="py-3.5 pl-4">Product-led storefront hero proving dual-lens accounting in 30 seconds</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <article class="v3-card p-8 flex flex-col justify-between">
+        <div>
+          <div class="v3-badge-sage mb-4">02 · options_tracker-Grounded Suite · Light + Warm Dark</div>
+          <h2 class="v3-display text-3xl font-semibold text-stone-900">options.vision 5-View App</h2>
+          <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+            Upgrades every audited <span class="v3-mono text-xs">options_tracker</span> route: Executive Cashflow &amp; Calendar, Open Positions &amp; Wheel Collateral, Multi-Leg Roll-Chain DAG, Ticker &amp; DTE Drilldown, and Read-Only API Sync + Immutable <span class="v3-mono text-xs">quic-ledger</span> Drawer.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+          <a href="../../docs/OPTIONS_TRACKER_AUDIT.md" class="text-xs v3-mono text-stone-500 underline">Tracker Audit</a>
+          <a href="./v3-warm/app.html" class="text-sm font-semibold text-emerald-800 hover:underline">Launch Interactive App →</a>
+        </div>
+      </article>
+    </div>
 
+    <details class="v3-card-compact p-6 bg-white">
+      <summary class="cursor-pointer text-sm font-semibold text-stone-700 flex items-center justify-between">
+        <span>Historical Concept Explorations (v1–v3 Archive)</span>
+        <span class="v3-mono text-xs text-stone-400">3 Archived Concepts</span>
+      </summary>
+      <div class="mt-4 pt-4 border-t border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <a href="./v1-roll-chain-terminal/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V1</div>
+          <div class="font-semibold text-stone-900 mt-1">Roll-Chain Terminal</div>
+        </a>
+        <a href="./v2-swiss-audit-ledger/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V2</div>
+          <div class="font-semibold text-stone-900 mt-1">Swiss Tax Audit Ledger</div>
+        </a>
+        <a href="./v3-interactive-roll-simulator/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V3-SIM</div>
+          <div class="font-semibold text-stone-900 mt-1">Lifecycle Roll Simulator</div>
+        </a>
+      </div>
+    </details>
   </main>
 
-  <!-- Mandatory Copyright Footer -->
-  <footer class="border-t border-slate-800 bg-[#04060B] py-8 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center gap-3">
-        <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
-        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved. Verified telemetry: Account ••••6070.</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-4 font-mono text-[11px]">
-        <a href="../quic.financial/index.html" class="text-indigo-300 hover:text-white">quic.financial →</a>
-        <a href="../quic.trading/index.html" class="text-cyan-400 hover:text-white">quic.trading →</a>
-        <a href="../../index.html" class="text-slate-400 hover:text-white">← Back to Quic Systems Design Portal</a>
-      </div>
+  <footer class="border-t border-stone-200 bg-white py-8 px-4 text-xs text-stone-500">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-800 font-bold underline">Quic Systems LLC</a>.</span>
+      <a href="../../index.html" class="v3-mono text-emerald-800 font-semibold hover:underline">← Back to V3 Warm Design Hub</a>
     </div>
   </footer>
-
+  <script src="../shared/v3-warm-switcher.js" data-v3-root="../.." data-v3-current="options.vision-store"></script>
 </body>
 </html>

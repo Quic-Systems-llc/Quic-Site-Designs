@@ -1,159 +1,76 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-v3-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>quic.financial — 3 Interactive Institutional Ecosystem Portal Concepts | Quic Systems LLC</title>
-  <meta name="description" content="Three interactive HTML5 + Tailwind CSS design concepts for quic.financial uniting spending.money, options.vision, quic.trading, and the quic-ledger double-entry core." />
+  <title>quic.financial — V3 Warm Property Hub | Quic-Site-Designs</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/shared/logos/quic-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/shared/css/quic-brand-tokens.css" />
+  <link rel="stylesheet" href="../shared/v3-warm-tokens.css" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
 </head>
-<body class="bg-[#060911] text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen flex flex-col">
-
-  <!-- Mandatory Global Concept Switcher Bar -->
-  <div class="sticky top-0 z-50 quic-concept-bar bg-[#060911]/90 border-b border-slate-800/90 px-4 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <a href="../../index.html" class="flex items-center gap-2 group">
-          <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems 3-Arrow Circular Q Logo" class="w-6 h-6 transition-transform group-hover:rotate-12" />
-          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 font-semibold">quic.financial Gallery</span>
-        </a>
-        <span class="text-slate-700 hidden sm:inline">|</span>
-        <span class="text-[11px] font-mono text-indigo-300 hidden sm:inline">4-Pillar Ecosystem • SUM(dr) == SUM(cr)</span>
-      </div>
-      <nav aria-label="Concept Switcher" class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
-        <a href="../../index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-white border border-slate-800">Portal</a>
-        <a href="./index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">Gallery</a>
-        <a href="./v1-institutional-umbrella/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-indigo-300 border border-slate-800">V1 Umbrella</a>
-        <a href="./v2-swiss-architectural-ledger/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-emerald-300 border border-slate-800">V2 Swiss Ledger</a>
-        <a href="./v3-interactive-ecosystem-command/index.html" class="quic-concept-pill px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 hover:text-cyan-300 border border-slate-800">V3 Command Hub</a>
+<body class="v3-warm-body bg-[#FBF8F3] text-stone-900 antialiased min-h-screen flex flex-col">
+  <div class="v3-top-ribbon px-4 py-2">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs v3-mono">
+      <a href="../../index.html" class="flex items-center gap-2 text-amber-800 font-semibold">
+        <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems Logo" class="w-5 h-5" />
+        <span>QUIC.FINANCIAL // PROPERTY HUB</span>
+      </a>
+      <nav aria-label="Property Switcher" class="flex items-center gap-1.5">
+        <a href="../../index.html" class="px-2.5 py-1 rounded-full bg-stone-200/80 text-stone-700 hover:bg-stone-300">Design Hub</a>
+        <a href="./v3-warm/index.html" class="px-3 py-1 rounded-full bg-emerald-800 text-white font-semibold">V3 Warm Portal</a>
       </nav>
     </div>
   </div>
 
-  <!-- Hero Section -->
-  <header class="relative overflow-hidden border-b border-slate-800/80 bg-terminal-grid">
-    <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[780px] h-[340px] bg-gradient-to-r from-indigo-500/15 via-emerald-500/15 to-cyan-500/15 blur-3xl pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative">
-      <div class="max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-mono text-emerald-400 mb-5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>QUIC FINANCIAL DIVISION • FLAGSHIP UMBRELLA PORTAL ARCHITECTURE</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-          3 Interactive Visions for <span class="font-mono text-emerald-400">quic.financial</span>.<br />
-          <span class="font-serif italic font-normal text-indigo-300">Four Financial Pillars. One Immutable Kernel.</span>
-        </h1>
-        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
-          <span class="font-mono text-white">quic.financial</span> unites consumer zero-based desktop budgeting (<span class="font-mono text-emerald-400">spending.money</span>), institutional multi-leg options accounting (<span class="font-mono text-cyan-300">options.vision</span>), autonomous proprietary trading (<span class="font-mono text-indigo-300">quic.trading</span>), and our shared Ruby + Go double-entry accounting kernel (<span class="font-mono text-white">quic-ledger</span>) under one non-negotiable mathematical invariant: <strong class="font-mono text-emerald-400">SUM(debits) == SUM(credits)</strong>.
-        </p>
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+    <div class="v3-card p-8 sm:p-10">
+      <div class="v3-badge-craft mb-4">Canonical Flagship View · V3 Warm</div>
+      <h1 class="v3-display text-3xl sm:text-5xl font-semibold text-stone-900 leading-tight">quic.financial — V3 Warm Ecosystem Portal</h1>
+      <p class="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
+        Calm institutional holding narrative uniting <strong>spending.money</strong>, <strong>options.vision</strong>, <strong>quic-ledger</strong>, and <strong>quic.trading</strong> with an interactive 3-stage <span class="v3-mono text-sm">17,800¢</span> capital lineage proof.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="./v3-warm/index.html" class="v3-btn-primary">
+          <span>Launch Canonical V3 Warm Portal</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="../../docs/psych-prd/quic-financial.md" class="v3-btn-quiet">Read psych-prd Blueprint</a>
       </div>
-
-      <!-- 4 Pillars Summary Strip -->
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 border-t border-slate-800/80 font-mono text-xs">
-        <div class="p-4 rounded-xl bg-slate-900/70 border border-emerald-500/30">
-          <div class="text-emerald-400 font-bold">01 • spending.money</div>
-          <div class="mt-1 text-slate-300 font-sans">Go + Wails + SQLite zero-based envelopes &amp; Ed25519 perpetual desktop license ($64 / $79).</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-900/70 border border-cyan-500/30">
-          <div class="text-cyan-300 font-bold">02 • options.vision</div>
-          <div class="mt-1 text-slate-300 font-sans">100% automated brokerage ingestion (SHA-256 RawBrokerageEvent), roll chains &amp; FIFO / § 1256 tax lots.</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-900/70 border border-indigo-500/30">
-          <div class="text-indigo-300 font-bold">03 • quic.trading</div>
-          <div class="mt-1 text-slate-300 font-sans">4-Pod autonomous desk: $10,840.07 NAV, +$178.00 harvests (&gt;=50% rule), +$10.55/d theta (Account ••••6070).</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700">
-          <div class="text-white font-bold">04 • quic-ledger</div>
-          <div class="mt-1 text-slate-300 font-sans">Canonical Ruby + Go state-machine double-entry engine passing 10 / 10 golden state vectors.</div>
-        </div>
-      </div>
+      <p class="mt-3 text-xs text-stone-500">5/5 Psychological Gates verified · Shared <span class="v3-mono">v3-warm-tokens.css</span> · 4-card maximum pillar grid</p>
     </div>
-  </header>
 
-  <!-- 3 Concept Cards -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-
-    <!-- V1 -->
-    <article class="p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-indigo-500/30 hover:border-indigo-400 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-      <div class="space-y-2.5 max-w-3xl">
-        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">V1 • INSTITUTIONAL UMBRELLA PORTAL</span>
-          <span class="text-slate-400">Obsidian / Indigo / Emerald • Executive Holding Architecture</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Executive Ecosystem Portal &amp; Interactive 4-Pillar Architecture Explorer</h2>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Inspired by Stripe, Mercury, and BlackRock Aladdin. Features an interactive 4-pillar architecture explorer switching runtime stacks, cryptographic invariants, and live cross-links across <span class="font-mono text-emerald-400">spending.money</span>, <span class="font-mono text-cyan-300">options.vision</span>, <span class="font-mono text-indigo-300">quic.trading</span>, and <span class="font-mono text-white">quic-ledger</span>.
-        </p>
+    <details class="v3-card-compact p-6 bg-white">
+      <summary class="cursor-pointer text-sm font-semibold text-stone-700 flex items-center justify-between">
+        <span>Historical Concept Explorations (v1–v2 Archive)</span>
+        <span class="v3-mono text-xs text-stone-400">3 Archived Concepts</span>
+      </summary>
+      <div class="mt-4 pt-4 border-t border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <a href="./v1-institutional-umbrella/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V1</div>
+          <div class="font-semibold text-stone-900 mt-1">Institutional Umbrella</div>
+        </a>
+        <a href="./v2-swiss-architectural-ledger/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V2</div>
+          <div class="font-semibold text-stone-900 mt-1">Swiss Architectural Ledger</div>
+        </a>
+        <a href="./v3-interactive-ecosystem-command/index.html" class="p-4 rounded-xl bg-[#FBF8F3] border border-stone-200 hover:border-stone-400">
+          <div class="v3-mono text-stone-500">ARCHIVE V3-CMD</div>
+          <div class="font-semibold text-stone-900 mt-1">Ecosystem Command Hub</div>
+        </a>
       </div>
-      <a href="./v1-institutional-umbrella/index.html" class="px-6 py-3.5 rounded-xl bg-indigo-500 text-white font-bold text-sm hover:bg-indigo-400 transition shrink-0 self-start lg:self-center shadow-lg shadow-indigo-500/20">
-        Launch V1 Umbrella →
-      </a>
-    </article>
-
-    <!-- V2 -->
-    <article class="p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-400/70 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-      <div class="space-y-2.5 max-w-3xl">
-        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span class="px-2.5 py-0.5 rounded bg-[#FAF9F5] text-slate-950 font-bold">V2 • SWISS ARCHITECTURAL LEDGER</span>
-          <span class="text-slate-400">Warm Alabaster &amp; Obsidian Hairlines • Cross-Product Capital Flow Proof</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Swiss Financial Engineering Manifesto &amp; Cross-Product Capital Flow Inspector</h2>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Crisp light-mode editorial grid with an interactive 3-stage capital flow proof: trace a realized <span class="font-mono text-emerald-400">+$178.00</span> (<span class="font-mono">17,800 _cents</span>) credit-spread harvest from <span class="font-mono">quic.trading</span> / <span class="font-mono">options.vision</span> through <span class="font-mono">quic-ledger</span> into <span class="font-mono">spending.money</span> household envelopes with <span class="font-mono">$0.0000</span> rounding drift.
-        </p>
-      </div>
-      <a href="./v2-swiss-architectural-ledger/index.html" class="px-6 py-3.5 rounded-xl bg-[#FAF9F5] text-slate-950 font-bold text-sm hover:bg-emerald-300 transition shrink-0 self-start lg:self-center">
-        Launch V2 Swiss Ledger →
-      </a>
-    </article>
-
-    <!-- V3 -->
-    <article class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/50 border border-emerald-500/40 hover:border-emerald-400 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-      <div class="space-y-2.5 max-w-3xl">
-        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">V3 • INTERACTIVE ECOSYSTEM COMMAND HUB</span>
-          <span class="text-slate-400">Product-Led Unified Workbench • Live 4-Property Switcher</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Unified Cross-Portfolio Command Hero Previewing All 4 Live Quic Engines</h2>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Toggle live interactive product viewports right inside the hero section—inspect <span class="font-mono text-cyan-300">quic.trading</span> desk harvests (<span class="font-mono">Account ••••6070</span>), <span class="font-mono text-indigo-300">options.vision</span> SHA-256 roll chains, <span class="font-mono text-emerald-400">spending.money</span> zero-based envelopes, and <span class="font-mono text-white">quic-ledger</span> 10/10 golden state vectors.
-        </p>
-      </div>
-      <a href="./v3-interactive-ecosystem-command/index.html" class="px-6 py-3.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400 transition shrink-0 self-start lg:self-center shadow-lg shadow-emerald-500/20">
-        Launch V3 Command Hub →
-      </a>
-    </article>
-
+    </details>
   </main>
 
-  <!-- Mandatory Copyright Footer -->
-  <footer class="border-t border-slate-800 bg-[#04060B] py-8 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center gap-3">
-        <img src="../../assets/shared/logos/quic-logo.svg" alt="Quic Systems LLC" class="w-5 h-5" />
-        <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold underline decoration-emerald-500/40">Quic Systems LLC</a>. All rights reserved.</span>
-      </div>
-      <a href="../../index.html" class="font-mono text-slate-400 hover:text-white">← Back to Quic Systems Design Portal</a>
+  <footer class="border-t border-stone-200 bg-white py-8 px-4 text-xs text-stone-500">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <span>© 2026 <a href="https://quic.llc" target="_blank" rel="noopener" class="text-emerald-800 font-bold underline">Quic Systems LLC</a>.</span>
+      <a href="../../index.html" class="v3-mono text-emerald-800 font-semibold hover:underline">← Back to V3 Warm Design Hub</a>
     </div>
   </footer>
-
+  <script src="../shared/v3-warm-switcher.js" data-v3-root="../.." data-v3-current="quic.financial"></script>
 </body>
 </html>

@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Quic Financial Ecosystem — Canonical V3 Warm Design System Tokens
+   Extracted directly from: mockups/spending.money/v3-warm-minimalist/index.html
+   Skill Compliance: psychological-web-design (Mode A — Tone-to-Tokens Lookup)
+   ========================================================================== */
+
+:root,
+[data-v3-theme="light"] {
+  color-scheme: light;
+
+  /* 1. Surfaces & Warm Temperature (Zero Cold Slate / Zero Neon Gradients) */
+  --v3-bg-canvas: #FBF8F3;          /* Warm paper / alabaster primary canvas */
+  --v3-bg-surface: #FFFFFF;         /* Elevated crisp warm card surface */
+  --v3-bg-subtle: #F5F1EA;          /* Recessed warm stone container / table header */
+  --v3-bg-hover: #EFECE6;           /* Subtle tactile hover state */
+  --v3-bg-accent-soft: #ECFDF5;     /* Soft sage wash (emerald-50) */
+  --v3-bg-craft-soft: #FEF3C7;      /* Soft warm craft wash (amber-100/90) */
+  --v3-bg-danger-soft: #FFF1F2;     /* Restrained crimson wash for risk alerts */
+  --v3-bg-forest-card: #064E3B;     /* Deep forest anchor band (emerald-900) */
+
+  /* 2. Crisp 1px Warm Hairline Borders */
+  --v3-border-subtle: #F5F5F4;      /* stone-100 internal divider */
+  --v3-border-hairline: #E7E5E4;    /* stone-200 canonical 1px structural border */
+  --v3-border-strong: #D6D3D1;      /* stone-300 interactive control border */
+  --v3-border-accent: #A7F3D0;      /* emerald-200 sage status border */
+  --v3-border-craft: #FCD34D;       /* amber-300 craft badge border */
+  --v3-border-danger: #FECDD3;      /* rose-200 guardrail border */
+
+  /* 3. Editorial Charcoal & Warm Stone Ink */
+  --v3-ink-primary: #1C1917;        /* stone-900 primary editorial ink */
+  --v3-ink-secondary: #57534E;      /* stone-600 body prose ink */
+  --v3-ink-muted: #78716C;          /* stone-500 microcopy & caption ink */
+  --v3-ink-faint: #A8A29E;          /* stone-400 eyebrow & metadata ink */
+
+  /* 4. Single Restrained High-Contrast Primary Accent (Deep Forest Emerald) */
+  --v3-accent: #065F46;             /* emerald-800 canonical primary CTA */
+  --v3-accent-hover: #047857;       /* emerald-700 hover state */
+  --v3-accent-ink: #FFFFFF;         /* Crisp white label on primary accent */
+  --v3-craft-ink: #78350F;          /* amber-900 craft badge text */
+  --v3-craft-accent: #92400E;       /* amber-800 secondary warm craft note */
+
+  /* 5. Semantic Precision Data & P&L States (Strictly Semantic, Never Decorative) */
+  --v3-data-positive: #065F46;      /* emerald-800 credit / realized gain */
+  --v3-data-warning: #92400E;       /* amber-800 DTE watch / partial cap */
+  --v3-data-negative: #9F1239;      /* rose-800 debit / loss / hard cap */
+
+  /* 6. Typography Families */
+  --v3-font-display: 'Fraunces', Georgia, Cambria, serif;
+  --v3-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --v3-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 7. Geometry, Elevation & Motion (MAYA Principle) */
+  --v3-radius-card: 1.5rem;         /* 24px (rounded-3xl) */
+  --v3-radius-inner: 1rem;          /* 16px (rounded-2xl) */
+  --v3-radius-control: 0.75rem;     /* 12px (rounded-xl) */
+  --v3-radius-pill: 9999px;         /* Full pill CTA & badges */
+  --v3-shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 10px 28px -6px rgba(28, 25, 23, 0.06);
+  --v3-shadow-float: 0 4px 12px rgba(28, 25, 23, 0.08), 0 20px 40px -12px rgba(28, 25, 23, 0.14);
+  --v3-selection-bg: #FDE68A;       /* amber-200 */
+  --v3-selection-ink: #1C1917;      /* stone-900 */
+}
+
+/* ==========================================================================
+   V3 Warm Dark Companion — Dense Analytical Sessions ONLY
+   Allowed on: options.vision App Suite & quic.trading Desk Telemetry
+   Warm obsidian / espresso-stone surfaces preserving V3 Warm typography
+   ========================================================================== */
+[data-v3-theme="dark"] {
+  color-scheme: dark;
+
+  --v3-bg-canvas: #141210;          /* Warm obsidian / espresso-stone canvas */
+  --v3-bg-surface: #1C1917;         /* stone-900 elevated analytical card */
+  --v3-bg-subtle: #24201D;          /* Warm basalt nested cell / table header */
+  --v3-bg-hover: #2E2925;           /* Tactile row hover */
+  --v3-bg-accent-soft: rgba(6, 95, 70, 0.26);
+  --v3-bg-craft-soft: rgba(146, 64, 14, 0.24);
+  --v3-bg-danger-soft: rgba(159, 18, 57, 0.24);
+  --v3-bg-forest-card: #052E22;
+
+  --v3-border-subtle: #231F1D;
+  --v3-border-hairline: #2E2925;    /* 1px warm espresso hairline */
+  --v3-border-strong: #44403C;      /* stone-700 control border */
+  --v3-border-accent: rgba(110, 231, 183, 0.28);
+  --v3-border-craft: rgba(252, 211, 77, 0.30);
+  --v3-border-danger: rgba(253, 164, 175, 0.30);
+
+  --v3-ink-primary: #F5F5F4;        /* stone-100 warm alabaster ink */
+  --v3-ink-secondary: #D6D3D1;      /* stone-300 readable prose */
+  --v3-ink-muted: #A8A29E;          /* stone-400 microcopy */
+  --v3-ink-faint: #78716C;          /* stone-500 eyebrows */
+
+  --v3-accent: #047857;             /* emerald-700 high-trust button fill */
+  --v3-accent-hover: #059669;       /* emerald-600 hover */
+  --v3-accent-ink: #FFFFFF;
+  --v3-craft-ink: #FDE68A;          /* amber-200 */
+  --v3-craft-accent: #FCD34D;       /* amber-300 */
+
+  --v3-data-positive: #6EE7B7;      /* emerald-300 readable on espresso */
+  --v3-data-warning: #FCD34D;       /* amber-300 */
+  --v3-data-negative: #FDA4AF;      /* rose-300 */
+
+  --v3-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 12px 28px -8px rgba(0, 0, 0, 0.42);
+  --v3-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.48), 0 24px 48px -12px rgba(0, 0, 0, 0.60);
+  --v3-selection-bg: rgba(251, 191, 36, 0.30);
+  --v3-selection-ink: #F5F5F4;
+}
+
+/* ==========================================================================
+   Base Document & Typography Rules
+   ========================================================================== */
+body.v3-warm-body {
+  background-color: var(--v3-bg-canvas);
+  color: var(--v3-ink-primary);
+  font-family: var(--v3-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease-out, color 220ms ease-out;
+}
+
+body.v3-warm-body ::selection {
+  background-color: var(--v3-selection-bg);
+  color: var(--v3-selection-ink);
+}
+
+.v3-display {
+  font-family: var(--v3-font-display);
+  letter-spacing: -0.02em;
+}
+
+.v3-sans {
+  font-family: var(--v3-font-sans);
+}
+
+/* Strict Tabular Figures for All Financial & Quantitative Data */
+.v3-mono,
+.v3-data,
+.tabular-nums {
+  font-family: var(--v3-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.v3-tabular-sans {
+  font-family: var(--v3-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==========================================================================
+   Semantic Surface, Card, Border & Typography Helpers (Light + Warm Dark)
+   ========================================================================== */
+.v3-canvas {
+  background-color: var(--v3-bg-canvas);
+  color: var(--v3-ink-primary);
+}
+
+.v3-card {
+  background-color: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-hairline);
+  border-radius: var(--v3-radius-card);
+  box-shadow: var(--v3-shadow-card);
+  transition: border-color 180ms ease-out, background-color 220ms ease-out, transform 180ms ease-out;
+}
+
+.v3-card-compact {
+  background-color: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-hairline);
+  border-radius: var(--v3-radius-inner);
+  transition: border-color 180ms ease-out, background-color 220ms ease-out;
+}
+
+.v3-well {
+  background-color: var(--v3-bg-subtle);
+  border: 1px solid var(--v3-border-hairline);
+  border-radius: var(--v3-radius-inner);
+}
+
+.v3-hairline-b { border-bottom: 1px solid var(--v3-border-hairline); }
+.v3-hairline-t { border-top: 1px solid var(--v3-border-hairline); }
+.v3-hairline-y {
+  border-top: 1px solid var(--v3-border-hairline);
+  border-bottom: 1px solid var(--v3-border-hairline);
+}
+
+.v3-ink { color: var(--v3-ink-primary); }
+.v3-ink-secondary { color: var(--v3-ink-secondary); }
+.v3-ink-muted { color: var(--v3-ink-muted); }
+.v3-ink-faint { color: var(--v3-ink-faint); }
+
+.v3-pos { color: var(--v3-data-positive); }
+.v3-warn { color: var(--v3-data-warning); }
+.v3-neg { color: var(--v3-data-negative); }
+
+/* Eyebrow & Craft Pills */
+.v3-eyebrow {
+  font-family: var(--v3-font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--v3-craft-accent);
+  font-weight: 600;
+}
+
+.v3-badge-craft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--v3-radius-pill);
+  background-color: var(--v3-bg-craft-soft);
+  border: 1px solid var(--v3-border-craft);
+  color: var(--v3-craft-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.v3-badge-sage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--v3-radius-pill);
+  background-color: var(--v3-bg-accent-soft);
+  border: 1px solid var(--v3-border-accent);
+  color: var(--v3-data-positive);
+  font-family: var(--v3-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.v3-badge-guard {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--v3-radius-pill);
+  background-color: var(--v3-bg-danger-soft);
+  border: 1px solid var(--v3-border-danger);
+  color: var(--v3-data-negative);
+  font-family: var(--v3-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   80/20 CTA Hierarchy (Anti-"AI Slop": Never Pair Two Solid Buttons)
+   ========================================================================== */
+.v3-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem; /* >= 46px Fitts's Law compliance */
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--v3-radius-pill);
+  background-color: var(--v3-accent);
+  color: var(--v3-accent-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background-color 180ms ease-out, transform 150ms ease-out;
+  cursor: pointer;
+}
+
+.v3-btn-primary:hover {
+  background-color: var(--v3-accent-hover);
+  transform: translateY(-1px);
+}
+
+.v3-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--v3-radius-pill);
+  color: var(--v3-ink-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.v3-btn-quiet:hover {
+  color: var(--v3-ink-primary);
+  background-color: var(--v3-bg-subtle);
+}
+
+/* Segmented Progressive Disclosure Tabs */
+.v3-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--v3-radius-pill);
+  background-color: var(--v3-bg-subtle);
+  border: 1px solid var(--v3-border-hairline);
+}
+
+.v3-segment-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--v3-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--v3-ink-secondary);
+  transition: all 160ms ease-out;
+  cursor: pointer;
+}
+
+.v3-segment-btn:hover {
+  color: var(--v3-ink-primary);
+}
+
+.v3-segment-btn[aria-selected="true"],
+.v3-segment-btn.is-active {
+  background-color: var(--v3-bg-surface);
+  color: var(--v3-ink-primary);
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.08);
+}
+
+/* Precision Data Tables */
+.v3-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.v3-table thead tr {
+  background-color: var(--v3-bg-subtle);
+  border-bottom: 1px solid var(--v3-border-hairline);
+}
+
+.v3-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-family: var(--v3-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--v3-ink-muted);
+}
+
+.v3-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--v3-border-hairline);
+  color: var(--v3-ink-primary);
+  vertical-align: middle;
+}
+
+.v3-table tbody tr {
+  transition: background-color 140ms ease-out;
+}
+
+.v3-table tbody tr:hover {
+  background-color: var(--v3-bg-hover);
+}
+
+.v3-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Top Ecosystem Ribbon */
+.v3-top-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: color-mix(in srgb, var(--v3-bg-canvas) 92%, transparent);
+  border-bottom: 1px solid var(--v3-border-hairline);
+}
+
+/* ==========================================================================
+   Non-Intrusive Floating Corner Ecosystem Switcher
+   ========================================================================== */
+.v3-floating-switcher {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  font-family: var(--v3-font-sans);
+}
+
+.v3-switcher-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--v3-radius-pill);
+  background-color: var(--v3-bg-surface);
+  color: var(--v3-ink-primary);
+  border: 1px solid var(--v3-border-strong);
+  box-shadow: var(--v3-shadow-float);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease-out, border-color 160ms ease-out;
+}
+
+.v3-switcher-trigger:hover {
+  transform: translateY(-1px);
+  border-color: var(--v3-accent);
+}
+
+.v3-switcher-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.625rem);
+  width: min(21.5rem, calc(100vw - 2.5rem));
+  padding: 0.875rem;
+  border-radius: 1.25rem;
+  background-color: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-strong);
+  box-shadow: var(--v3-shadow-float);
+  display: none;
+}
+
+.v3-switcher-panel.is-open {
+  display: block;
+}
+
+.v3-switcher-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--v3-ink-primary);
+  text-decoration: none;
+  transition: background-color 140ms ease-out;
+}
+
+.v3-switcher-link:hover {
+  background-color: var(--v3-bg-subtle);
+}
+
+.v3-switcher-link.is-current {
+  background-color: var(--v3-bg-accent-soft);
+  color: var(--v3-data-positive);
+  font-weight: 600;
+}
