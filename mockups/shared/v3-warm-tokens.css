@@ -441,3 +441,19 @@ body.v3-warm-body ::selection {
   color: var(--v3-data-positive);
   font-weight: 600;
 }
+
+/* Dun & Bradstreet Small Business Badge Container (Quic Systems LLC · D-U-N-S 065681294) */
+.v3-dnb-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.v3-dnb-seal iframe {
+  width: 130px;
+  height: 130px;
+  border: 0;
+  overflow: hidden;
+  display: block;
+  flex-shrink: 0;
+}
