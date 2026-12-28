@@ -30,7 +30,8 @@
     {
       group: 'Quantitative Desk & Blueprints',
       items: [
-        { key: 'quic.trading', label: 'quic.trading', meta: 'Bounded Desk · Dark Toggle', path: 'mockups/quic.trading/v3-warm/index.html' }
+        { key: 'quic.trading', label: 'quic.trading', meta: 'Bounded Desk · Dark Toggle', path: 'mockups/quic.trading/v3-warm/index.html' },
+        { key: 'quic.legal', label: 'quic.legal', meta: 'MN Prenup Studio · Light/Dark', path: 'mockups/quic.legal/index.html' }
       ]
     }
   ];
@@ -72,7 +73,7 @@
       '<div id="v3-switcher-panel" class="v3-switcher-panel" role="dialog" aria-label="Jump across Quic V3 Warm sites">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;padding:0.25rem 0.5rem 0.625rem;border-bottom:1px solid var(--v3-border-hairline);margin-bottom:0.5rem;">' +
           '<span style="font-family:var(--v3-font-display);font-weight:600;font-size:0.95rem;">V3 Warm Ecosystem</span>' +
-          '<span class="v3-mono" style="font-size:10px;color:var(--v3-data-positive);">7 Screens</span>' +
+          '<span class="v3-mono" style="font-size:10px;color:var(--v3-data-positive);">8 Screens</span>' +
         '</div>' +
         groupsHtml +
       '</div>' +
